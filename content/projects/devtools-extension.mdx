@@ -1,0 +1,78 @@
+---
+title: "DevTools Extension"
+description: "A browser extension that adds useful developer tools for debugging React applications."
+tags: ["Browser Extension", "React", "Chrome"]
+links:
+  github: "https://github.com/example/devtools-extension"
+featured: true
+---
+
+A Chrome extension that enhances the developer experience when working with React applications.
+
+## The Problem
+
+While React DevTools is great, I often found myself needing additional debugging capabilities:
+
+- Quick access to component props history
+- Network request inspection with component correlation
+- Performance profiling with actionable insights
+
+## Solution
+
+This extension adds a new panel to Chrome DevTools with features specifically designed for React development.
+
+## Key Features
+
+### Props History
+
+Track how props change over time for any component. Useful for debugging unexpected re-renders:
+
+```javascript
+// See a timeline of prop changes
+[
+  { timestamp: "10:30:01", props: { count: 0 } },
+  { timestamp: "10:30:02", props: { count: 1 } },
+  { timestamp: "10:30:03", props: { count: 2 } },
+]
+```
+
+### Network Correlation
+
+See which components triggered network requests and correlate responses with component updates.
+
+### Performance Insights
+
+Get actionable performance suggestions based on your app's behavior:
+
+- Components that re-render too often
+- Expensive computations that could be memoized
+- Large props being passed unnecessarily
+
+## Technical Implementation
+
+Built using the Chrome Extension APIs:
+
+- **Manifest V3** for modern extension architecture
+- **React** for the extension UI
+- **Chrome DevTools Protocol** for debugging integration
+
+### Challenges
+
+The hardest part was hooking into React's internals without breaking compatibility across versions. I ended up using React's own DevTools hook system:
+
+```javascript
+window.__REACT_DEVTOOLS_GLOBAL_HOOK__
+```
+
+## Installation
+
+1. Clone the repository
+2. Run `npm install && npm run build`
+3. Load the `dist` folder as an unpacked extension
+
+## Future Plans
+
+- Firefox support
+- Vue.js and Svelte adapters
+- Cloud sync for debugging sessions
+

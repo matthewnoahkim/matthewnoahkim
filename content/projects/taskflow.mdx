@@ -1,0 +1,75 @@
+---
+title: "TaskFlow"
+description: "A minimal task management app with real-time sync and keyboard-first navigation."
+tags: ["React", "TypeScript", "Firebase"]
+links:
+  demo: "https://taskflow.example.com"
+  github: "https://github.com/example/taskflow"
+featured: true
+---
+
+TaskFlow is a lightweight task management application designed for developers who prefer keyboard navigation and minimal UI.
+
+## Motivation
+
+I built TaskFlow because I was frustrated with existing todo apps—they were either too simple or too complex. I wanted something that:
+
+- Syncs across devices in real-time
+- Supports keyboard shortcuts for everything
+- Gets out of the way and lets me focus
+
+## Features
+
+### Keyboard-First Design
+
+Every action has a keyboard shortcut:
+
+- `n` - New task
+- `e` - Edit task
+- `d` - Delete task
+- `space` - Toggle complete
+- `j/k` - Navigate up/down
+
+### Real-Time Sync
+
+Built on Firebase Firestore, changes sync instantly across all your devices. Work on your phone, continue on your laptop.
+
+### Minimal UI
+
+No clutter, no distractions. Just your tasks and a clean interface that respects your attention.
+
+## Technical Details
+
+The app is built with:
+
+- **React** for the UI
+- **TypeScript** for type safety
+- **Firebase** for backend and auth
+- **Tailwind CSS** for styling
+- **Framer Motion** for animations
+
+### Architecture
+
+```
+src/
+├── components/     # React components
+├── hooks/          # Custom hooks
+├── lib/            # Firebase config, utilities
+├── store/          # Global state (Zustand)
+└── types/          # TypeScript types
+```
+
+## Lessons Learned
+
+Building TaskFlow taught me:
+
+1. The importance of keyboard accessibility
+2. How to handle optimistic updates with real-time data
+3. The value of constraints in design
+
+## What's Next
+
+- [ ] Add project/folder organization
+- [ ] Implement recurring tasks
+- [ ] Build a CLI companion app
+
