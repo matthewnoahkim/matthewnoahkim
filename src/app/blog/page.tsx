@@ -1,29 +1,38 @@
 import { Metadata } from 'next';
-import { getBlogPosts, getAllTags } from '@/lib/content';
-import { BlogList } from './BlogList';
+import Link from 'next/link';
+import { getBlogPosts } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Blog',
-  description: 'Thoughts on web development, design, and technology.',
+  description: 'Writing about engineering, simulation, and web development.',
 };
 
 export default function BlogPage() {
   const posts = getBlogPosts();
-  const allTags = getAllTags(posts);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 sm:px-6 py-16">
-      <header className="mb-12">
-        <h1 className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-neutral-100 tracking-tight">
-          Blog
-        </h1>
-        <p className="mt-4 text-lg text-neutral-600 dark:text-neutral-400">
-          Thoughts on web development, design, and technology.
-        </p>
-      </header>
+    <div>
+      <h2 style={{ fontSize: '20px', marginBottom: '20px' }}>Blog</h2>
+      
+      <p style={{ marginBottom: '30px' }}>
+        Notes on FEA, metamaterials, JavaScript, and other things I'm learning.
+      </p>
 
-      <BlogList posts={posts} allTags={allTags} />
+      {posts.length > 0 ? (
+        <ul style={{ paddingLeft: '20px' }}>
+          {posts.map((post) => (
+            <li key={post.slug} style={{ marginBottom: '15px' }}>
+              <Link href={`/blog/${post.slug}`}><strong>{post.title}</strong></Link>
+              {' '}
+              <span style={{ color: '#666', fontSize: '14px' }}>({post.date})</span>
+              <br />
+              <span style={{ color: '#666' }}>{post.description}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No posts yet.</p>
+      )}
     </div>
   );
 }
-

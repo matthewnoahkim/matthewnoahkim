@@ -1,147 +1,52 @@
 ---
-title: "TypeScript Tips for Better Code"
+title: "FEA Mesh Convergence: A Practical Guide"
 date: "2024-12-10"
-description: "Practical TypeScript patterns and tips that will help you write more maintainable code."
-tags: ["TypeScript", "JavaScript", "Best Practices"]
+description: "How to verify your finite element mesh is fine enough for accurate results."
+tags: ["FEA", "Simulation"]
 published: true
 ---
 
-TypeScript has become an essential tool in modern web development. Here are some tips and patterns I've found useful over the years.
+One of the most common questions in finite element analysis is: "Is my mesh fine enough?" This post covers a practical approach to mesh convergence studies.
 
-## 1. Use Type Inference
+## Why Mesh Convergence Matters
 
-TypeScript is smart about inferring types. Don't annotate everything:
+The finite element method approximates continuous fields with discrete elements. Coarser meshes are faster but less accurate. Finer meshes are more accurate but computationally expensive.
 
-```typescript
-// ❌ Over-annotated
-const name: string = "Matthew";
-const items: string[] = ["a", "b", "c"];
+The goal is to find a mesh density where further refinement doesn't significantly change your results.
 
-// ✅ Let TypeScript infer
-const name = "Matthew";
-const items = ["a", "b", "c"];
+## The Basic Process
+
+1. Start with a coarse mesh
+2. Run the analysis
+3. Refine the mesh (usually 2x elements)
+4. Compare results at the same location
+5. Repeat until results converge
+
+## Example: Stress in a Plate with a Hole
+
+```
+Mesh     Elements    Max Stress (MPa)    Change
+-----    --------    ----------------    ------
+Coarse   500         245.3               -
+Medium   2000        267.8               9.2%
+Fine     8000        275.2               2.8%
+Finer    32000       277.1               0.7%
 ```
 
-## 2. Prefer `interface` for Object Types
+When the change drops below 2-5%, the mesh is usually adequate for engineering purposes.
 
-While `type` and `interface` are often interchangeable, `interface` is better for objects:
+## Tips
 
-```typescript
-// ✅ Prefer interface for objects
-interface User {
-  id: string;
-  name: string;
-  email: string;
-}
+- Focus refinement where gradients are high (stress concentrations, boundaries)
+- Use mesh controls rather than global refinement
+- Check both local and global quantities
+- Document your convergence study
 
-// Use type for unions, primitives, etc.
-type Status = "pending" | "active" | "inactive";
-type ID = string | number;
-```
+## Common Pitfalls
 
-## 3. Use `as const` for Literal Types
+- Stopping too early (large changes still occurring)
+- Only checking one output quantity
+- Ignoring singularities at sharp corners
+- Not considering element quality (aspect ratio, skewness)
 
-The `as const` assertion creates narrow, immutable types:
-
-```typescript
-// Without as const: string[]
-const colors = ["red", "green", "blue"];
-
-// With as const: readonly ["red", "green", "blue"]
-const colors = ["red", "green", "blue"] as const;
-
-// Great for config objects
-const config = {
-  apiUrl: "https://api.example.com",
-  timeout: 5000,
-} as const;
-```
-
-## 4. Generic Constraints
-
-Use `extends` to constrain generic types:
-
-```typescript
-// Ensure T has an id property
-function findById<T extends { id: string }>(items: T[], id: string): T | undefined {
-  return items.find((item) => item.id === id);
-}
-
-// Works with any object that has an id
-const users = [{ id: "1", name: "Alice" }];
-const posts = [{ id: "1", title: "Hello" }];
-
-findById(users, "1"); // ✅
-findById(posts, "1"); // ✅
-```
-
-## 5. Discriminated Unions
-
-Use a common property to discriminate between union members:
-
-```typescript
-type Result<T> =
-  | { success: true; data: T }
-  | { success: false; error: string };
-
-function handleResult<T>(result: Result<T>) {
-  if (result.success) {
-    // TypeScript knows result.data exists here
-    console.log(result.data);
-  } else {
-    // TypeScript knows result.error exists here
-    console.error(result.error);
-  }
-}
-```
-
-## 6. Utility Types
-
-TypeScript provides powerful built-in utility types:
-
-```typescript
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  createdAt: Date;
-}
-
-// Make all properties optional
-type PartialUser = Partial<User>;
-
-// Pick specific properties
-type UserPreview = Pick<User, "id" | "name">;
-
-// Omit specific properties
-type CreateUserInput = Omit<User, "id" | "createdAt">;
-
-// Make all properties required
-type RequiredUser = Required<PartialUser>;
-```
-
-## 7. Template Literal Types
-
-Create types from string patterns:
-
-```typescript
-type EventName = "click" | "focus" | "blur";
-type EventHandler = `on${Capitalize<EventName>}`;
-// Result: "onClick" | "onFocus" | "onBlur"
-
-type Endpoint = `/api/${string}`;
-const valid: Endpoint = "/api/users"; // ✅
-const invalid: Endpoint = "/users"; // ❌
-```
-
-## Conclusion
-
-TypeScript is a powerful tool when used correctly. Focus on:
-
-- Letting the compiler do its job
-- Using the right construct for each situation
-- Leveraging built-in utility types
-- Writing code that's self-documenting
-
-The goal isn't to use every TypeScript feature—it's to write code that's maintainable and catches bugs early.
-
+A proper convergence study takes time but is essential for credible results.

@@ -1,78 +1,47 @@
 ---
-title: "DevTools Extension"
-description: "A browser extension that adds useful developer tools for debugging React applications."
-tags: ["Browser Extension", "React", "Chrome"]
+title: "Auxetic Metamaterial Simulator"
+description: "Interactive simulation of re-entrant honeycomb structures with negative Poisson's ratio."
+tags: ["Metamaterials", "Simulation", "JavaScript"]
 links:
-  github: "https://github.com/example/devtools-extension"
+  demo: "https://example.com/auxetic"
+  github: "https://github.com/example/auxetic-sim"
 featured: true
 ---
 
-A Chrome extension that enhances the developer experience when working with React applications.
+An interactive web tool for exploring auxetic metamaterial behavior. Auxetics are materials with a negative Poisson's ratio — they expand laterally when stretched.
 
-## The Problem
+## Background
 
-While React DevTools is great, I often found myself needing additional debugging capabilities:
+Re-entrant honeycomb structures are a common auxetic geometry. By adjusting the cell angles and dimensions, you can tune the effective properties.
 
-- Quick access to component props history
-- Network request inspection with component correlation
-- Performance profiling with actionable insights
+## The Simulator
 
-## Solution
+This tool lets you:
 
-This extension adds a new panel to Chrome DevTools with features specifically designed for React development.
+- Adjust cell geometry parameters
+- Apply tension or compression
+- See the deformed shape in real-time
+- Calculate effective Poisson's ratio
 
-## Key Features
+## How It Works
 
-### Props History
-
-Track how props change over time for any component. Useful for debugging unexpected re-renders:
-
-```javascript
-// See a timeline of prop changes
-[
-  { timestamp: "10:30:01", props: { count: 0 } },
-  { timestamp: "10:30:02", props: { count: 1 } },
-  { timestamp: "10:30:03", props: { count: 2 } },
-]
-```
-
-### Network Correlation
-
-See which components triggered network requests and correlate responses with component updates.
-
-### Performance Insights
-
-Get actionable performance suggestions based on your app's behavior:
-
-- Components that re-render too often
-- Expensive computations that could be memoized
-- Large props being passed unnecessarily
-
-## Technical Implementation
-
-Built using the Chrome Extension APIs:
-
-- **Manifest V3** for modern extension architecture
-- **React** for the extension UI
-- **Chrome DevTools Protocol** for debugging integration
-
-### Challenges
-
-The hardest part was hooking into React's internals without breaking compatibility across versions. I ended up using React's own DevTools hook system:
+The structure is modeled as a network of rigid links with pin joints. When you apply a load, I solve for the equilibrium configuration using a simple energy minimization.
 
 ```javascript
-window.__REACT_DEVTOOLS_GLOBAL_HOOK__
+// Simplified energy minimization
+function minimize(state, maxIter = 100) {
+  for (let i = 0; i < maxIter; i++) {
+    const gradient = computeGradient(state);
+    state = state.map((x, j) => x - 0.01 * gradient[j]);
+  }
+  return state;
+}
 ```
 
-## Installation
+This is not a rigorous FEA — it's meant for quick intuition and exploration.
 
-1. Clone the repository
-2. Run `npm install && npm run build`
-3. Load the `dist` folder as an unpacked extension
+## Future Work
 
-## Future Plans
-
-- Firefox support
-- Vue.js and Svelte adapters
-- Cloud sync for debugging sessions
-
+- Add more unit cell geometries
+- Include material stiffness effects
+- Export geometry for 3D printing

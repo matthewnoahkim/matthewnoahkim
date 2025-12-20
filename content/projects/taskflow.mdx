@@ -1,75 +1,45 @@
 ---
-title: "TaskFlow"
-description: "A minimal task management app with real-time sync and keyboard-first navigation."
-tags: ["React", "TypeScript", "Firebase"]
+title: "FEA Visualization Tool"
+description: "A web-based viewer for finite element results built with Three.js."
+tags: ["JavaScript", "FEA", "Visualization"]
 links:
-  demo: "https://taskflow.example.com"
-  github: "https://github.com/example/taskflow"
+  github: "https://github.com/example/fea-viewer"
 featured: true
 ---
 
-TaskFlow is a lightweight task management application designed for developers who prefer keyboard navigation and minimal UI.
+A browser-based tool for viewing finite element analysis results. Built with Three.js and JavaScript.
 
 ## Motivation
 
-I built TaskFlow because I was frustrated with existing todo apps—they were either too simple or too complex. I wanted something that:
-
-- Syncs across devices in real-time
-- Supports keyboard shortcuts for everything
-- Gets out of the way and lets me focus
+Most FEA post-processors are desktop applications. I wanted a lightweight viewer that could run in the browser for quick result sharing and collaboration.
 
 ## Features
 
-### Keyboard-First Design
+- Load mesh files (VTK format)
+- Display stress/displacement contours
+- Interactive rotation and zoom
+- Color map customization
+- Cross-section views
 
-Every action has a keyboard shortcut:
+## Implementation
 
-- `n` - New task
-- `e` - Edit task
-- `d` - Delete task
-- `space` - Toggle complete
-- `j/k` - Navigate up/down
+The core is Three.js for WebGL rendering. Mesh data is parsed from VTK files into typed arrays for efficient GPU upload.
 
-### Real-Time Sync
-
-Built on Firebase Firestore, changes sync instantly across all your devices. Work on your phone, continue on your laptop.
-
-### Minimal UI
-
-No clutter, no distractions. Just your tasks and a clean interface that respects your attention.
-
-## Technical Details
-
-The app is built with:
-
-- **React** for the UI
-- **TypeScript** for type safety
-- **Firebase** for backend and auth
-- **Tailwind CSS** for styling
-- **Framer Motion** for animations
-
-### Architecture
-
-```
-src/
-├── components/     # React components
-├── hooks/          # Custom hooks
-├── lib/            # Firebase config, utilities
-├── store/          # Global state (Zustand)
-└── types/          # TypeScript types
+```javascript
+// Basic contour rendering
+const geometry = new THREE.BufferGeometry();
+geometry.setAttribute('position', new THREE.Float32BufferAttribute(nodes, 3));
+geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
 ```
 
-## Lessons Learned
+## Limitations
 
-Building TaskFlow taught me:
+- Large meshes (>1M elements) are slow
+- No animation support yet
+- Limited file format support
 
-1. The importance of keyboard accessibility
-2. How to handle optimistic updates with real-time data
-3. The value of constraints in design
+## Next Steps
 
-## What's Next
-
-- [ ] Add project/folder organization
-- [ ] Implement recurring tasks
-- [ ] Build a CLI companion app
-
+- Support for Abaqus ODB files
+- Animation of transient results
+- Better color map options

@@ -1,80 +1,52 @@
 ---
-title: "Markdown Editor"
-description: "A fast, distraction-free markdown editor with live preview and syntax highlighting."
-tags: ["TypeScript", "Electron", "Markdown"]
+title: "Lattice Structure Generator"
+description: "Python tool for generating periodic lattice structures for FEA and 3D printing."
+tags: ["Python", "CAD", "Metamaterials"]
 links:
-  demo: "https://md-editor.example.com"
-  github: "https://github.com/example/markdown-editor"
+  github: "https://github.com/example/lattice-gen"
 featured: true
 ---
 
-A desktop markdown editor built for writers and developers who want a clean, focused writing experience.
+A Python library for generating periodic lattice structures. Outputs STL files for 3D printing or STEP files for FEA meshing.
 
-## Why Another Editor?
+## Motivation
 
-I've tried many markdown editors, but they all had trade-offs:
+Creating lattice structures manually in CAD is tedious. This tool automates the process so you can focus on design exploration.
 
-- **VS Code**: Great but too much for just writing
-- **Typora**: Beautiful but no split view
-- **Obsidian**: Powerful but complex
+## Supported Geometries
 
-I wanted something in between—simple enough to start writing immediately, but powerful enough for technical documentation.
+- Simple cubic
+- Body-centered cubic (BCC)
+- Face-centered cubic (FCC)
+- Octet truss
+- Kelvin cell
+- Custom unit cells
 
-## Features
+## Usage
 
-### Split View
+```python
+from lattice import Lattice, UnitCell
 
-Write on the left, preview on the right. Changes update in real-time without any perceptible delay.
+# Create a BCC lattice
+cell = UnitCell.bcc(strut_radius=0.5)
+lattice = Lattice(cell, nx=5, ny=5, nz=5)
 
-### Syntax Highlighting
+# Export for 3D printing
+lattice.to_stl("bcc_lattice.stl")
 
-Code blocks are highlighted using the same themes as VS Code:
-
-```typescript
-function greet(name: string): string {
-  return `Hello, ${name}!`;
-}
+# Export for FEA
+lattice.to_step("bcc_lattice.step")
 ```
 
-### Focus Mode
+## Implementation Notes
 
-Hide everything except your current paragraph. Perfect for long writing sessions.
+The library uses OpenCASCADE (via CadQuery) for solid modeling. Each strut is a cylinder, and Boolean operations combine them into a single solid.
 
-### File System Integration
+For large lattices (>1000 cells), the Boolean operations become slow. I'm exploring alternative approaches using implicit surfaces.
 
-- Open files directly from Finder/Explorer
-- Auto-save with version history
-- Export to HTML, PDF, or plain text
+## Applications
 
-## Technical Stack
-
-| Component | Technology |
-|-----------|------------|
-| Framework | Electron |
-| UI | React + TypeScript |
-| Editor | CodeMirror 6 |
-| Preview | Marked + highlight.js |
-| Styling | Tailwind CSS |
-
-## Performance
-
-Special attention was paid to performance:
-
-- **Virtual scrolling** for large documents
-- **Debounced preview** updates
-- **Lazy-loaded** syntax highlighting
-
-The editor handles 10,000+ line documents without slowdown.
-
-## What I Learned
-
-Building this project taught me:
-
-1. Electron app optimization techniques
-2. The complexity of text editor development
-3. How to balance features with simplicity
-
-## Download
-
-Available for macOS, Windows, and Linux. Check the releases page on GitHub for the latest version.
-
+- Lightweight structural components
+- Energy absorption
+- Heat exchangers
+- Biomedical implants

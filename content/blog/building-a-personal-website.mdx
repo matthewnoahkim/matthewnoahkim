@@ -1,80 +1,41 @@
 ---
-title: "Building a Modern Personal Website"
+title: "Notes on Building This Website"
 date: "2024-12-15"
-description: "A guide to creating a clean, fast, and accessible personal website using Next.js and MDX."
-tags: ["Next.js", "React", "Web Development"]
+description: "How I built this simple site with Next.js as a mechanical engineer learning web dev."
+tags: ["JavaScript", "Web Development"]
 published: true
 ---
 
-Building a personal website is one of the best investments you can make as a developer. It's your corner of the internet where you can share your work, write about what you're learning, and connect with others.
+I built this website to have a place to share my work and write about things I'm learning. As a mechanical engineer, web development is not my primary domain, but I've found it useful for building visualization tools and sharing research.
 
-## Why Build Your Own?
+## Why Build Your Own Site?
 
-There are plenty of platforms out there—Medium, Dev.to, LinkedIn—but there's something special about having your own space:
+- You own your content
+- Good way to learn JavaScript
+- Useful for showcasing research and projects
 
-- **Full control** over design and functionality
-- **Own your content** without platform restrictions
-- **Learn new technologies** through practical application
-- **Showcase your skills** to potential employers or clients
+## The Stack
 
-## The Tech Stack
+I used Next.js because it's well-documented and handles a lot of complexity for you. The site is styled with basic CSS — nothing fancy.
 
-For this site, I chose a minimal but powerful stack:
-
-```typescript
-const stack = {
-  framework: "Next.js 15",
-  styling: "Tailwind CSS",
-  content: "MDX",
-  deployment: "Vercel",
-};
+```javascript
+// The whole site is just files and folders
+content/
+  blog/     // markdown files
+  projects/ // project descriptions
+src/
+  app/      // pages
+  lib/      // utilities
 ```
 
-### Why Next.js?
+## What I Learned
 
-Next.js provides an excellent developer experience with features like:
+Building this was a good exercise in frontend fundamentals. React's component model is surprisingly similar to how we think about modular design in mechanical systems.
 
-1. **App Router** for intuitive file-based routing
-2. **Server Components** for better performance
-3. **Built-in optimization** for images, fonts, and more
-4. **Static generation** for fast page loads
+The hardest part was understanding the JavaScript ecosystem. There are too many tools and frameworks. I tried to keep dependencies minimal.
 
-### Why MDX?
+## Resources
 
-MDX lets you write content in Markdown while using React components when needed. It's the perfect balance of simplicity and power:
-
-```jsx
-// You can embed React components in your posts
-<CustomComponent prop="value" />
-```
-
-## Key Features
-
-The site includes several features that make it practical:
-
-- **Dark mode** that respects system preferences
-- **Search and filtering** for blog posts
-- **SEO optimization** with proper meta tags
-- **RSS feed** for subscribers
-- **Responsive design** that works on all devices
-
-## Performance Matters
-
-A fast website provides a better user experience and ranks higher in search results. Some optimizations I've implemented:
-
-- Static generation for all pages
-- Minimal JavaScript bundle
-- Optimized images and fonts
-- Proper caching headers
-
-## What's Next?
-
-I plan to continue improving the site with:
-
-- Comments section using Giscus
-- Newsletter signup
-- More interactive components
-- Analytics integration
-
-Building your own website is a journey, not a destination. Start simple, iterate often, and most importantly—have fun with it!
-
+- [Next.js Documentation](https://nextjs.org/docs)
+- [MDN Web Docs](https://developer.mozilla.org/)
+- [JavaScript for Engineers](https://javascript.info/)

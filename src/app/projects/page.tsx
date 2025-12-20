@@ -1,29 +1,44 @@
 import { Metadata } from 'next';
-import { getProjects, getAllTags } from '@/lib/content';
-import { ProjectsList } from './ProjectsList';
+import Link from 'next/link';
+import { getProjects } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'A collection of projects I\'ve worked on.',
+  description: 'Engineering projects and web tools.',
 };
 
 export default function ProjectsPage() {
   const projects = getProjects();
-  const allTags = getAllTags(projects);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16">
-      <header className="mb-12">
-        <h1 className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-neutral-100 tracking-tight">
-          Projects
-        </h1>
-        <p className="mt-4 text-lg text-neutral-600 dark:text-neutral-400">
-          A collection of projects I&apos;ve worked on. From open source to personal experiments.
-        </p>
-      </header>
+    <div>
+      <h2 style={{ fontSize: '20px', marginBottom: '20px' }}>Projects</h2>
+      
+      <p style={{ marginBottom: '30px' }}>
+        A collection of research projects, simulations, and web tools.
+      </p>
 
-      <ProjectsList projects={projects} allTags={allTags} />
+      {projects.length > 0 ? (
+        <ul style={{ paddingLeft: '20px' }}>
+          {projects.map((project) => (
+            <li key={project.slug} style={{ marginBottom: '15px' }}>
+              <Link href={`/projects/${project.slug}`}><strong>{project.title}</strong></Link>
+              <br />
+              <span style={{ color: '#666' }}>{project.description}</span>
+              {project.tags.length > 0 && (
+                <br />
+              )}
+              {project.tags.length > 0 && (
+                <span style={{ fontSize: '13px', color: '#888' }}>
+                  Tags: {project.tags.join(', ')}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No projects yet.</p>
+      )}
     </div>
   );
 }
-
