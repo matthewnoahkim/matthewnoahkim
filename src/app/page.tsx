@@ -9,13 +9,12 @@ export default function HomePage() {
     <div>
       <section style={{ marginBottom: '40px' }}>
         <p>
-          Hi, I'm Matthew — a mechanical engineer based in the Bay Area. I specialize in 
+          Hi, I'm Matthew — a high school student and Science Olympiad competitor. I'm interested in 
           <strong> Finite Element Analysis</strong>, <strong>Reconfigurable Metamaterials</strong>, 
           and <strong>JavaScript Web Development</strong>.
         </p>
         <p>
-          I'm interested in the intersection of computational mechanics and programmable matter.
-          On the side, I build web tools and write about engineering.
+          I like exploring computational mechanics and building web tools in my free time.
         </p>
       </section>
 

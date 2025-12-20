@@ -1,0 +1,39 @@
+---
+title: "Teamy"
+description: "A platform for Science Olympiad teams. Started as a spreadsheet replacement."
+tags: ["Next.js", "TypeScript", "Science Olympiad"]
+links:
+  demo: "https://www.teamy.site/"
+  github: "https://github.com/matthewnoahkim/teamy"
+featured: true
+---
+
+This started because my team was using a mess of Google Sheets, Forms, and Docs to manage everything. Event signups in one sheet, attendance in another, practice test scores somewhere else. It was chaos.
+
+## The problem
+
+Every Science Olympiad team I know has the same problems:
+- Who's doing which events? (and who has conflicts?)
+- Who actually showed up to practice?
+- How do we share and grade practice tests?
+- How do we handle tournament registration and fees?
+
+I figured I could build something better than spreadsheets.
+
+## What it became
+
+It grew way beyond what I originally planned. Now it handles:
+
+- **Event assignments** with conflict detection (so you don't accidentally sign up for two events at the same time)
+- **Attendance tracking** with check-in codes
+- **Practice tests** with different question types and automatic grading
+- **Tournament hosting** for invitationals
+- **Budgets and expenses** for teams that need to track money
+
+The AI grading for free-response questions was a recent addition. It's not perfect, but it saves coaches a lot of time.
+
+## Tech stuff
+
+Built with Next.js and PostgreSQL. The codebase has gotten pretty big (298 commits and counting). I'm learning a lot about what happens when a "simple" side project turns into something people actually use.
+
+There are now 4 contributors, which is cool.

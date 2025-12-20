@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'About Matthew Kim - Mechanical Engineer',
+  description: 'About Matthew Kim - High School Student',
 };
 
 export default function AboutPage() {
@@ -11,8 +11,9 @@ export default function AboutPage() {
       <h2 style={{ fontSize: '20px', marginBottom: '20px' }}>About</h2>
       
       <p>
-        I'm a mechanical engineer with a focus on computational mechanics and advanced materials.
-        My work sits at the intersection of simulation, design, and fabrication.
+        I'm a HS student who spends a lot of time running engineering simulations of my origami models 
+        and coding web tools for my Science Olympiad team. I enjoy collaborating with others and 
+        working on projects that can benefit my friends and community.
       </p>
 
       <h3 style={{ fontSize: '16px', marginTop: '30px', marginBottom: '10px' }}>Research Interests</h3>
@@ -32,9 +33,9 @@ export default function AboutPage() {
 
       <h3 style={{ fontSize: '16px', marginTop: '30px', marginBottom: '10px' }}>Contact</h3>
       <p>
-        Email: <a href="mailto:hello@example.com">hello@example.com</a><br />
-        GitHub: <a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com/matthewkim</a><br />
-        LinkedIn: <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">linkedin.com/in/matthewkim</a>
+        Email: <a href="mailto:mattnoahkim@gmail.com">mattnoahkim@gmail.com</a><br />
+        GitHub: <a href="https://github.com/matthewnoahkim" target="_blank" rel="noopener noreferrer">github.com/matthewnoahkim</a><br />
+        Discord: <a href="https://discord.com/users/1130877958844846190" target="_blank" rel="noopener noreferrer">mat_thew0812</a>
       </p>
     </div>
   );

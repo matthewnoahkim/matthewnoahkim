@@ -38,11 +38,11 @@ export default function RootLayout({
         <footer style={{ marginTop: '60px', paddingTop: '20px', borderTop: '1px solid #ccc', fontSize: '14px', color: '#666' }}>
           <p>© {new Date().getFullYear()} Matthew Kim</p>
           <p>
-            <a href="mailto:hello@example.com">Email</a>
+            <a href="mailto:mattnoahkim@gmail.com">Email</a>
             {' · '}
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/matthewnoahkim" target="_blank" rel="noopener noreferrer">GitHub</a>
             {' · '}
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://discord.com/users/1130877958844846190" target="_blank" rel="noopener noreferrer">Discord</a>
           </p>
         </footer>
       </body>
