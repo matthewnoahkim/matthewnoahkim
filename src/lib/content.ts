@@ -26,6 +26,7 @@ export interface Project {
     github?: string;
   };
   featured: boolean;
+  category: 'coding' | 'origami';
   content: string;
 }
 
@@ -90,6 +91,7 @@ export function getProjects(): Project[] {
       tags: data.tags || [],
       links: data.links || {},
       featured: data.featured || false,
+      category: data.category || 'coding',
       content,
     } as Project;
   });
