@@ -16,8 +16,6 @@ export default function ProjectsPage() {
     <div>
       <h2 className="section-bar">Projects</h2>
 
-      <p className="lede">A collection of research projects, simulations, and web tools.</p>
-
       <ProjectTabs codingProjects={codingProjects} origamiProjects={origamiProjects} />
     </div>
   );

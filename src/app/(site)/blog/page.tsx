@@ -14,10 +14,6 @@ export default function BlogPage() {
     <div>
       <h2 className="section-bar">Blog</h2>
 
-      <p className="lede">
-        Notes on FEA, metamaterials, JavaScript, and other things I'm learning.
-      </p>
-
       {posts.length > 0 ? (
         <ul className="entry-list">
           {posts.map((post) => (
