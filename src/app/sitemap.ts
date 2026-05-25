@@ -1,6 +1,5 @@
 import { MetadataRoute } from 'next';
 import { getBlogPosts, getProjects } from '@/lib/content';
-import { projectHasTimeline } from '@/lib/project-meta';
 
 const baseUrl = 'https://matthewkim.dev';
 
@@ -15,25 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const projectRoutes = projects.flatMap((project) => {
-    const routes: MetadataRoute.Sitemap = [
-      {
-        url: `${baseUrl}/projects/${project.slug}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly' as const,
-        priority: 0.7,
-      },
-    ];
-    if (projectHasTimeline(project)) {
-      routes.push({
-        url: `${baseUrl}/projects/${project.slug}/timeline`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly' as const,
-        priority: 0.65,
-      });
-    }
-    return routes;
-  });
+  const projectRoutes = projects.map((project) => ({
+    url: `${baseUrl}/projects/${project.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
 
   const staticRoutes = [
     {
@@ -70,4 +56,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...staticRoutes, ...blogRoutes, ...projectRoutes];
 }
-

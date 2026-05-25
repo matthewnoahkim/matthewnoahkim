@@ -2,10 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import TimelineAdmin from './TimelineAdmin';
-
 type ContentType = 'blog' | 'projects';
-type AdminSection = ContentType | 'timeline';
 type View = 'list' | 'edit';
 
 interface ListItem {
@@ -68,16 +65,14 @@ export default function AdminApp() {
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [message, setMessage] = useState('');
-  const [section, setSection] = useState<AdminSection>('blog');
-  const contentType = section === 'timeline' ? 'projects' : section;
+  const [section, setSection] = useState<ContentType>('blog');
+  const contentType = section;
   const [view, setView] = useState<View>('list');
   const [items, setItems] = useState<ListItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [blogForm, setBlogForm] = useState<BlogForm>(emptyBlog);
   const [projectForm, setProjectForm] = useState<ProjectForm>(emptyProject);
-  const [projectOptions, setProjectOptions] = useState<{ slug: string; title: string }[]>([]);
-
   const showMsg = (msg: string) => {
     setMessage(msg);
     setTimeout(() => setMessage(''), 4000);
@@ -121,27 +116,8 @@ export default function AdminApp() {
     checkAuth();
   }, [checkAuth]);
 
-  const loadProjects = useCallback(async () => {
-    try {
-      const res = await apiFetch('/api/admin/content?type=projects');
-      const data = await res.json();
-      setProjectOptions(
-        (data.items || []).map((p: ListItem) => ({
-          slug: p.slug,
-          title: p.title || p.slug,
-        }))
-      );
-    } catch {
-      /* ignore */
-    }
-  }, [apiFetch]);
-
   useEffect(() => {
-    if (authed) loadProjects();
-  }, [authed, loadProjects]);
-
-  useEffect(() => {
-    if (authed && view === 'list' && section !== 'timeline') loadList();
+    if (authed && view === 'list') loadList();
   }, [authed, view, section, contentType, loadList]);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -371,27 +347,13 @@ export default function AdminApp() {
         >
           Projects
         </button>
-        <button
-          type="button"
-          className={`tab${section === 'timeline' ? ' tab--active' : ''}`}
-          onClick={() => {
-            setSection('timeline');
-            setView('list');
-          }}
-        >
-          Timelines
-        </button>
       </div>
 
       {message && (
         <div className={`admin-msg${message.includes('Failed') ? ' error' : ''}`}>{message}</div>
       )}
 
-      {section === 'timeline' && (
-        <TimelineAdmin apiFetch={apiFetch} showMsg={showMsg} projects={projectOptions} />
-      )}
-
-      {section !== 'timeline' && view === 'list' && (
+      {view === 'list' && (
         <div className="block">
           <div className="panel-head">
             <h3 className="subheading" style={{ margin: 0 }}>
@@ -457,7 +419,7 @@ export default function AdminApp() {
         </div>
       )}
 
-      {section !== 'timeline' && view === 'edit' && contentType === 'blog' && (
+      {view === 'edit' && contentType === 'blog' && (
         <div className="block">
           <div className="panel-head">
             <h3 className="subheading" style={{ margin: 0 }}>
@@ -561,7 +523,7 @@ export default function AdminApp() {
         </div>
       )}
 
-      {section !== 'timeline' && view === 'edit' && contentType === 'projects' && (
+      {view === 'edit' && contentType === 'projects' && (
         <div className="block">
           <div className="panel-head">
             <h3 className="subheading" style={{ margin: 0 }}>

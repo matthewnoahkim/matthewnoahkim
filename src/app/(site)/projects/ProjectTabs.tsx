@@ -3,8 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import type { Project } from '@/lib/content';
-import { projectHasTimeline } from '@/lib/project-meta';
-
 interface ProjectTabsProps {
   codingProjects: Project[];
   origamiProjects: Project[];
@@ -46,12 +44,6 @@ export default function ProjectTabs({ codingProjects, origamiProjects }: Project
                 <strong>{project.title}</strong>
               </Link>
               <span className="entry-desc">{project.description}</span>
-              {projectHasTimeline(project) && (
-                <>
-                  <br />
-                  <Link href={`/projects/${project.slug}/timeline`}>Timeline →</Link>
-                </>
-              )}
               {project.tags.length > 0 && (
                 <span className="entry-tags">Tags: {project.tags.join(', ')}</span>
               )}
