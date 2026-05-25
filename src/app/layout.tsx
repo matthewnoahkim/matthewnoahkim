@@ -26,23 +26,20 @@ export default function RootLayout({
               <Link href="/">Matthew Kim</Link>
             </h1>
             <div className="tagline-box">
-              High School Student
+              Math
               <span className="tagline-sep">•</span>
-              Science Olympiad
+              Physics
               <span className="tagline-sep">•</span>
-              FEA
+              Engineering
               <span className="tagline-sep">•</span>
-              Metamaterials
+              Computer Science
               <span className="tagline-sep">•</span>
-              Web Development
-              <br />
+              Art              <br />
               <Link href="/">Home</Link>
               <span className="tagline-sep">•</span>
               <Link href="/projects">Projects</Link>
               <span className="tagline-sep">•</span>
               <Link href="/blog">Blog</Link>
-              <span className="tagline-sep">•</span>
-              <Link href="/about">About</Link>
             </div>
           </header>
           <main>{children}</main>
@@ -53,10 +50,6 @@ export default function RootLayout({
             </p>
             <p>
               <a href="mailto:mattnoahkim@gmail.com">Email</a>
-              <span className="footer-sep">·</span>
-              <a href="https://github.com/matthewnoahkim" target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
               <span className="footer-sep">·</span>
               <a
                 href="https://discord.com/users/1130877958844846190"

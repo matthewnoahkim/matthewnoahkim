@@ -1,4 +1,3 @@
-/* Theme inspired by https://erikdemaine.org/ — blue palette instead of purple */
 
 :root {
   --blue: #004488;
@@ -227,6 +226,11 @@ p:last-child {
   text-align: center;
   margin-top: 0.5ex;
   margin-bottom: 1.5em;
+}
+
+.heading-sep {
+  color: var(--blue);
+  font-weight: bold;
 }
 
 .block {

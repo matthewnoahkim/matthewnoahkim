@@ -8,15 +8,22 @@ export default function HomePage() {
   return (
     <div>
       <p className="heading">
-        Finite Element Analysis, reconfigurable metamaterials, and JavaScript tools.
+        <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">
+          Google Scholar
+        </a>
+        <span className="heading-sep"> , </span>
+        <a href="https://github.com/matthewnoahkim" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        <span className="heading-sep"> , </span>
+        <a
+          href="https://www.flickr.com/people/199674925@N06/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Origami Gallery
+        </a>
       </p>
-
-      <div className="block">
-        <p>
-          Hi, I&apos;m Matthew — a high school student and Science Olympiad competitor. I spend
-          much of my time running simulations on origami models and building web tools for my team.
-        </p>
-      </div>
 
       <h2 className="section-bar">Recent Projects</h2>
       <div className="block">
