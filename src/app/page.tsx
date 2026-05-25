@@ -7,52 +7,54 @@ export default function HomePage() {
 
   return (
     <div>
-      <section style={{ marginBottom: '40px' }}>
-        <p>
-          Hi, I'm Matthew — a high school student and Science Olympiad competitor. I'm interested in 
-          <strong> Finite Element Analysis</strong>, <strong>Reconfigurable Metamaterials</strong>, 
-          and <strong>JavaScript Web Development</strong>.
-        </p>
-        <p>
-          I like exploring computational mechanics and building web tools in my free time.
-        </p>
-      </section>
+      <p className="heading">
+        Finite Element Analysis, reconfigurable metamaterials, and JavaScript tools.
+      </p>
 
-      <section style={{ marginBottom: '40px' }}>
-        <h2 style={{ fontSize: '18px', marginBottom: '15px' }}>Recent Projects</h2>
+      <div className="block">
+        <p>
+          Hi, I&apos;m Matthew — a high school student and Science Olympiad competitor. I spend
+          much of my time running simulations on origami models and building web tools for my team.
+        </p>
+      </div>
+
+      <h2 className="section-bar">Recent Projects</h2>
+      <div className="block">
         {projects.length > 0 ? (
-          <ul style={{ paddingLeft: '20px' }}>
+          <ul className="entry-list">
             {projects.map((project) => (
-              <li key={project.slug} style={{ marginBottom: '8px' }}>
+              <li key={project.slug}>
                 <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-                {' — '}
-                <span style={{ color: '#666' }}>{project.description}</span>
+                <span className="entry-desc"> — {project.description}</span>
               </li>
             ))}
           </ul>
         ) : (
           <p>No projects yet.</p>
         )}
-        <p><Link href="/projects">View all projects →</Link></p>
-      </section>
+        <p className="more-link">
+          <Link href="/projects">View all projects →</Link>
+        </p>
+      </div>
 
-      <section style={{ marginBottom: '40px' }}>
-        <h2 style={{ fontSize: '18px', marginBottom: '15px' }}>Recent Posts</h2>
+      <h2 className="section-bar">Recent Posts</h2>
+      <div className="block">
         {posts.length > 0 ? (
-          <ul style={{ paddingLeft: '20px' }}>
+          <ul className="entry-list">
             {posts.map((post) => (
-              <li key={post.slug} style={{ marginBottom: '8px' }}>
+              <li key={post.slug}>
                 <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                {' '}
-                <span style={{ color: '#666', fontSize: '14px' }}>({post.date})</span>
+                <span className="entry-date"> ({post.date})</span>
               </li>
             ))}
           </ul>
         ) : (
           <p>No posts yet.</p>
         )}
-        <p><Link href="/blog">View all posts →</Link></p>
-      </section>
+        <p className="more-link">
+          <Link href="/blog">View all posts →</Link>
+        </p>
+      </div>
     </div>
   );
 }

@@ -12,21 +12,21 @@ export default function BlogPage() {
 
   return (
     <div>
-      <h2 style={{ fontSize: '20px', marginBottom: '20px' }}>Blog</h2>
-      
-      <p style={{ marginBottom: '30px' }}>
+      <h2 className="section-bar">Blog</h2>
+
+      <p className="lede">
         Notes on FEA, metamaterials, JavaScript, and other things I'm learning.
       </p>
 
       {posts.length > 0 ? (
-        <ul style={{ paddingLeft: '20px' }}>
+        <ul className="entry-list">
           {posts.map((post) => (
-            <li key={post.slug} style={{ marginBottom: '15px' }}>
-              <Link href={`/blog/${post.slug}`}><strong>{post.title}</strong></Link>
-              {' '}
-              <span style={{ color: '#666', fontSize: '14px' }}>({post.date})</span>
-              <br />
-              <span style={{ color: '#666' }}>{post.description}</span>
+            <li key={post.slug}>
+              <Link href={`/blog/${post.slug}`}>
+                <strong>{post.title}</strong>
+              </Link>
+              <span className="entry-date"> ({post.date})</span>
+              <span className="entry-desc">{post.description}</span>
             </li>
           ))}
         </ul>

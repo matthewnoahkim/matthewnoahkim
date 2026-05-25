@@ -19,32 +19,55 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body style={{ maxWidth: '700px', margin: '0 auto', padding: '20px' }}>
-        <header style={{ marginBottom: '40px', borderBottom: '1px solid #ccc', paddingBottom: '20px' }}>
-          <h1 style={{ margin: '0 0 10px 0', fontSize: '24px' }}>
-            <Link href="/" style={{ color: '#111', textDecoration: 'none' }}>Matthew Kim</Link>
-          </h1>
-          <nav>
-            <Link href="/">Home</Link>
-            {' | '}
-            <Link href="/projects">Projects</Link>
-            {' | '}
-            <Link href="/blog">Blog</Link>
-            {' | '}
-            <Link href="/about">About</Link>
-          </nav>
-        </header>
-        <main>{children}</main>
-        <footer style={{ marginTop: '60px', paddingTop: '20px', borderTop: '1px solid #ccc', fontSize: '14px', color: '#666' }}>
-          <p>© {new Date().getFullYear()} Matthew Kim</p>
-          <p>
-            <a href="mailto:mattnoahkim@gmail.com">Email</a>
-            {' · '}
-            <a href="https://github.com/matthewnoahkim" target="_blank" rel="noopener noreferrer">GitHub</a>
-            {' · '}
-            <a href="https://discord.com/users/1130877958844846190" target="_blank" rel="noopener noreferrer">Discord</a>
-          </p>
-        </footer>
+      <body>
+        <div className="site">
+          <header>
+            <h1 className="site-title">
+              <Link href="/">Matthew Kim</Link>
+            </h1>
+            <div className="tagline-box">
+              High School Student
+              <span className="tagline-sep">•</span>
+              Science Olympiad
+              <span className="tagline-sep">•</span>
+              FEA
+              <span className="tagline-sep">•</span>
+              Metamaterials
+              <span className="tagline-sep">•</span>
+              Web Development
+              <br />
+              <Link href="/">Home</Link>
+              <span className="tagline-sep">•</span>
+              <Link href="/projects">Projects</Link>
+              <span className="tagline-sep">•</span>
+              <Link href="/blog">Blog</Link>
+              <span className="tagline-sep">•</span>
+              <Link href="/about">About</Link>
+            </div>
+          </header>
+          <main>{children}</main>
+          <footer className="site-footer">
+            <p>
+              Last updated {new Date().getFullYear()} by{' '}
+              <Link href="/">Matthew Kim</Link>.
+            </p>
+            <p>
+              <a href="mailto:mattnoahkim@gmail.com">Email</a>
+              <span className="footer-sep">·</span>
+              <a href="https://github.com/matthewnoahkim" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+              <span className="footer-sep">·</span>
+              <a
+                href="https://discord.com/users/1130877958844846190"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Discord
+              </a>
+            </p>
+          </footer>
+        </div>
       </body>
     </html>
   );

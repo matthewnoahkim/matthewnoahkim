@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = getBlogPost(slug);
-  
+
   if (!post) {
     return {};
   }
@@ -38,19 +38,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <div>
-      <p style={{ marginBottom: '20px' }}>
+    <article>
+      <p className="back-link">
         <Link href="/blog">← Back to blog</Link>
       </p>
 
-      <h2 style={{ fontSize: '20px', marginBottom: '5px' }}>{post.title}</h2>
-      <p style={{ color: '#666', fontSize: '14px', marginBottom: '20px' }}>
+      <h2 className="section-bar">{post.title}</h2>
+      <p className="post-meta">
         {post.date} · {post.readingTime}
       </p>
 
       <hr />
 
       <MDXContent source={post.content} />
-    </div>
+    </article>
   );
 }

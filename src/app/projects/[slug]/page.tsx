@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  
+
   if (!project) {
     return {};
   }
@@ -38,22 +38,28 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <div>
-      <p style={{ marginBottom: '20px' }}>
+    <article>
+      <p className="back-link">
         <Link href="/projects">← Back to projects</Link>
       </p>
 
-      <h2 style={{ fontSize: '20px', marginBottom: '10px' }}>{project.title}</h2>
-      <p style={{ color: '#666', marginBottom: '20px' }}>{project.description}</p>
+      <h2 className="section-bar">{project.title}</h2>
+      <p className="lede">{project.description}</p>
 
       {(project.links.github || project.links.demo) && (
-        <p style={{ marginBottom: '20px' }}>
+        <p className="project-links">
           {project.links.demo && (
-            <a href={project.links.demo} target="_blank" rel="noopener noreferrer">Live Demo</a>
+            <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
+              Live Demo
+            </a>
           )}
-          {project.links.demo && project.links.github && ' · '}
+          {project.links.demo && project.links.github && (
+            <span className="site-nav-sep"> · </span>
+          )}
           {project.links.github && (
-            <a href={project.links.github} target="_blank" rel="noopener noreferrer">Source Code</a>
+            <a href={project.links.github} target="_blank" rel="noopener noreferrer">
+              Source Code
+            </a>
           )}
         </p>
       )}
@@ -61,6 +67,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <hr />
 
       <MDXContent source={project.content} />
-    </div>
+    </article>
   );
 }

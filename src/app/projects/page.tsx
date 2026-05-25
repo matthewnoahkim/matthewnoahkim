@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
 import { getProjects } from '@/lib/content';
 import ProjectTabs from './ProjectTabs';
 
@@ -15,11 +14,9 @@ export default function ProjectsPage() {
 
   return (
     <div>
-      <h2 style={{ fontSize: '20px', marginBottom: '20px' }}>Projects</h2>
-      
-      <p style={{ marginBottom: '30px' }}>
-        A collection of research projects, simulations, and web tools.
-      </p>
+      <h2 className="section-bar">Projects</h2>
+
+      <p className="lede">A collection of research projects, simulations, and web tools.</p>
 
       <ProjectTabs codingProjects={codingProjects} origamiProjects={origamiProjects} />
     </div>
