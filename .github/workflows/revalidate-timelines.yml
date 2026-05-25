@@ -1,0 +1,21 @@
+name: Revalidate project timelines
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  revalidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger site revalidation
+        run: |
+          if [ -z "${{ secrets.REVALIDATE_URL }}" ] || [ -z "${{ secrets.REVALIDATE_SECRET }}" ]; then
+            echo "Set REVALIDATE_URL and REVALIDATE_SECRET repo secrets to enable."
+            exit 0
+          fi
+          curl -fsS -X POST "${{ secrets.REVALIDATE_URL }}" \
+            -H "Authorization: Bearer ${{ secrets.REVALIDATE_SECRET }}" \
+            -H "Content-Type: application/json" \
+            -d '{"paths":["/projects"]}'

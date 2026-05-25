@@ -2,8 +2,10 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import TimelineAdmin from './TimelineAdmin';
 
 type ContentType = 'blog' | 'projects';
+type AdminSection = ContentType | 'timeline';
 type View = 'list' | 'edit';
 
 interface ListItem {
@@ -66,13 +68,15 @@ export default function AdminApp() {
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [message, setMessage] = useState('');
-  const [contentType, setContentType] = useState<ContentType>('blog');
+  const [section, setSection] = useState<AdminSection>('blog');
+  const contentType = section === 'timeline' ? 'projects' : section;
   const [view, setView] = useState<View>('list');
   const [items, setItems] = useState<ListItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [blogForm, setBlogForm] = useState<BlogForm>(emptyBlog);
   const [projectForm, setProjectForm] = useState<ProjectForm>(emptyProject);
+  const [projectOptions, setProjectOptions] = useState<{ slug: string; title: string }[]>([]);
 
   const showMsg = (msg: string) => {
     setMessage(msg);
@@ -117,9 +121,28 @@ export default function AdminApp() {
     checkAuth();
   }, [checkAuth]);
 
+  const loadProjects = useCallback(async () => {
+    try {
+      const res = await apiFetch('/api/admin/content?type=projects');
+      const data = await res.json();
+      setProjectOptions(
+        (data.items || []).map((p: ListItem) => ({
+          slug: p.slug,
+          title: p.title || p.slug,
+        }))
+      );
+    } catch {
+      /* ignore */
+    }
+  }, [apiFetch]);
+
   useEffect(() => {
-    if (authed && view === 'list') loadList();
-  }, [authed, view, contentType, loadList]);
+    if (authed) loadProjects();
+  }, [authed, loadProjects]);
+
+  useEffect(() => {
+    if (authed && view === 'list' && section !== 'timeline') loadList();
+  }, [authed, view, section, contentType, loadList]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -330,9 +353,9 @@ export default function AdminApp() {
       <div className="tabs">
         <button
           type="button"
-          className={`tab${contentType === 'blog' ? ' tab--active' : ''}`}
+          className={`tab${section === 'blog' ? ' tab--active' : ''}`}
           onClick={() => {
-            setContentType('blog');
+            setSection('blog');
             setView('list');
           }}
         >
@@ -340,13 +363,23 @@ export default function AdminApp() {
         </button>
         <button
           type="button"
-          className={`tab${contentType === 'projects' ? ' tab--active' : ''}`}
+          className={`tab${section === 'projects' ? ' tab--active' : ''}`}
           onClick={() => {
-            setContentType('projects');
+            setSection('projects');
             setView('list');
           }}
         >
           Projects
+        </button>
+        <button
+          type="button"
+          className={`tab${section === 'timeline' ? ' tab--active' : ''}`}
+          onClick={() => {
+            setSection('timeline');
+            setView('list');
+          }}
+        >
+          Timelines
         </button>
       </div>
 
@@ -354,7 +387,11 @@ export default function AdminApp() {
         <div className={`admin-msg${message.includes('Failed') ? ' error' : ''}`}>{message}</div>
       )}
 
-      {view === 'list' && (
+      {section === 'timeline' && (
+        <TimelineAdmin apiFetch={apiFetch} showMsg={showMsg} projects={projectOptions} />
+      )}
+
+      {section !== 'timeline' && view === 'list' && (
         <div className="block">
           <div className="panel-head">
             <h3 className="subheading" style={{ margin: 0 }}>
@@ -420,7 +457,7 @@ export default function AdminApp() {
         </div>
       )}
 
-      {view === 'edit' && contentType === 'blog' && (
+      {section !== 'timeline' && view === 'edit' && contentType === 'blog' && (
         <div className="block">
           <div className="panel-head">
             <h3 className="subheading" style={{ margin: 0 }}>
@@ -524,7 +561,7 @@ export default function AdminApp() {
         </div>
       )}
 
-      {view === 'edit' && contentType === 'projects' && (
+      {section !== 'timeline' && view === 'edit' && contentType === 'projects' && (
         <div className="block">
           <div className="panel-head">
             <h3 className="subheading" style={{ margin: 0 }}>

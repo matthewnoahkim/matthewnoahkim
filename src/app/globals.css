@@ -521,6 +521,46 @@ p:last-child {
   flex: 1;
 }
 
+/* Project timeline */
+
+.timeline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.timeline-item {
+  margin-bottom: 2em;
+  padding-bottom: 1.5em;
+  border-bottom: 1px solid #cccccc;
+  clear: both;
+}
+
+.timeline-item:last-child {
+  border-bottom: none;
+}
+
+.timeline-date {
+  font-size: smaller;
+  color: var(--text-muted);
+  margin-bottom: 0.25em;
+}
+
+.timeline-badge {
+  color: var(--blue);
+  font-style: italic;
+}
+
+.timeline-desc {
+  margin-bottom: 0.75em;
+}
+
+.timeline-note {
+  font-size: smaller;
+  color: var(--text-muted);
+  margin-top: 0.5em;
+}
+
 /* Markdown / figures (Erik .image borders) */
 
 .md-content {
