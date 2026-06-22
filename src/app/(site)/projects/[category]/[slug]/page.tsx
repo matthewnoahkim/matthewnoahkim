@@ -1,16 +1,20 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import { getProject, getProjects } from '@/lib/content';
+import {
+  CATEGORY_LABELS,
+  isProjectCategory,
+} from '@/lib/project-categories';
 import { MDXContent } from '@/lib/mdx';
+import ProjectBreadcrumbs from '../../ProjectBreadcrumbs';
 
 interface ProjectPageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ category: string; slug: string }>;
 }
 
 export async function generateStaticParams() {
-  const projects = getProjects();
-  return projects.map((project) => ({
+  return getProjects().map((project) => ({
+    category: project.category,
     slug: project.slug,
   }));
 }
@@ -18,11 +22,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-
-  if (!project) {
-    return {};
-  }
-
+  if (!project) return {};
   return {
     title: project.title,
     description: project.description,
@@ -30,18 +30,26 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
-  const { slug } = await params;
+  const { category: categoryParam, slug } = await params;
+
+  if (!isProjectCategory(categoryParam)) {
+    notFound();
+  }
+
   const project = getProject(slug);
 
-  if (!project) {
+  if (!project || project.category !== categoryParam) {
     notFound();
   }
 
   return (
     <article>
-      <p className="back-link">
-        <Link href="/projects">← Back to projects</Link>
-      </p>
+      <ProjectBreadcrumbs
+        items={[
+          { label: CATEGORY_LABELS[project.category] },
+          { label: project.title },
+        ]}
+      />
 
       <h2 className="section-bar">{project.title}</h2>
       <p className="lede">{project.description}</p>
@@ -50,7 +58,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <p className="project-links">
           {project.links.demo && (
             <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
-              Live Demo
+              {project.category === 'coding' ? 'Visit site' : 'Live Demo'}
             </a>
           )}
           {project.links.demo && project.links.github && (

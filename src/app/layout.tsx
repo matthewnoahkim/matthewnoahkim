@@ -1,14 +1,19 @@
 import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import './globals.css';
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-sans',
+});
 
 export const metadata: Metadata = {
   title: {
     default: 'Matthew Kim',
     template: '%s | Matthew Kim',
   },
-  description: 'Mechanical engineer specializing in FEA, metamaterials, and web development.',
-  keywords: ['mechanical engineer', 'FEA', 'finite element analysis', 'metamaterials', 'web development'],
-  authors: [{ name: 'Matthew Kim' }],
+  description: 'Mechanical engineering and computer science projects.',
 };
 
 export default function RootLayout({
@@ -17,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <body>{children}</body>
     </html>
   );

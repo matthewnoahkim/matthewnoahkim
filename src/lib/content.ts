@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import readingTime from 'reading-time';
+import { isProjectCategory, type ProjectCategory } from './project-categories';
 
 const contentDirectory = path.join(process.cwd(), 'content');
 
@@ -26,7 +27,7 @@ export interface Project {
     github?: string;
   };
   featured: boolean;
-  category: 'coding' | 'origami';
+  category: ProjectCategory;
   content: string;
 }
 
@@ -91,7 +92,7 @@ export function getProjects(): Project[] {
       tags: data.tags || [],
       links: data.links || {},
       featured: data.featured || false,
-      category: data.category || 'coding',
+      category: isProjectCategory(data.category) ? data.category : 'coding',
       content,
     } as Project;
   });
@@ -106,6 +107,10 @@ export function getProject(slug: string): Project | null {
 
 export function getFeaturedProjects(): Project[] {
   return getProjects().filter((project) => project.featured);
+}
+
+export function getProjectsByCategory(category: ProjectCategory): Project[] {
+  return getProjects().filter((project) => project.category === category);
 }
 
 export function getAllTags(items: { tags: string[] }[]): string[] {

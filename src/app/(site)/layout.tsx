@@ -1,6 +1,14 @@
 import Link from 'next/link';
+import { getProjects } from '@/lib/content';
+import SiteSidebarNav from './SiteSidebarNav';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  const projects = getProjects().map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    category: p.category,
+  }));
+
   return (
     <div className="site">
       <header className="site-header">
@@ -8,18 +16,13 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <Link href="/">Matthew Kim</Link>
         </h1>
         <p className="site-tagline">
-          Math · Physics · Engineering · Computer Science · Art
+          Mechanical Engineering and Computer Science
         </p>
       </header>
 
       <div className="site-body">
         <aside className="site-sidebar">
-          <nav className="primary-nav" aria-label="Primary">
-            <Link href="/">Home</Link>
-            <Link href="/projects">Projects</Link>
-            <Link href="/blog">Blog</Link>
-            <Link href="/admin">Admin</Link>
-          </nav>
+          <SiteSidebarNav projects={projects} />
         </aside>
 
         <div className="site-main">

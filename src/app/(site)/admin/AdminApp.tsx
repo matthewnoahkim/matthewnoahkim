@@ -2,6 +2,12 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import {
+  CATEGORY_LABELS,
+  PROJECT_CATEGORIES,
+  isProjectCategory,
+  type ProjectCategory,
+} from '@/lib/project-categories';
 type ContentType = 'blog' | 'projects';
 type View = 'list' | 'edit';
 
@@ -31,7 +37,7 @@ interface ProjectForm {
   description: string;
   tags: string;
   featured: boolean;
-  category: 'coding' | 'origami';
+  category: ProjectCategory;
   demoLink: string;
   githubLink: string;
   content: string;
@@ -175,7 +181,7 @@ export default function AdminApp() {
           description: fm.description || '',
           tags: (fm.tags || []).join(', '),
           featured: Boolean(fm.featured),
-          category: fm.category === 'origami' ? 'origami' : 'coding',
+          category: isProjectCategory(String(fm.category)) ? fm.category : 'coding',
           demoLink: fm.links?.demo || '',
           githubLink: fm.links?.github || '',
           content: data.content || '',
@@ -580,12 +586,15 @@ export default function AdminApp() {
                 onChange={(e) =>
                   setProjectForm((f) => ({
                     ...f,
-                    category: e.target.value as 'coding' | 'origami',
+                    category: e.target.value as ProjectCategory,
                   }))
                 }
               >
-                <option value="coding">Coding</option>
-                <option value="origami">Origami</option>
+                {PROJECT_CATEGORIES.filter((c) => c !== 'origami').map((category) => (
+                  <option key={category} value={category}>
+                    {CATEGORY_LABELS[category]}
+                  </option>
+                ))}
               </select>
             </div>
             <div className="form-field">

@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { getBlogPosts, getProjects } from '@/lib/content';
+import { PROJECT_CATEGORIES, categoryPath, projectPath } from '@/lib/project-categories';
 
 const baseUrl = 'https://matthewkim.dev';
 
@@ -14,8 +15,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const categoryRoutes = PROJECT_CATEGORIES.map((category) => ({
+    url: `${baseUrl}${categoryPath(category)}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.75,
+  }));
+
   const projectRoutes = projects.map((project) => ({
-    url: `${baseUrl}/projects/${project.slug}`,
+    url: `${baseUrl}${projectPath(project)}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
@@ -35,12 +43,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/projects`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
       url: `${baseUrl}/about`,
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
@@ -54,5 +56,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...staticRoutes, ...blogRoutes, ...projectRoutes];
+  return [...staticRoutes, ...blogRoutes, ...categoryRoutes, ...projectRoutes];
 }

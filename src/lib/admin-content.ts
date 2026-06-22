@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { isProjectCategory, type ProjectCategory } from './project-categories';
 import path from 'path';
 import matter from 'gray-matter';
 
@@ -19,7 +20,7 @@ export interface ProjectFields {
   description: string;
   tags: string[];
   featured: boolean;
-  category: 'coding' | 'origami';
+  category: ProjectCategory;
   demoLink: string;
   githubLink: string;
 }
@@ -159,7 +160,7 @@ export function parseProjectFrontmatter(data: Record<string, unknown>): ProjectF
     description: String(data.description || ''),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     featured: Boolean(data.featured),
-    category: data.category === 'origami' ? 'origami' : 'coding',
+    category: isProjectCategory(String(data.category)) ? (data.category as ProjectCategory) : 'coding',
     demoLink: links.demo || '',
     githubLink: links.github || '',
   };

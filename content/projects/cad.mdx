@@ -1,20 +1,20 @@
 ---
-title: ".fold → .stl Converter"
-description: "A tool I needed for running simulations on my origami models."
-tags: ["CAD", "Origami", "FEA"]
+title: "CAD"
+description: "Computer-aided design for origami structures, mechanisms, and competition builds."
+tags: ["CAD", "Origami", "SolidWorks"]
 links:
   demo: "https://cadorigami.com/"
 featured: true
-category: "coding"
+category: "research"
 ---
 
-I design origami structures and run FEA simulations on them. The problem is that origami design software exports `.fold` files, but simulation software needs `.stl` meshes. There wasn't a good way to convert between them.
+I design origami structures and run simulations on them. Origami design software exports `.fold` files, but simulation software needs `.stl` meshes — so I built tools to bridge that gap.
 
 ## The gap
 
 The `.fold` format stores crease patterns — lines on a flat sheet that tell you where to fold. It's great for designing origami, but useless for simulation. I needed actual 3D geometry.
 
-Existing converters either didn't exist or produced garbage meshes with holes and self-intersections. FEA solvers hate that.
+Existing converters either didn't exist or produced meshes with holes and self-intersections. FEA solvers hate that.
 
 ## What I built
 
