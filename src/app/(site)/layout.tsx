@@ -15,9 +15,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <h1 className="site-title">
           <Link href="/">Matthew Kim</Link>
         </h1>
-        <p className="site-tagline">
-          Mechanical Engineering and Computer Science
-        </p>
       </header>
 
       <div className="site-body">
