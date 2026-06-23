@@ -2,6 +2,8 @@
 :root {
   --text: #000000;
   --text-muted: #000000;
+  --link: #1a73e8;
+  --link-hover: #174ea6;
   --bg: #ffffff;
   --border: #dadce0;
   --font-mono: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', Consolas, monospace;
@@ -39,17 +41,17 @@ body {
 
 a:link,
 a:visited {
-  color: var(--text);
+  color: var(--link);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--text);
+  color: var(--link-hover);
   text-decoration: underline;
 }
 
 a:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--link);
   outline-offset: 2px;
 }
 
@@ -164,12 +166,7 @@ p:last-child {
   line-height: 1.3;
 }
 
-.site-title a {
-  color: var(--text);
-}
-
 .site-title a:hover {
-  color: var(--text);
   text-decoration: none;
 }
 
@@ -184,7 +181,14 @@ p:last-child {
   font-weight: 400;
 }
 
-.primary-nav > a,
+.primary-nav > a {
+  display: block;
+  padding: 0.25rem 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
 .nav-outline-root {
   color: var(--text);
   display: block;
@@ -195,15 +199,13 @@ p:last-child {
 }
 
 .primary-nav a:hover,
-.nav-outline-root:hover,
 .nav-outline-leaf:hover {
-  color: var(--text);
   background: none;
   text-decoration: none;
 }
 
 .nav-link--active {
-  color: var(--text) !important;
+  color: var(--link) !important;
   font-weight: 700 !important;
   background: none !important;
   border: none !important;
@@ -266,7 +268,6 @@ p:last-child {
   font-size: var(--font-nav);
   font-weight: 400;
   line-height: 1.45;
-  color: var(--text);
   padding: 0.15rem 0;
   margin: 0;
   background: none;
@@ -275,13 +276,11 @@ p:last-child {
 }
 
 .nav-outline-leaf:hover {
-  color: var(--text);
   background: none;
   text-decoration: none;
 }
 
 .nav-outline-leaf.nav-link--active {
-  color: var(--text);
   font-weight: 700;
 }
 
@@ -321,14 +320,6 @@ p:last-child {
   margin-bottom: 0.35em;
 }
 
-.site-footer a {
-  color: var(--text);
-}
-
-.site-footer a:hover {
-  color: var(--text);
-}
-
 /* Page content */
 
 .page-intro {
@@ -349,15 +340,6 @@ p:last-child {
   margin-top: 2em;
   margin-bottom: 1em;
   clear: both;
-}
-
-.section-bar a:link,
-.section-bar a:visited {
-  color: var(--text);
-}
-
-.section-bar a:hover {
-  color: var(--text);
 }
 
 .heading {
@@ -392,10 +374,6 @@ p:last-child {
 .back-link {
   margin-bottom: 1em;
   font-size: var(--font-small);
-}
-
-.back-link a {
-  color: var(--text);
 }
 
 .post-meta {
@@ -450,7 +428,6 @@ p:last-child {
 
 .entry-list a strong {
   font-weight: 500;
-  color: var(--text);
 }
 
 .more-link {
@@ -460,10 +437,6 @@ p:last-child {
 .project-links {
   margin-bottom: 1.25em;
   font-size: var(--font-small);
-}
-
-.project-links a {
-  color: var(--text);
 }
 
 /* Project categories */
@@ -530,10 +503,6 @@ p:last-child {
 .breadcrumbs-current {
   color: var(--text);
   font-weight: 500;
-}
-
-.breadcrumbs a {
-  color: var(--text);
 }
 
 .section-bar:first-child,
@@ -692,7 +661,7 @@ p:last-child {
   padding: 0;
   border: none;
   background: none;
-  color: var(--text);
+  color: var(--link);
   font-family: inherit;
   font-size: inherit;
   cursor: pointer;
@@ -701,15 +670,15 @@ p:last-child {
 }
 
 .btn-link:hover {
-  color: var(--text);
+  color: var(--link-hover);
 }
 
 .btn-link-danger {
-  color: #c5221f;
+  color: var(--link);
 }
 
 .btn-link-danger:hover {
-  color: #a50e0e;
+  color: var(--link-hover);
 }
 
 .admin-table {
@@ -812,10 +781,6 @@ p:last-child {
   color: var(--text);
   margin-top: 1em;
   margin-bottom: 0.5em;
-}
-
-.md-content a {
-  color: var(--text);
 }
 
 .md-content blockquote {
