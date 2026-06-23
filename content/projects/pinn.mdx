@@ -1,19 +1,129 @@
 ---
-title: "PINN"
-description: "Physics-informed neural networks for learning and predicting physical systems."
-tags: ["Machine Learning", "Physics", "Research"]
+title: "Metamaterial Generator"
+description: "Generative AI for designing topology-optimized unit cells."
+tags: ["Machine Learning", "Metamaterials", "Topology Optimization", "Research"]
 featured: false
 category: "research"
 ---
 
-Physics-informed neural networks (PINNs) embed governing equations into the training loss so a model learns solutions that respect physical laws, not just fit data.
+After my ASI project on programmable origami metamaterials, I became interested in a broader question: if geometry can control mechanical behavior, can artificial intelligence help generate useful geometries automatically?
 
-## Why PINNs
+This project explored how generative AI could be used to design 2D metamaterial unit cells. Each unit cell was represented as a black-and-white image, where white pixels represented solid material and black pixels represented empty space. Although this representation was simple, it turned a mechanical design problem into something that could be studied through images, datasets, and generative models.
 
-Traditional ML can interpolate but often violates conservation laws or boundary conditions. PINNs penalize those violations during training, which helps when data is sparse or expensive to collect.
+## Research Question
 
-## Current work
+> **Can a generative AI model learn patterns from topology-optimized metamaterial designs and generate new candidate unit cells with useful mechanical behavior?**
 
-Exploring PINNs for problems connected to my structural and origami research — coupling simulation intuition with learned surrogates for faster iteration.
+I approached the project as an engineering design pipeline rather than only a machine learning experiment. The goal was not just to make images that looked like metamaterials, but to generate structures that satisfied measurable design constraints such as volume fraction, connectivity, symmetry, manufacturability, and approximate stiffness.
 
-More results and write-ups coming as experiments progress.
+---
+
+## Project Motivation
+
+Metamaterials are engineered materials whose properties come from geometry rather than just composition. A small repeating unit cell can determine whether a larger structure is stiff, flexible, lightweight, energy-absorbing, or even auxetic.
+
+This idea made the project especially interesting to me because it connected several fields at once: mechanical engineering, topology optimization, image processing, machine learning, and computational design.
+
+Traditional topology optimization can search for efficient material layouts, but it is often computationally expensive and tied to a specific objective function. I wanted to explore whether a generative model could learn the visual and structural patterns of optimized unit cells, then propose new candidate designs more quickly.
+
+In other words, I was interested in whether AI could act as a design assistant: not replacing engineering analysis, but expanding the number of possible designs that engineers can evaluate.
+
+---
+
+## Project Evolution
+
+The project began with background research. I first learned the basic ideas behind topology optimization: how an algorithm distributes material inside a design space to meet an engineering objective, such as maximizing stiffness while using limited material. I also studied metamaterial unit cells as periodic building blocks whose geometry controls effective mechanical behavior.
+
+At first, I thought the main challenge would be training the generative model. But as the project developed, I realized that the harder engineering problem came before the model: defining what counts as a “good” generated design.
+
+A random black-and-white image can have the same volume fraction as a real metamaterial, but still be useless if the material is disconnected, too thin to manufacture, or mechanically meaningless. This changed the direction of the project. I stopped thinking of the generator as the entire project and started building the full workflow around it:
+
+**dataset creation → design labeling → model training → generated output → mechanical evaluation → comparison against baselines**
+
+That shift made the project more rigorous. Instead of asking, “Can I generate cool-looking unit cells?” I asked, “Can I generate candidates that are better than random patterns according to engineering metrics?”
+
+---
+
+## Dataset and Design Representation
+
+I represented each metamaterial unit cell as a binary image. This gave me a simple but powerful way to connect geometry and machine learning. Every pixel became a design decision: solid or void.
+
+The first dataset included simple synthetic patterns such as lattices, crosses, holes, rings, connected bars, and symmetric structures. These early examples helped me test the pipeline before using more realistic topology-optimized designs. Later, I planned to incorporate topology optimization outputs and published examples so that the model could learn from more physically meaningful structures.
+
+Each image could be labeled with basic design properties:
+
+- **Volume fraction:** how much material is present
+- **Connectivity:** whether the solid region forms a continuous load path
+- **Symmetry:** whether the structure is mirrored or rotationally balanced
+- **Manufacturability:** whether features are too thin or isolated
+- **Stiffness class:** a rough estimate of whether the design behaves like a weak, moderate, or stiff structure
+- **Auxetic-like behavior:** whether the geometry visually suggests possible negative Poisson’s ratio behavior
+
+This stage taught me that engineering datasets are not neutral. The way I generated, labeled, and filtered the dataset directly shaped what the model could learn.
+
+---
+
+## Evaluation Before Generation
+
+One of the most important decisions I made was to build evaluation tools before focusing on the generative model.
+
+At first, it was tempting to judge outputs visually. Some generated unit cells looked interesting, but visual quality alone was not enough. A pattern could look complex while still being disconnected or structurally weak. To avoid this, I wrote scripts to evaluate basic design-quality metrics.
+
+The simplest metric was volume fraction, which measured how much material the design used. This was important because a denser design is usually stronger “for free,” so stiffness comparisons are not meaningful unless material usage is controlled.
+
+Connectivity was another key metric. For a unit cell to be mechanically useful, the solid material should usually form a connected structure. Random binary images often failed this test because they produced scattered islands of material. By checking connected components, I could distinguish between images that merely matched a target density and images that had a plausible load path.
+
+I also considered symmetry and manufacturability. Symmetry helped identify more regular unit-cell structures, while manufacturability checks helped flag designs with extremely thin or disconnected features.
+
+This evaluation step changed how I viewed generative AI. The model was only one part of the system. The surrounding engineering logic — constraints, metrics, filters, and comparisons — was what made the generation meaningful.
+
+---
+
+## Baseline Generative Model
+
+I started with a simple convolutional autoencoder or variational autoencoder. This was a useful first model because it forced the network to compress a unit-cell image into a smaller latent representation, then reconstruct it.
+
+The baseline model helped me understand what the dataset contained. If the model could reconstruct simple unit cells, that meant it was learning some geometric structure. If it failed, that suggested either the model was too weak, the dataset was too inconsistent, or the binary representation needed improvement.
+
+The VAE stage also revealed a limitation of simple generative models. Generated outputs could become blurry, disconnected, or overly averaged. In a normal image-generation setting, slight blur may be acceptable. In a metamaterial design setting, it is a serious issue because a few pixels can determine whether a structure is connected or broken.
+
+That limitation helped motivate the next stage: a diffusion model.
+
+---
+
+## Diffusion Model Extension
+
+The diffusion model reframed generation as a denoising process. During training, clean unit-cell images were gradually corrupted with noise, and the model learned to reverse that process. During sampling, the model began with noise and gradually produced a new binary metamaterial-like design.
+
+I was especially interested in conditional generation. Instead of generating arbitrary structures, the model could be guided by a target property such as volume fraction, stiffness class, or symmetry class. This made the project closer to inverse design: starting with desired properties and generating candidate geometries that might satisfy them.
+
+A small 32×32 or 64×64 model was enough for this project because the goal was not photorealistic image generation. The goal was to test whether a compact generative model could learn meaningful structural patterns and satisfy simple engineering constraints better than random generation.
+
+---
+
+## Validation and Comparison
+
+To evaluate the generator, I compared several groups of designs:
+
+- **Random binary images** served as a baseline. These could match volume fraction, but often failed connectivity and manufacturability checks.
+- **Manual unit cells** represented human-designed patterns such as lattices, crosses, rings, and connected bars.
+- **Autoencoder or VAE-generated cells** showed what a simpler generative model could produce.
+- **Diffusion-generated cells** tested whether denoising-based generation could create more structurally meaningful candidates, especially when conditioned on target properties.
+
+The comparison mattered because it prevented the project from becoming a purely aesthetic demonstration. A generated design was only valuable if it performed better than a naive baseline according to measurable criteria.
+
+The most important result was the full workflow: I could generate unit-cell candidates, evaluate their structural quality, compare them against baselines, and identify which designs were worth further simulation.
+
+---
+
+## What I Learned
+
+This project helped me understand the difference between using AI as a black box and using AI as part of an engineering design process.
+
+The machine learning model was important, but it was not enough by itself. I had to think carefully about how the data was represented, what labels mattered, how to define useful constraints, and how to compare generated designs fairly. A model that produces attractive images is not necessarily producing good engineering designs.
+
+The project also showed me how STEM creativity can happen across many mediums. I worked with papers, binary images, Python scripts, datasets, neural networks, evaluation metrics, visualizations, and mechanical reasoning. Each medium gave me a different way to understand the same problem.
+
+Through this project, I became more interested in AI-assisted engineering design. I do not see generative AI as a replacement for simulation or physical testing. I see it as a way to explore design spaces more quickly, generate candidate structures, and help engineers ask better questions.
+
+The project began as a plan to train a model, but it evolved into something broader: a complete computational design pipeline for generating, filtering, and evaluating metamaterial unit cells.

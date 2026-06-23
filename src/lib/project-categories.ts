@@ -29,7 +29,7 @@ export const CATEGORY_PROJECT_ORDER: Record<
   Exclude<ProjectCategory, 'origami'>,
   string[]
 > = {
-  research: ['asi-science-fair', 'cad', 'fea', 'pinn'],
+  research: ['asi', 'cad', 'fea', 'pinn'],
   coding: ['andesite-trade', 'bell-plus', 'scio-ly', 'teamy', 'trytrim', 'lahsscioly'],
   builds: ['wind-blocker', 'air-trajectory', 'boomilever'],
 };
