@@ -31,6 +31,12 @@ export function isProjectCategory(value: string): value is ProjectCategory {
   return (PROJECT_CATEGORIES as readonly string[]).includes(value);
 }
 
+export const COMPLETE_PROJECT_SLUGS = new Set(['miura-ori', 'origami-strain']);
+
+export function isCompleteProject(slug: string): boolean {
+  return COMPLETE_PROJECT_SLUGS.has(slug);
+}
+
 export function projectPath(project: { category: ProjectCategory; slug: string }): string {
   return `/projects/${project.category}/${project.slug}`;
 }
@@ -44,8 +50,8 @@ export const CATEGORY_PROJECT_ORDER: Record<
   Exclude<ProjectCategory, 'origami'>,
   string[]
 > = {
-  research: ['asi', 'cad', 'fea', 'pinn'],
-  coding: ['andesite-trade', 'bell-plus', 'scio-ly', 'teamy', 'trytrim', 'lahsscioly'],
+  research: ['miura-ori', 'origami-strain', 'fea', 'pinn'],
+  coding: ['bell-plus', 'scio-ly', 'teamy', 'trytrim'],
   builds: ['wind-blocker', 'air-trajectory', 'boomilever'],
 };
 

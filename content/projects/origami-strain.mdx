@@ -1,0 +1,99 @@
+---
+title: "Origami Strain"
+description: " "
+tags: ["CAD", "Origami", "Strain"]
+links:
+  demo: "https://origamistrain.vercel.app"
+featured: true
+category: "research"
+---
+
+# Origami Strain
+
+## Custom Engineering-Strain Simulator for Origami Metamaterials
+
+**OrigamiStrain** is a web-based tool I built to analyze how Miura-Ori crease-pattern defects affect folding behavior. I made it because physical prototypes were too hard to measure, while full ANSYS simulations were too slow for quickly testing many defect designs.
+
+The goal was simple:
+
+**Take a crease pattern, fold it into 3D, and visualize where strain builds up.**
+
+## Why I Built It
+
+In my ASI project, I was comparing defects such as box pleats, reverse folds, and waterbomb-based modifications. Each defect changed the way the Miura-Ori folded, but I needed a faster way to compare them.
+
+Physical models helped me see the behavior, but they were inconsistent. ANSYS was more quantitative, but every small design change required:
+
+* cleaning the geometry
+* setting up the mesh
+* defining boundary conditions
+* rerunning the solver
+* checking if the simulation broke
+
+OrigamiStrain became a middle ground: simpler than full FEA, but much more useful than just looking at folded paper.
+
+## Workflow
+
+The process started in **Oriedita**, where I designed Miura-Ori crease patterns and added defects to a 32 × 32 Miura grid.
+
+Then OrigamiStrain:
+
+* parsed the exported `.fold` file
+* converted 2D vertices into a 3D folded model
+* triangulated the faces
+* identified crease lines and target fold angles
+* calculated current dihedral angles between neighboring faces
+* applied restoring forces when crease angles differed from their targets
+* added edge forces so panels resisted unrealistic stretching
+* relaxed the mesh toward the target folded state
+* visualized engineering strain as a color map
+
+This let me compare a normal Miura-Ori sheet against versions with defects and see where deformation concentrated.
+
+## Problems I Had to Solve
+
+**File parsing:**
+Oriedita was useful for designing crease patterns, but the exported `.fold` file was not ready for simulation. I had to extract vertices, faces, creases, and fold angles, then rebuild them into a structure my program could use.
+
+**Geometry cleanup:**
+Some faces were polygons, but the simulator worked better with triangles. I triangulated the faces while keeping crease information intact, so the folded model would not break or twist incorrectly.
+
+**Unrealistic deformation:**
+My early models moved too freely, almost like rubber sheets. To fix this, I added edge-length resistance so panels stayed more rigid while creases controlled the folding motion.
+
+**Fold-state comparison:**
+One final folded shape did not tell the whole story. I added fold-percentage sweeps so I could see how strain changed throughout the folding process.
+
+## What I Had to Learn
+
+To build the tool, I had to connect math, mechanics, and programming from several courses:
+
+* **Differential Equations for Engineers** — modeling change, systems of equations, PDEs
+* **Vector Calculus for Engineers** — 3D geometry, normals, gradients, surface reasoning
+* **The Finite Element Method** — weak form ideas, boundary conditions, elasticity, Deal.ii
+
+These courses helped me understand what simulation software was doing underneath, instead of treating ANSYS or FEA as a black box.
+
+## Skills Developed
+
+* Finite Element Analysis
+* ANSYS
+* Deal.ii
+* CAD
+* SpaceClaim
+* Oriedita
+* crease-pattern design
+* geometry processing
+* web-based engineering visualization
+
+## What It Taught Me
+
+OrigamiStrain showed me that engineering tools do not always need to be the most complex version of a solution. Full FEA was powerful, but for this stage of my project, I needed something faster and more specific.
+
+The program helped me move from:
+
+**“This prototype feels different”**
+to
+**“This defect creates strain in this region during this part of the fold.”**
+
+That shift made the project much more measurable. It also helped me realize that I enjoy building tools that connect physical intuition, math, code, and visualization.

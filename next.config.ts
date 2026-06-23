@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
+        source: '/projects/research/asi',
+        destination: '/projects/research/miura-ori',
+        permanent: true,
+      },
+      {
         source: '/projects/fun',
         destination: '/fun',
         permanent: true,

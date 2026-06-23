@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getProject, getProjects } from '@/lib/content';
 import {
   CATEGORY_LABELS,
+  isCompleteProject,
   isProjectCategory,
 } from '@/lib/project-categories';
 import { MDXContent } from '@/lib/mdx';
@@ -54,7 +55,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <h2 className="section-bar">{project.title}</h2>
       <p className="lede">{project.description}</p>
 
-      {(project.links.demo || project.links.github) && (
+      {(project.links.demo || project.links.github) && isCompleteProject(slug) && (
         <p className="project-links">
           {project.links.demo && (
             <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
@@ -74,7 +75,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
       <hr />
 
-      <MDXContent source={project.content} />
+      {isCompleteProject(slug) ? (
+        <MDXContent source={project.content} />
+      ) : (
+        <p className="empty-note">Check back later.</p>
+      )}
     </article>
   );
 }
