@@ -757,6 +757,18 @@ p:last-child {
   color: var(--text);
 }
 
+.md-content > div {
+  margin-bottom: 1.25em;
+}
+
+.md-content > div:last-child {
+  margin-bottom: 0;
+}
+
+.md-content p {
+  margin-bottom: 0;
+}
+
 .md-content h2 {
   font-size: var(--font-header);
   font-weight: 400;
@@ -815,15 +827,17 @@ p:last-child {
 }
 
 .md-figure {
-  margin: 1.5ex 0 1.5ex 1.5em;
+  margin: 1.5em 0;
   text-align: center;
-  float: right;
-  clear: right;
-  max-width: min(100%, 24rem);
+  float: none;
+  clear: both;
+  max-width: 100%;
+  width: 100%;
 }
 
 .md-figure img,
 .md-figure video {
+  width: 100%;
   max-width: 100%;
   height: auto;
   display: block;
@@ -850,13 +864,14 @@ p:last-child {
 
 @media (min-width: 640px) {
   .md-content .md-figure-row {
-    float: right;
-    clear: right;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1em;
-    margin: 1.5ex 0 1.5ex 1.5em;
-    max-width: min(100%, 38rem);
+    margin: 1.5em 0;
+    max-width: 100%;
+    width: 100%;
+    float: none;
+    clear: both;
   }
 
   .md-content .md-figure-row .md-figure {
@@ -893,12 +908,6 @@ p:last-child {
 
   .site-title {
     font-size: var(--font-site-name);
-  }
-
-  .md-figure {
-    float: none;
-    margin: 1.5em auto;
-    max-width: 100%;
   }
 }
 

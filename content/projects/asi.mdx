@@ -1,51 +1,36 @@
 ---
 title: "ASI"
-description: "Using geometry, simulation, and custom software to study reconfigurable Miura-Ori structures."
+description: " "
 tags: ["Research", "Science Fair", "Origami", "FEA"]
 featured: false
 category: "research"
 ---
 
-# ASI: Programmable Stiffness Regions in Origami Metamaterials
+In Advanced Scientific Investigations, I studied how modifications (aka "defects') to Miura-Ori crease patterns could change the way the structure folds. My goal was to create local “stiff” regions using geometry instead of changing the material properties.
 
-In Advanced Scientific Investigations, I studied how geometric “defects” could be added to Miura-Ori metamaterials to create programmable stiffness regions. My goal was to use geometry, not new materials, to control how an origami structure folds, deforms, and redistributes strain.
+## My Process
 
-## Research Question
+I started by folding Miura-Ori sheets by hand and adding different defects, including box pleats, reverse folds, and waterbomb-based changes. This was useful because I could immediately feel how each change affected the structure. Some defects made the sheet resist folding in one area. Others made the whole sheet buckle or twist in ways that were hard to repeat.
 
-**Can controlled defects in a Miura-Ori crease pattern create local stiffness regions that guide reconfigurable mechanical behavior?**
+![](/projects/asi/physical-prototypes.png)
 
-## Project Evolution
+However, one problem was that hand-folding only gave me intuition. I was able to say that one model “felt stiffer,” but I could not measure that in a consistent way. It was also hard to compare prototypes fairly because small differences in folding accuracy, paper wear, or crease sharpness changed the result.
 
-I began with physical prototyping. I folded Miura-Ori sheets by hand and inserted defects such as box pleats, reverse folds, and waterbomb-based modifications. This gave me a strong physical intuition for how each defect changed the folding motion, but it quickly became clear that hand-folding was not enough. Some defects over-strained the paper and caused unpredictable buckling, while others barely changed the structure at all. More importantly, I could not collect consistent quantitative data from physical models alone.
+So I changed how I designed the defects. Instead of just trying folds that looked interesting, I started editing the crease pattern more deliberately. I used the Miura-Ori pattern as the base, then inserted specific defect families such as box pleats and waterbombs. I also checked the designs against basic origami rules like Maekawa’s and Kawasaki’s theorems so I could understand when I was preserving or intentionally disrupting normal foldability.
 
-To fix this, I changed how I designed defects. Instead of randomly trying folds that looked interesting, I used the logic of crease patterns and flat-foldability rules, including Maekawa’s and Kawasaki’s theorems, to create more controlled defect families. This shifted the project from trial-and-error folding to intentional geometric design.
+![](/projects/asi/defect-design.png)
 
-The next problem was measurement. My original idea was to compare “stiffness,” but direct stiffness testing was difficult with paper prototypes. I reframed the project around strain: if a defect creates a stiffness region, it should change where deformation concentrates as the Miura-Ori folds. This gave me a measurable output to compare across designs.
+The next challenge was deciding what to measure. At first, I wanted to compare stiffness directly, but that was difficult with paper models. I did not have a clean way to apply the same force to every prototype or measure displacement accurately. Instead, I shifted the project toward strain. My thinking was: if a defect is changing the structure’s stiffness, then it should also change where the structure stretches, compresses, or deforms during folding.
 
-I then tried traditional finite element analysis. This gave me a path toward quantitative results, but it introduced new problems. The folded origami geometry was difficult to mesh, small crease details caused solver issues, and running many folding states was computationally expensive. Standard FEA was useful for understanding the problem, but it was not efficient enough for quickly sweeping through different fold percentages and defect types.
+I then tried using traditional finite element analysis. This helped me understand what a more quantitative version of the project could look like, but it also created new issues. The origami geometry was hard to mesh cleanly because the structure had many thin faces and sharp crease lines. When I tried to simulate different folding states, small geometry errors could break the model or make the solver behave unpredictably. It also became clear that running a full simulation for every defect and every fold percentage would be too slow for the kind of comparison I wanted.
 
-To overcome this, I built a custom engineering-strain simulation workflow. I converted 2D crease-pattern vertices into 3D folded geometry, triangulated the faces, assigned crease information, and computed strain by comparing actual nodal positions to expected folded positions. This let me analyze defects at specific fold states and across a parametric folding sweep.
+![](/projects/asi/fea-setup.png)
 
-The project ultimately evolved from testing folded paper models into building an origami analysis pipeline:
+Because of that, I built a [simple solver](https://origamistrain.vercel.app) focused only on the information I needed. I converted the 2D crease pattern into 3D folded geometry, split the faces into triangles, tracked the crease lines, and compared the expected folded positions to the actual node positions. From that difference, I calculated an engineering-strain value for each design.
 
-**crease pattern → defect design → 3D folded geometry → strain simulation → visual comparison**
+By the end I was finally able to gather some useful data that helped me make conclusions about what kind of behavior each Miura defect imposed on the tesselation.
 
-**Problem: Physical models were intuitive but not measurable.**
-I could feel which defects resisted folding, but I could not compare them rigorously.
+[Please click this link for the data generated by my strain solver and the conclusions.](https://docs.google.com/presentation/d/14GMxNpjOSBoQtsElHibR1fWNOp3ZiNiCaZ-vnSr13YM/edit?slide=id.g1d5529f0126_0_0#slide=id.g1d5529f0126_0_0)
 
-**Fix:** I shifted from qualitative folding observations to strain-based comparison.
 
-**Problem: Random defect ideas often failed.**
-Some defects caused over-straining or destroyed the normal Miura-Ori folding motion.
-
-**Fix:** I designed defect families using crease-pattern logic instead of pure trial and error.
-
-**Problem: Traditional FEA was too slow and fragile for rapid iteration.**
-Meshing folded origami geometry and sweeping many fold states was difficult.
-
-**Fix:** I built a custom simulator focused on engineering strain rather than full high-fidelity FEA.
-
-**Problem: A single final folded shape did not explain the full behavior.**
-Different defects could look similar at one state but behave differently during folding.
-
-**Fix:** I analyzed strain across multiple fold percentages to see how deformation evolved.
+(2nd Place Award at the 2026 Santa Clara Valley Science & Engineering Fair)
