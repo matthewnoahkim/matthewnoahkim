@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import {
   CATEGORY_LABELS,
   ORIGAMI_GALLERY_URL,
+  PROJECT_CATEGORIES,
   isProjectCategory,
   projectPath,
   sortProjectsForNav,
@@ -17,12 +18,7 @@ interface CategoryPageProps {
 }
 
 export async function generateStaticParams() {
-  return [
-    { category: 'research' },
-    { category: 'origami' },
-    { category: 'coding' },
-    { category: 'builds' },
-  ];
+  return PROJECT_CATEGORIES.map((category) => ({ category }));
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {

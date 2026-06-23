@@ -1,4 +1,4 @@
-export const PROJECT_CATEGORIES = ['research', 'origami', 'coding', 'builds'] as const;
+export const PROJECT_CATEGORIES = ['research', 'origami', 'coding', 'builds', 'fun'] as const;
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
@@ -7,6 +7,7 @@ export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
   origami: 'Origami',
   coding: 'Coding',
   builds: 'Builds',
+  fun: 'Fun',
 };
 
 export const ORIGAMI_GALLERY_URL =
@@ -32,6 +33,7 @@ export const CATEGORY_PROJECT_ORDER: Record<
   research: ['asi', 'cad', 'fea', 'pinn'],
   coding: ['andesite-trade', 'bell-plus', 'scio-ly', 'teamy', 'trytrim', 'lahsscioly'],
   builds: ['wind-blocker', 'air-trajectory', 'boomilever'],
+  fun: ['useless-facts', 'tier-list', 'hot-takes', 'animal-corner', 'currently', 'would-you-rather'],
 };
 
 export interface ProjectNavItem {
