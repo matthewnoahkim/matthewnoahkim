@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/projects/research/pinn',
+        destination: '/projects/research/metamaterial-generator',
+        permanent: true,
+      },
+      {
         source: '/projects/fun',
         destination: '/fun',
         permanent: true,

@@ -1,0 +1,83 @@
+---
+title: "Metamaterial Generator"
+description: " "
+tags: ["Machine Learning", "Metamaterials", "Generative AI", "Research"]
+links:
+  demo: "https://metamaterial-generator.vercel.app"
+featured: false
+category: "research"
+---
+
+Metamaterial Generator is a web demo and research project I developed during an internship at the CIMS Lab at the University of Minnesota. The project explored how AI can generate new 2D metamaterial unit cells, where each design is treated like a black-and-white image: white pixels are solid material, and black pixels are empty space.
+
+The goal was to see whether a model could create designs that were useful by simple engineering checks, like volume fraction, connectivity, symmetry, and approximate stiffness.
+
+## Research Question
+
+**Can a generative AI model learn patterns from topology-optimized metamaterials and generate new unit cells with useful mechanical behavior?**
+
+## Why I Built It
+
+At the CIMS Lab, I worked on AI-assisted design for multifunctional materials. After my earlier work with origami metamaterials, this project let me explore a related idea from a different angle: if geometry controls material behavior, maybe AI can help search through possible geometries faster than manual design alone.
+
+Metamaterial unit cells are a good place to test this because they are small, repeatable building blocks. Even a simple 2D pattern can affect whether a structure is stiff, flexible, lightweight, or auxetic-like.
+
+I started by learning about:
+
+- topology optimization
+- binary image representations
+- autoencoders, GANs, and diffusion models
+- how generated designs can be evaluated instead of just viewed
+
+## Process
+
+- collect or generate 2D unit-cell images
+- represent each design as a 32×32 or 64×64 binary image
+- label designs with simple properties
+- train a baseline autoencoder or VAE
+- extend the idea toward a small diffusion model
+- generate new candidate unit cells
+- evaluate them with basic design-quality metrics
+- compare AI-generated designs against random patterns and manual designs
+
+Before trusting the AI-generated designs, I built simple evaluation scripts.
+
+The main checks were:
+
+- **Volume fraction:** how much material is used
+- **Connectivity:** whether the solid material forms a continuous path
+- **Disconnected components:** whether the design breaks into useless islands
+- **Symmetry:** whether the structure has balanced geometry
+- **Manufacturability:** whether features are too thin or messy
+- **Approximate stiffness class:** whether the design looks weak, moderate, or stiff
+
+This step was important because a random image can technically match a target material percentage but still be useless if the structure is disconnected.
+
+## Problems Encountered
+
+At first, random binary images could hit a target volume fraction, but many were just scattered pixels with no connected load path. I added connectivity checks so the program could reject those designs.
+
+Some generated designs looked interesting, but that did not mean they were mechanically meaningful. I added metrics so the designs could be compared more fairly.
+
+VAE outputs were sometimes blurry or disconnected. This was a problem because metamaterials depend on clear solid/void boundaries. A few broken pixels can disconnect the structure. This helped me understand why diffusion models can be better for generating cleaner topology-like patterns.
+
+## What I Had to Learn
+
+Before even starting, I had to take an online course on PINNs for background knowledge:
+
+- how topology optimization creates efficient material layouts
+- how autoencoders compress and reconstruct designs
+- how diffusion models generate images by denoising
+- how to evaluate generated structures with simple mechanical logic
+
+## Skills
+
+- Python
+- PyTorch
+- Gen-AI
+- autoencoders / VAEs
+- diffusion models
+- image processing
+- dataset generation
+- design metrics
+- topology optimization
