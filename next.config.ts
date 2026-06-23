@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
         destination: '/projects/research',
         permanent: false,
       },
+      {
+        source: '/projects/fun',
+        destination: '/fun',
+        permanent: true,
+      },
+      {
+        source: '/projects/fun/:slug',
+        destination: '/fun/:slug',
+        permanent: true,
+      },
     ];
   },
 };

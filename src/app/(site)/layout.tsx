@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getProjects } from '@/lib/content';
+import { getFunPages, getProjects } from '@/lib/content';
 import SiteSidebarNav from './SiteSidebarNav';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -7,6 +7,11 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     slug: p.slug,
     title: p.title,
     category: p.category,
+  }));
+
+  const funPages = getFunPages().map((page) => ({
+    slug: page.slug,
+    title: page.title,
   }));
 
   return (
@@ -19,7 +24,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
       <div className="site-body">
         <aside className="site-sidebar">
-          <SiteSidebarNav projects={projects} />
+          <SiteSidebarNav projects={projects} funPages={funPages} />
         </aside>
 
         <div className="site-main">

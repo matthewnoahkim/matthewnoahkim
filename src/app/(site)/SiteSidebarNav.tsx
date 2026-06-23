@@ -6,22 +6,28 @@ import {
   CATEGORY_LABELS,
   ORIGAMI_GALLERY_URL,
   PROJECT_CATEGORIES,
+  funPath,
   projectPath,
+  sortFunPagesForNav,
   sortProjectsForNav,
+  type FunNavItem,
   type ProjectNavItem,
 } from '@/lib/project-categories';
 
 interface SiteSidebarNavProps {
   projects: ProjectNavItem[];
+  funPages: FunNavItem[];
 }
 
 function linkClass(isActive: boolean, extra = ''): string {
   return [extra, isActive ? 'nav-link--active' : ''].filter(Boolean).join(' ');
 }
 
-export default function SiteSidebarNav({ projects }: SiteSidebarNavProps) {
+export default function SiteSidebarNav({ projects, funPages }: SiteSidebarNavProps) {
   const pathname = usePathname();
   const isProjectsSection = pathname.startsWith('/projects');
+  const isFunSection = pathname === '/fun' || pathname.startsWith('/fun/');
+  const sortedFunPages = sortFunPagesForNav(funPages);
 
   return (
     <nav className="primary-nav" aria-label="Primary">
@@ -80,6 +86,25 @@ export default function SiteSidebarNav({ projects }: SiteSidebarNavProps) {
                     })
                   )}
                 </ul>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className={`nav-outline${isFunSection ? ' nav-outline--open' : ''}`}>
+        <span className="nav-outline-root">Fun</span>
+
+        <ul className="nav-outline-tree" aria-label="Fun pages">
+          {sortedFunPages.map((page) => {
+            const href = funPath(page.slug);
+            const isActive = pathname === href;
+
+            return (
+              <li key={page.slug}>
+                <Link href={href} className={linkClass(isActive, 'nav-outline-leaf')}>
+                  {page.title}
+                </Link>
               </li>
             );
           })}
