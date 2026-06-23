@@ -113,6 +113,44 @@ export function getProjectsByCategory(category: ProjectCategory): Project[] {
   return getProjects().filter((project) => project.category === category);
 }
 
+export interface FunPage {
+  slug: string;
+  title: string;
+  description: string;
+  tags: string[];
+  content: string;
+}
+
+export function getFunPages(): FunPage[] {
+  const funDir = path.join(contentDirectory, 'fun');
+
+  if (!fs.existsSync(funDir)) {
+    return [];
+  }
+
+  const files = fs.readdirSync(funDir).filter((file) => file.endsWith('.mdx'));
+
+  return files.map((file) => {
+    const filePath = path.join(funDir, file);
+    const fileContents = fs.readFileSync(filePath, 'utf8');
+    const { data, content } = matter(fileContents);
+    const slug = file.replace(/\.mdx$/, '');
+
+    return {
+      slug,
+      title: data.title || '',
+      description: data.description || '',
+      tags: data.tags || [],
+      content,
+    } as FunPage;
+  });
+}
+
+export function getFunPage(slug: string): FunPage | null {
+  const pages = getFunPages();
+  return pages.find((page) => page.slug === slug) || null;
+}
+
 export function getAllTags(items: { tags: string[] }[]): string[] {
   const tags = new Set<string>();
   items.forEach((item) => {

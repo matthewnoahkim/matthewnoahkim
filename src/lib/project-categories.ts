@@ -1,4 +1,4 @@
-export const PROJECT_CATEGORIES = ['research', 'origami', 'coding', 'builds', 'fun'] as const;
+export const PROJECT_CATEGORIES = ['research', 'origami', 'coding', 'builds'] as const;
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
@@ -7,8 +7,22 @@ export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
   origami: 'Origami',
   coding: 'Coding',
   builds: 'Builds',
-  fun: 'Fun',
 };
+
+export const FUN_PAGE_ORDER = [
+  'useless-facts',
+  'tier-list',
+  'hot-takes',
+  'animal-corner',
+  'currently',
+  'would-you-rather',
+] as const;
+
+export type FunPageSlug = (typeof FUN_PAGE_ORDER)[number];
+
+export function funPath(slug: string): string {
+  return `/fun/${slug}`;
+}
 
 export const ORIGAMI_GALLERY_URL =
   'https://www.flickr.com/photos/199674925@N06/albums';
@@ -33,13 +47,28 @@ export const CATEGORY_PROJECT_ORDER: Record<
   research: ['asi', 'cad', 'fea', 'pinn'],
   coding: ['andesite-trade', 'bell-plus', 'scio-ly', 'teamy', 'trytrim', 'lahsscioly'],
   builds: ['wind-blocker', 'air-trajectory', 'boomilever'],
-  fun: ['useless-facts', 'tier-list', 'hot-takes', 'animal-corner', 'currently', 'would-you-rather'],
 };
 
 export interface ProjectNavItem {
   slug: string;
   title: string;
   category: ProjectCategory;
+}
+
+export interface FunNavItem {
+  slug: string;
+  title: string;
+}
+
+export function sortFunPagesForNav(pages: FunNavItem[]): FunNavItem[] {
+  return [...pages].sort((a, b) => {
+    const ai = FUN_PAGE_ORDER.indexOf(a.slug as FunPageSlug);
+    const bi = FUN_PAGE_ORDER.indexOf(b.slug as FunPageSlug);
+    if (ai === -1 && bi === -1) return a.title.localeCompare(b.title);
+    if (ai === -1) return 1;
+    if (bi === -1) return -1;
+    return ai - bi;
+  });
 }
 
 export function sortProjectsForNav(

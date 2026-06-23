@@ -6,96 +6,54 @@ featured: false
 category: "research"
 ---
 
-## Programmable Stiffness Regions in Origami Metamaterials
+# ASI: Programmable Stiffness Regions in Origami Metamaterials
 
-![](/blog/media/Screenshot-2024-08-01-at-5.53.20_PM-851x1024.png)
-
-*Miura-Ori crease pattern used in the junior-year ASI project.*
-
-I applied to Advanced Scientific Investigations at Los Altos High School because I wanted to pursue a long-term engineering research project beyond a normal classroom setting. Through ASI, I learned how to turn an early curiosity into a technical workflow: reading papers, designing experiments, building tools, debugging simulations, and presenting results at the Synopsys Science & Engineering Fair.
-
-My junior-year project, “Programmable Stiffness Regions on Metamaterials with Reconfigurable Behavior,” began with a question about origami-inspired metamaterials:
-
-Could specific geometric defects be added to Miura-Ori structures to control where the structure becomes stiff, flexible, or forced to deform?
-
-Instead of changing the material itself, I wanted to use geometry as the design tool.
+In Advanced Scientific Investigations, I studied how geometric “defects” could be added to Miura-Ori metamaterials to create programmable stiffness regions. My goal was to use geometry, not new materials, to control how an origami structure folds, deforms, and redistributes strain.
 
 ## Research Question
 
-> How can controlled geometric defects in Miura-Ori metamaterials create programmable regions of stiffness and deformation?
+**Can controlled defects in a Miura-Ori crease pattern create local stiffness regions that guide reconfigurable mechanical behavior?**
 
 ## Project Evolution
 
-1. **Stage 1: Physical Prototyping** — Folded paper models and tested defect ideas by hand.
-2. **Stage 2: Defect Design** — Used crease-pattern geometry and origami foldability rules to design more controlled modifications.
-3. **Stage 3: FEA Exploration** — Tested traditional simulation tools and learned the challenges of modeling folding structures.
-4. **Stage 4: Custom Simulator** — Built a strain-analysis workflow to compare defects across folded states.
-5. **Stage 5: Tool-Building** — Expanded the workflow toward [CADorigami.com](https://cadorigami.com/) and broader origami engineering analysis.
+I began with physical prototyping. I folded Miura-Ori sheets by hand and inserted defects such as box pleats, reverse folds, and waterbomb-based modifications. This gave me a strong physical intuition for how each defect changed the folding motion, but it quickly became clear that hand-folding was not enough. Some defects over-strained the paper and caused unpredictable buckling, while others barely changed the structure at all. More importantly, I could not collect consistent quantitative data from physical models alone.
 
-At the beginning, I approached the project physically. I folded Miura-Ori sheets by hand and added different disruptions to the crease pattern to see how they changed the structure’s motion. This helped me develop an intuition for the material: some defects created strong local resistance, while others caused the sheet to over-strain, buckle unpredictably, or lose the clean folding motion that makes Miura-Ori useful.
+To fix this, I changed how I designed defects. Instead of randomly trying folds that looked interesting, I used the logic of crease patterns and flat-foldability rules, including Maekawa’s and Kawasaki’s theorems, to create more controlled defect families. This shifted the project from trial-and-error folding to intentional geometric design.
 
-That first stage was important, but it also exposed a major problem. Physical prototypes were useful for intuition, but they were not enough for engineering analysis. I could observe that one defect “felt stiffer” than another, but I could not meaningfully quantify how stiffness regions formed or how strain changed as the structure folded.
+The next problem was measurement. My original idea was to compare “stiffness,” but direct stiffness testing was difficult with paper prototypes. I reframed the project around strain: if a defect creates a stiffness region, it should change where deformation concentrates as the Miura-Ori folds. This gave me a measurable output to compare across designs.
 
-That pushed the project toward a more deliberate design process. I began thinking of defects not as random changes, but as controlled violations or modifications of the crease pattern. I studied the geometric rules behind flat-foldable origami, including Maekawa’s and Kawasaki’s theorems, and used those ideas to design defect families such as box pleats and waterbomb-based modifications. The project shifted from “try interesting folds” to “design specific geometric disturbances and compare their mechanical effects.”
+I then tried traditional finite element analysis. This gave me a path toward quantitative results, but it introduced new problems. The folded origami geometry was difficult to mesh, small crease details caused solver issues, and running many folding states was computationally expensive. Standard FEA was useful for understanding the problem, but it was not efficient enough for quickly sweeping through different fold percentages and defect types.
 
-## From Physical Prototypes to Simulation
+To overcome this, I built a custom engineering-strain simulation workflow. I converted 2D crease-pattern vertices into 3D folded geometry, triangulated the faces, assigned crease information, and computed strain by comparing actual nodal positions to expected folded positions. This let me analyze defects at specific fold states and across a parametric folding sweep.
 
-Once I had possible defect designs, the next challenge was data. My original goal was to create regions of programmable stiffness, but stiffness itself was difficult to directly measure in a folded paper prototype. I eventually reframed the problem around deformation and strain:
+The project ultimately evolved from testing folded paper models into building an origami analysis pipeline:
 
-If a defect creates a local stiffness region, it should change how strain is distributed across the Miura-Ori sheet as it folds.
+**crease pattern → defect design → 3D folded geometry → strain simulation → visual comparison**
 
-This became the main technical turning point of the project.
+## Engineering Challenges and Fixes
 
-I first explored traditional finite element analysis because it offered a way to collect quantitative data. I learned how much of simulation work happens before the solver even runs: creating clean geometry, generating usable meshes, defining boundary conditions, selecting material assumptions, and interpreting solver errors. Many of my early models failed because the geometry was too broken, the mesh could not resolve the folds, or the setup did not accurately represent a folding process.
+**Problem: Physical models were intuitive but not measurable.**
+I could feel which defects resisted folding, but I could not compare them rigorously.
 
-Those failures changed the direction of the project again. Instead of relying only on existing FEA tools, I began building my own pipeline for origami analysis. I worked on converting crease patterns into 3D geometry, triangulating faces, defining crease parameters, and estimating engineering strain across the folded surface. This made the project more computational, but also more creative: I was no longer just testing origami structures — I was building the tools needed to test them.
+**Fix:** I shifted from qualitative folding observations to strain-based comparison.
 
-## Custom Engineering-Strain Simulator
+**Problem: Random defect ideas often failed.**
+Some defects caused over-straining or destroyed the normal Miura-Ori folding motion.
 
-To compare defects more efficiently, I developed a custom engineering-strain simulator. The simulator converted 2D crease-pattern vertices into 3D folded geometry, triangulated the faces, assigned crease information, and estimated strain by comparing actual nodal positions to expected folded positions.
+**Fix:** I designed defect families using crease-pattern logic instead of pure trial and error.
 
-This allowed me to analyze how different defects behaved at a specific folded state and across a parametric sweep of folding motion. Instead of only looking at a final folded shape, I could visualize how strain developed over time as the Miura-Ori moved from flat to folded.
+**Problem: Traditional FEA was too slow and fragile for rapid iteration.**
+Meshing folded origami geometry and sweeping many fold states was difficult.
 
-The most important result was not just one “best” defect. The main result was a workflow:
+**Fix:** I built a custom simulator focused on engineering strain rather than full high-fidelity FEA.
 
-**crease pattern → defect design → folded geometry → strain visualization → comparison across folding states**
+**Problem: A single final folded shape did not explain the full behavior.**
+Different defects could look similar at one state but behave differently during folding.
 
-That workflow let me think about origami metamaterials as programmable systems rather than static folded objects.
-
-## Engineering Process
-
-### Problem Definition
-
-I needed a way to compare how different defects affected local stiffness and deformation.
-
-### Design Variables
-
-Defect type, defect size, crease placement, fold percentage, local strain distribution.
-
-### Constraints
-
-Geometry had to remain foldable enough to simulate, manufacturable enough to prototype, and structured enough to compare.
-
-### Testing Method
-
-Physical folding, FEA attempts, custom engineering-strain simulation, strain-map visualization.
-
-### Iteration
-
-Each method exposed a limitation that shaped the next version of the project.
+**Fix:** I analyzed strain across multiple fold percentages to see how deformation evolved.
 
 ## What I Learned
 
-ASI taught me that engineering research is rarely linear. My project evolved through several versions:
+This project taught me that engineering research is not just about having an idea; it is about building the right representation of the problem. I started with paper models, moved into origami mathematics, explored finite element analysis, and eventually built my own computational tool when existing methods were too slow or difficult to use.
 
-- **Physical intuition:** folding prototypes by hand to understand how defects changed motion.
-- **Mathematical design:** using origami theorems and crease-pattern logic to design more controlled defects.
-- **Simulation:** learning FEA and discovering the difficulty of modeling folding structures accurately.
-- **Tool-building:** creating a custom pipeline to convert crease patterns into analyzable 3D geometry.
-- **Visualization:** using strain maps and folding sweeps to compare how defects affected mechanical behavior.
-
-The project helped me discover my interest in computational mechanics. I became especially interested in the gap between design and simulation: how engineers turn geometric ideas into models that can actually be tested, visualized, and improved.
-
-Looking back, the most valuable part of ASI was not that I started with a perfect research question. It was that each failed approach forced me to define the problem more clearly. Physical prototypes showed me what I could feel but not measure. FEA showed me what I could calculate but not easily automate. Building my own simulator showed me how software can become part of the research method itself.
-
-Through ASI, I learned to approach STEM through multiple mediums: paper models, mathematical rules, CAD geometry, finite element analysis, code, data visualization, and research communication. That combination is what made the project meaningful to me. I was not only studying an engineering system; I was learning how to build the tools, representations, and experiments needed to understand it.
+ASI helped me discover my interest in computational mechanics and engineering tool-building. The most meaningful part of the project was learning how to move between mediums: physical prototypes, crease patterns, simulation, code, and visualizations. Each one revealed a different part of the system, and each limitation forced me to redesign my approach.
