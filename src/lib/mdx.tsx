@@ -5,9 +5,14 @@ import { useEffect, useState, type ReactNode } from 'react';
 const IMAGE_MD = /!\[([^\]]*)\]\(([^)]+)\)/g;
 const LINK_MD = /^\[([^\]]+)\]\(([^)]+)\)$/;
 const VIDEO_EXT = /\.(mov|mp4|webm|m4v)(\?|$)/i;
+const PDF_EXT = /\.pdf(\?|$)/i;
 
 function isVideoUrl(url: string): boolean {
   return VIDEO_EXT.test(url);
+}
+
+function isPdfUrl(url: string): boolean {
+  return PDF_EXT.test(url);
 }
 
 function isCaptionLine(line: string): boolean {
@@ -56,6 +61,23 @@ function BlockVideo({ src, title }: { src: string; title: string }) {
   );
 }
 
+function BlockPdf({ src, title }: { src: string; title: string }) {
+  return (
+    <Figure caption={title || undefined}>
+      <iframe
+        src={src}
+        title={title || 'PDF document'}
+        className="md-pdf"
+      />
+      <p className="md-pdf-fallback">
+        <a href={src} target="_blank" rel="noopener noreferrer">
+          Open PDF in a new tab
+        </a>
+      </p>
+    </Figure>
+  );
+}
+
 function getLineVideos(line: string): { alt: string; src: string }[] {
   const { images } = extractMediaFromLine(line);
   return images.filter((img) => isVideoUrl(img.src));
@@ -96,6 +118,8 @@ function parseInline(text: string): ReactNode {
       const alt = imgMatch[1];
       if (isVideoUrl(src)) {
         parts.push(<BlockVideo key={key++} src={src} title={alt} />);
+      } else if (isPdfUrl(src)) {
+        parts.push(<BlockPdf key={key++} src={src} title={alt} />);
       } else {
         parts.push(<BlockImage key={key++} src={src} alt={alt} />);
       }
@@ -366,6 +390,9 @@ function parseMarkdown(content: string): ReactNode[] {
           for (const img of images) {
             if (isVideoUrl(img.src)) {
               push(<BlockVideo src={img.src} title={img.alt || ''} />);
+            } else if (isPdfUrl(img.src)) {
+              push(<BlockPdf src={img.src} title={img.alt || caption || ''} />);
+              caption = undefined;
             } else {
               push(<BlockImage src={img.src} alt={img.alt || caption || ''} />);
               caption = undefined;

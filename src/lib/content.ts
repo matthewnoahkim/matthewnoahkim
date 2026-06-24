@@ -10,21 +10,25 @@ export interface BlogPost {
   slug: string;
   title: string;
   date: string;
-  description: string;
   tags: string[];
   published: boolean;
   readingTime: string;
   content: string;
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
-  description: string;
   tags: string[];
   links: {
     demo?: string;
     github?: string;
+    additional?: ProjectLink[];
   };
   featured: boolean;
   category: ProjectCategory;
@@ -52,7 +56,6 @@ export function getBlogPosts(): BlogPost[] {
         slug,
         title: data.title || '',
         date: data.date || '',
-        description: data.description || '',
         tags: data.tags || [],
         published: data.published !== false,
         readingTime: stats.text,
@@ -85,12 +88,25 @@ export function getProjects(): Project[] {
     const { data, content } = matter(fileContents);
     const slug = file.replace(/\.mdx$/, '');
 
+    const links = (data.links || {}) as {
+      demo?: string;
+      github?: string;
+      additional?: { label?: string; url?: string }[];
+    };
+
     return {
       slug,
       title: data.title || '',
-      description: data.description || '',
       tags: data.tags || [],
-      links: data.links || {},
+      links: {
+        demo: links.demo,
+        github: links.github,
+        additional: Array.isArray(links.additional)
+          ? links.additional
+              .filter((item) => item.label && item.url)
+              .map((item) => ({ label: String(item.label), url: String(item.url) }))
+          : undefined,
+      },
       featured: data.featured || false,
       category: isProjectCategory(data.category) ? data.category : 'coding',
       content,
@@ -98,6 +114,27 @@ export function getProjects(): Project[] {
   });
 
   return projects;
+}
+
+export function getProjectLinkItems(project: Project): ProjectLink[] {
+  const items: ProjectLink[] = [];
+
+  if (project.links.demo) {
+    items.push({
+      label: project.category === 'coding' ? 'Visit site' : 'Live Demo',
+      url: project.links.demo,
+    });
+  }
+
+  if (project.links.github) {
+    items.push({ label: 'Source Code', url: project.links.github });
+  }
+
+  if (project.links.additional) {
+    items.push(...project.links.additional);
+  }
+
+  return items;
 }
 
 export function getProject(slug: string): Project | null {
@@ -116,7 +153,6 @@ export function getProjectsByCategory(category: ProjectCategory): Project[] {
 export interface FunPage {
   slug: string;
   title: string;
-  description: string;
   tags: string[];
   content: string;
 }
@@ -139,7 +175,6 @@ export function getFunPages(): FunPage[] {
     return {
       slug,
       title: data.title || '',
-      description: data.description || '',
       tags: data.tags || [],
       content,
     } as FunPage;

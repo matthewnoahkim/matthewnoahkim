@@ -63,7 +63,6 @@ export async function POST(request: NextRequest) {
     if (type === 'blog') {
       const fields = parseBlogFrontmatter(body.fields || {});
       fields.title = body.fields?.title ?? fields.title;
-      fields.description = body.fields?.description ?? fields.description;
       fields.tags = body.fields?.tags ?? fields.tags;
       fields.date = body.fields?.date ?? fields.date;
       fields.published = body.fields?.published ?? fields.published;
@@ -71,7 +70,6 @@ export async function POST(request: NextRequest) {
     } else {
       const fields = parseProjectFrontmatter(body.fields || {});
       fields.title = body.fields?.title ?? fields.title;
-      fields.description = body.fields?.description ?? fields.description;
       fields.tags = body.fields?.tags ?? fields.tags;
       fields.featured = body.fields?.featured ?? fields.featured;
       fields.category = body.fields?.category ?? fields.category;

@@ -9,7 +9,6 @@ export type ContentType = 'blog' | 'projects';
 
 export interface BlogFields {
   title: string;
-  description: string;
   tags: string[];
   date: string;
   published: boolean;
@@ -17,7 +16,6 @@ export interface BlogFields {
 
 export interface ProjectFields {
   title: string;
-  description: string;
   tags: string[];
   featured: boolean;
   category: ProjectCategory;
@@ -28,7 +26,6 @@ export interface ProjectFields {
 export interface ContentListItem {
   slug: string;
   title: string;
-  description?: string;
   date?: string;
   published?: boolean;
   featured?: boolean;
@@ -56,7 +53,6 @@ export function listContent(type: ContentType): ContentListItem[] {
       return {
         slug,
         title: data.title || slug,
-        description: data.description,
         date: data.date,
         published: data.published !== false,
         featured: data.featured || false,
@@ -87,7 +83,6 @@ export function buildBlogMdx(fields: BlogFields, body: string): string {
   return `---
 title: "${escapeYaml(fields.title)}"
 date: "${fields.date}"
-description: "${escapeYaml(fields.description)}"
 tags: [${tags}]
 published: ${fields.published}
 ---
@@ -106,7 +101,6 @@ export function buildProjectMdx(fields: ProjectFields, body: string): string {
   }
   return `---
 title: "${escapeYaml(fields.title)}"
-description: "${escapeYaml(fields.description)}"
 tags: [${tags}]
 ${links}featured: ${fields.featured}
 category: "${fields.category}"
@@ -146,7 +140,6 @@ export function deleteContent(type: ContentType, slug: string): boolean {
 export function parseBlogFrontmatter(data: Record<string, unknown>): BlogFields {
   return {
     title: String(data.title || ''),
-    description: String(data.description || ''),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     date: String(data.date || new Date().toISOString().split('T')[0]),
     published: data.published !== false,
@@ -157,7 +150,6 @@ export function parseProjectFrontmatter(data: Record<string, unknown>): ProjectF
   const links = (data.links || {}) as { demo?: string; github?: string };
   return {
     title: String(data.title || ''),
-    description: String(data.description || ''),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     featured: Boolean(data.featured),
     category: isProjectCategory(String(data.category)) ? (data.category as ProjectCategory) : 'coding',

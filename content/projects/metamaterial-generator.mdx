@@ -1,14 +1,19 @@
----
+﻿---
 title: "Metamaterial Generator"
-description: " "
 tags: ["Machine Learning", "Metamaterials", "Generative AI", "Research"]
 links:
-  demo: "https://metamaterial-generator.vercel.app"
+  additional:
+    - label: "metamaterialgenerator.vercel.app"
+      url: "https://metamaterialgenerator.vercel.app"
+    - label: "Progress Report (PDF)"
+      url: "/projects/metamaterial-generator/progress-report.pdf"
+    - label: "Poster (PDF)"
+      url: "/projects/metamaterial-generator/poster.pdf"
 featured: false
 category: "research"
 ---
 
-Metamaterial Generator is a web demo and research project I developed during an internship at the CIMS Lab at the University of Minnesota. The project explored how AI can generate new 2D metamaterial unit cells, where each design is treated like a black-and-white image: white pixels are solid material, and black pixels are empty space.
+Metamaterial Generator is a research project I developed during an internship at the CIMS Lab at the University of Minnesota. The project explored how AI can generate new 2D metamaterial unit cells, where each design is treated like a black-and-white image: white pixels are solid material, and black pixels are empty space.
 
 The goal was to see whether a model could create designs that were useful by simple engineering checks, like volume fraction, connectivity, symmetry, and approximate stiffness.
 
@@ -32,7 +37,7 @@ I started by learning about:
 ## Process
 
 - collect or generate 2D unit-cell images
-- represent each design as a 32×32 or 64×64 binary image
+- represent each design as a 32Ã—32 or 64Ã—64 binary image
 - label designs with simple properties
 - train a baseline autoencoder or VAE
 - extend the idea toward a small diffusion model

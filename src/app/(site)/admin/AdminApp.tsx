@@ -14,7 +14,6 @@ type View = 'list' | 'edit';
 interface ListItem {
   slug: string;
   title: string;
-  description?: string;
   date?: string;
   published?: boolean;
   featured?: boolean;
@@ -24,7 +23,6 @@ interface ListItem {
 interface BlogForm {
   slug: string;
   title: string;
-  description: string;
   tags: string;
   date: string;
   published: boolean;
@@ -34,7 +32,6 @@ interface BlogForm {
 interface ProjectForm {
   slug: string;
   title: string;
-  description: string;
   tags: string;
   featured: boolean;
   category: ProjectCategory;
@@ -46,7 +43,6 @@ interface ProjectForm {
 const emptyBlog = (): BlogForm => ({
   slug: '',
   title: '',
-  description: '',
   tags: '',
   date: new Date().toISOString().split('T')[0],
   published: true,
@@ -56,7 +52,6 @@ const emptyBlog = (): BlogForm => ({
 const emptyProject = (): ProjectForm => ({
   slug: '',
   title: '',
-  description: '',
   tags: '',
   featured: false,
   category: 'coding',
@@ -167,7 +162,6 @@ export default function AdminApp() {
         setBlogForm({
           slug: data.slug,
           title: fm.title || '',
-          description: fm.description || '',
           tags: (fm.tags || []).join(', '),
           date: fm.date || new Date().toISOString().split('T')[0],
           published: fm.published !== false,
@@ -178,7 +172,6 @@ export default function AdminApp() {
         setProjectForm({
           slug: data.slug,
           title: fm.title || '',
-          description: fm.description || '',
           tags: (fm.tags || []).join(', '),
           featured: Boolean(fm.featured),
           category: isProjectCategory(String(fm.category)) ? fm.category : 'coding',
@@ -215,7 +208,6 @@ export default function AdminApp() {
             previousSlug: editingSlug || undefined,
             fields: {
               title: blogForm.title,
-              description: blogForm.description,
               tags,
               date: blogForm.date,
               published: blogForm.published,
@@ -228,7 +220,6 @@ export default function AdminApp() {
             previousSlug: editingSlug || undefined,
             fields: {
               title: projectForm.title,
-              description: projectForm.description,
               tags,
               featured: projectForm.featured,
               category: projectForm.category,
@@ -466,14 +457,6 @@ export default function AdminApp() {
               />
             </div>
           </div>
-          <div className="form-field">
-            <label>Description (excerpt)</label>
-            <input
-              type="text"
-              value={blogForm.description}
-              onChange={(e) => setBlogForm((f) => ({ ...f, description: e.target.value }))}
-            />
-          </div>
           <div className="form-row">
             <div className="form-field">
               <label>Date</label>
@@ -569,14 +552,6 @@ export default function AdminApp() {
                 }
               />
             </div>
-          </div>
-          <div className="form-field">
-            <label>Description</label>
-            <input
-              type="text"
-              value={projectForm.description}
-              onChange={(e) => setProjectForm((f) => ({ ...f, description: e.target.value }))}
-            />
           </div>
           <div className="form-row">
             <div className="form-field">

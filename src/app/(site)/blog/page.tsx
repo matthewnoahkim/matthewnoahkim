@@ -22,7 +22,6 @@ export default function BlogPage() {
                 <strong>{post.title}</strong>
               </Link>
               <span className="entry-date"> ({post.date})</span>
-              <span className="entry-desc">{post.description}</span>
             </li>
           ))}
         </ul>

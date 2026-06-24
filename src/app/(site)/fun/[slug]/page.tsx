@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: FunPageProps): Promise<Metada
   if (!page) return {};
   return {
     title: page.title,
-    description: page.description,
   };
 }
 
@@ -40,7 +39,6 @@ export default async function FunPage({ params }: FunPageProps) {
       />
 
       <h2 className="section-bar">{page.title}</h2>
-      <p className="lede">{page.description}</p>
 
       <hr />
 

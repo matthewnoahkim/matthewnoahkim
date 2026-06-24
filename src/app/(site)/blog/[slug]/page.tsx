@@ -25,7 +25,6 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   return {
     title: post.title,
-    description: post.description,
   };
 }
 

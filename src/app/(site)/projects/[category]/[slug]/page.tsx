@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getProject, getProjects } from '@/lib/content';
+import { getProject, getProjectLinkItems, getProjects } from '@/lib/content';
 import {
   CATEGORY_LABELS,
   isCompleteProject,
@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   if (!project) return {};
   return {
     title: project.title,
-    description: project.description,
   };
 }
 
@@ -43,6 +42,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
+  const linkItems = getProjectLinkItems(project);
+
   return (
     <article>
       <ProjectBreadcrumbs
@@ -53,23 +54,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       />
 
       <h2 className="section-bar">{project.title}</h2>
-      <p className="lede">{project.description}</p>
 
-      {(project.links.demo || project.links.github) && isCompleteProject(slug) && (
+      {linkItems.length > 0 && isCompleteProject(slug) && (
         <p className="project-links">
-          {project.links.demo && (
-            <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
-              {project.category === 'coding' ? 'Visit site' : 'Live Demo'}
-            </a>
-          )}
-          {project.links.demo && project.links.github && (
-            <span className="footer-sep"> · </span>
-          )}
-          {project.links.github && (
-            <a href={project.links.github} target="_blank" rel="noopener noreferrer">
-              Source Code
-            </a>
-          )}
+          {linkItems.map((link, index) => (
+            <span key={link.url}>
+              {index > 0 && <span className="footer-sep"> · </span>}
+              <a href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            </span>
+          ))}
         </p>
       )}
 

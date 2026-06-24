@@ -12,7 +12,7 @@ export async function GET() {
           <title><![CDATA[${post.title}]]></title>
           <link>${baseUrl}/blog/${post.slug}</link>
           <guid isPermaLink="true">${baseUrl}/blog/${post.slug}</guid>
-          <description><![CDATA[${post.description}]]></description>
+          <description><![CDATA[${post.title}]]></description>
           <pubDate>${new Date(post.date).toUTCString()}</pubDate>
         </item>`
     )
