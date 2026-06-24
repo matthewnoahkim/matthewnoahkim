@@ -10,11 +10,16 @@
 
   /* Type scale (px) */
   --font-body: 16px;
-  --font-nav: 18x;
+  --font-nav: 18px;
   --font-page-title: 30px;
   --font-header: 24px;
   --font-site-name: 36px;
   --font-small: 14px;
+
+  /* Layout */
+  --site-gutter: 10rem;
+  --sidebar-width: 14rem;
+  --sidebar-gap: 3rem;
 }
 
 * {
@@ -128,34 +133,38 @@ p:last-child {
 /* Site shell */
 
 .site {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 2.5rem 2rem 4rem;
+  width: 100%;
+  margin: 0;
+  padding: 2.5rem var(--site-gutter) 4rem;
   min-height: 100vh;
 }
 
 .site-header {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .site-body {
   display: flex;
   align-items: flex-start;
-  gap: 4rem;
+  gap: var(--sidebar-gap);
 }
 
 .site-sidebar {
-  flex: 0 0 14rem;
+  flex: 0 0 var(--sidebar-width);
   position: sticky;
   top: 2.5rem;
   align-self: flex-start;
+  box-shadow: 1px 0 0 var(--border);
 }
 
 .site-main {
-  flex: 1;
+  flex: 1 1 0;
+  width: auto;
   min-width: 0;
-  max-width: 42rem;
+  max-width: none;
 }
 
 .site-title {
@@ -897,7 +906,7 @@ p:last-child {
 
 @media (max-width: 640px) {
   .site {
-    padding: 1.5rem 1.25rem 3rem;
+    padding: 1.25rem var(--site-gutter) 3rem;
   }
 
   .site-body {
@@ -909,9 +918,12 @@ p:last-child {
     flex: none;
     width: 100%;
     position: static;
+    box-shadow: none;
   }
 
   .site-main {
+    flex: none;
+    width: 100%;
     max-width: none;
   }
 

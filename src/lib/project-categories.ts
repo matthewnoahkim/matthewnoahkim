@@ -1,4 +1,4 @@
-export const PROJECT_CATEGORIES = ['research', 'origami', 'coding', 'builds'] as const;
+export const PROJECT_CATEGORIES = ['origami', 'research', 'coding', 'builds'] as const;
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 

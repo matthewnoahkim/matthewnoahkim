@@ -13,11 +13,11 @@ The Miura Ori tessellation is recognized for having unique properties, one of wh
 
 ## Calculating the Poisson's Ratio
 
-The Poisson's ratio (usually denoted by Î½) is calculated by:
+The Poisson's ratio (usually denoted by ν) is calculated by:
 
-**Î½ = (âˆ’Îµ_transversal) / (Îµ_longitudinal)**
+**ν = (-ε_transversal) / (ε_longitudinal)**
 
-**Îµ = (change in length) / (original length)**
+**ε = (change in length) / (original length)**
 
 where the transversal strain is perpendicular to the tensile force and the longitudinal strain is parallel to the tensile force.
 
@@ -35,31 +35,31 @@ Let # of rows = y
 
 ---
 
-**Calculating Îµ_transversal:**
+**Calculating ε_transversal:**
 
-c = (2aÂ² âˆ’ 4aÂ·cos C)^Â½
+c = (2a² - 4a·cos C)^½
 
-original length = xÂ·(2aÂ² âˆ’ 4aÂ·cos C)^Â½
+original length = x·(2a² - 4a·cos C)^½
 
 ![](/blog/media/Screenshot-2024-08-01-at-5.53.20_PM-851x1024.png)
 
 *Miura Ori crease pattern or "final" position*
 
-**Îµ_transversal = (b âˆ’ (2aÂ² âˆ’ 4aÂ·cos C)^Â½) / ((2aÂ² âˆ’ 4aÂ·cos C)^Â½)**
+**ε_transversal = (b - (2a² - 4a·cos C)^½) / ((2a² - 4a·cos C)^½)**
 
 ---
 
-**Calculating Îµ_longitudinal:**
+**Calculating ε_longitudinal:**
 
-original height = dÂ·cos(tanâ»Â¹(b / d))
+original height = d·cos(tan^-1(b / d))
 
-original length = yÂ·(dÂ² âˆ’ (dÂ·cos(tanâ»Â¹(b / d)))Â²)^Â½
+original length = y·(d² - (d·cos(tan^-1(b / d)))²)^½
 
-**Îµ_longitudinal = yÂ·(d âˆ’ (dÂ² âˆ’ (dÂ·cos(tanâ»Â¹(b / d)))Â²)^Â½)**
+**ε_longitudinal = y·(d - (d² - (d·cos(tan^-1(b / d)))²)^½)**
 
 **Explanation:** For the transversal strain, I used the Law of Cosines to find the distance c. Multiplying c by the number of columns gives the original transversal length. Next, using the strain formula, I was able to plug in and simplify the transversal strain. For the longitudinal strain, I used the height formula from *On the out-of-plane compression of a Miura-ori patterned sheet* by Yang Lv, Ying Zhang, Neng Gong, Zhong-xian Li, Guoxing Lu, and Xinmei Xiang. Knowing the slope of the diagonal lines in the Miura Ori crease pattern is b/d, I was able to convert it into degrees using inverse tangent. Using the Pythagorean theorem and multiplying the result by the number of rows, I determined the original length. Finally, using the strain formula once again gave me the longitudinal strain.
 
-| **Poisson's ratio for Miura Ori:** Î½ = (âˆ’x(b âˆ’ (2aÂ² âˆ’ 4aÂ·cos C)^Â½)(dÂ² âˆ’ (dÂ·cos(tanâ»Â¹(b/d)))Â²)^Â½) / ((y(d âˆ’ (dÂ² âˆ’ (dÂ·cos(tanâ»Â¹(b/d)))Â²)^Â½))(2aÂ² âˆ’ 4aÂ·cos C)^Â½) |
+| **Poisson's ratio for Miura Ori:** ν = (-x(b - (2a² - 4a·cos C)^½)(d² - (d·cos(tan^-1(b/d)))²)^½) / ((y(d - (d² - (d·cos(tan^-1(b/d)))²)^½))(2a² - 4a·cos C)^½) |
 | --- |
 
 *Note that this formula does not factor in the thickness of the sheet.*

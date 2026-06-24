@@ -1,11 +1,11 @@
 ﻿---
-title: "Miura Ori"
+title: "Reprogrammable Miura Ori"
 tags: ["Research", "Science Fair", "Origami", "FEA"]
 featured: false
 category: "research"
 ---
 
-For 11th grade, I applied for my school's Advanced Scientifc Investigations program, where I studied how modifications (aka "defects') to Miura-Ori crease patterns could change the way the structure folds. My goal was to create local â€œstiffâ€ regions using geometry instead of changing the material properties.
+For 11th grade, I applied for my school's Advanced Scientifc Investigations program, where I studied how modifications (aka "defects') to Miura-Ori crease patterns could change the way the structure folds. My goal was to create local “stiff” regions using geometry instead of changing the material properties.
 
 ## My Process
 
@@ -13,13 +13,13 @@ I started by folding Miura-Ori sheets by hand and adding different defects, incl
 
 ![](/projects/asi/physical-prototypes.png)
 
-However, one problem was that hand-folding only gave me intuition. I was able to say that one model â€œfelt stiffer,â€ but I could not measure that in a consistent way. It was also hard to compare prototypes fairly because small differences in folding accuracy, paper wear, or crease sharpness changed the result.
+However, one problem was that hand-folding only gave me intuition. I was able to say that one model “felt stiffer,” but I could not measure that in a consistent way. It was also hard to compare prototypes fairly because small differences in folding accuracy, paper wear, or crease sharpness changed the result.
 
-So I changed how I designed the defects. Instead of just trying folds that looked interesting, I started editing the crease pattern more deliberately. I used the Miura-Ori pattern as the base, then inserted specific defect families such as box pleats and waterbombs. I also checked the designs against basic origami rules like Maekawaâ€™s and Kawasakiâ€™s theorems so I could understand when I was preserving or intentionally disrupting normal foldability.
+So I changed how I designed the defects. Instead of just trying folds that looked interesting, I started editing the crease pattern more deliberately. I used the Miura-Ori pattern as the base, then inserted specific defect families such as box pleats and waterbombs. I also checked the designs against basic origami rules like Maekawa’s and Kawasaki’s theorems so I could understand when I was preserving or intentionally disrupting normal foldability.
 
 ![](/projects/asi/defect-design.png)
 
-The next challenge was deciding what to measure. At first, I wanted to compare stiffness directly, but that was difficult with paper models. I did not have a clean way to apply the same force to every prototype or measure displacement accurately. Instead, I shifted the project toward strain. My thinking was: if a defect is changing the structureâ€™s stiffness, then it should also change where the structure stretches, compresses, or deforms during folding.
+The next challenge was deciding what to measure. At first, I wanted to compare stiffness directly, but that was difficult with paper models. I did not have a clean way to apply the same force to every prototype or measure displacement accurately. Instead, I shifted the project toward strain. My thinking was: if a defect is changing the structure’s stiffness, then it should also change where the structure stretches, compresses, or deforms during folding.
 
 During this time, I met a Stanford PHD student and he introduced me to Finite Element Analysis as a useful tool for collecting data. Using FEA on the Miura-Ori helped me understand what a more quantitative version of the project could look like, but it also created new issues. The origami geometry was hard to mesh cleanly because the structure had many thin faces and sharp crease lines. When I tried to simulate different folding states, small geometry errors could break the model or make the solver behave unpredictably. It also became clear that running a full simulation for every defect and every fold percentage would be too slow for the kind of comparison I wanted.
 
