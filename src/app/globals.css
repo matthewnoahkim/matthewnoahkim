@@ -10,7 +10,7 @@
 
   /* Type scale (px) */
   --font-body: 16px;
-  --font-nav: 18px;
+  --font-nav: var(--font-body);
   --font-page-title: 30px;
   --font-header: 24px;
   --font-site-name: 36px;
