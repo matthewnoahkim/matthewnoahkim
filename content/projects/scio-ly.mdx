@@ -2,38 +2,94 @@
 title: "Scio.ly"
 tags: ["Science Olympiad", "Discord", "API"]
 links:
-  demo: "https://tinyurl.com/hylasthecat2"
+  additional:
+    - label: "scio.ly"
+      url: "https://www.scio.ly/"
+    - label: "Hylas (Discord bot)"
+      url: "https://tinyurl.com/hylasthecat2"
 featured: true
 category: "coding"
 ---
 
-[Scio.ly](https://www.scio.ly/) is a platform for Science Olympiad practice questions and study resources. I built **Hylas**, a Discord bot that connects to the scio.ly API so teams can practice directly in their server instead of switching to a separate website.
+**Scio.ly** is a platform for Science Olympiad practice questions and study resources. I also built **Hylas**, a Discord bot that connects to the Scio.ly API so teams can practice directly inside their server.
 
 ## Why I Built It
 
-Most Science Olympiad teams already use Discord for announcements, event coordination, and general team chat. Scio.ly had great question content, but opening another tab to study added friction. I wanted practice to feel like part of the conversation — something you could start in the same channel where you already talk about events and tests.
+Most Science Olympiad teams already use Discord for announcements, event planning, and team communication. Scio.ly had useful practice questions, but using a separate website added one more step.
+
+I wanted practice to feel easier to start. Instead of opening another tab, students could begin a quick quiz in the same Discord channel where they already talk about events and tests.
 
 ## What Hylas Does
 
-Hylas pulls questions from scio.ly and serves them inside Discord. You can practice on your own or compete with teammates in a server channel.
+Hylas brings Scio.ly practice questions into Discord.
 
-- fetch practice questions by event or topic through the scio.ly API
-- run quiz sessions in Discord with slash commands or bot prompts
-- track answers and show what you got wrong after each round
-- keep studying in the same place teams already hang out
+Teams can use it to:
+
+- fetch questions by event or topic
+- start quiz sessions in a server channel
+- answer questions through bot prompts or commands
+- review missed questions after a round
+- practice alone or compete with teammates
+
+The main idea was to make studying feel less separate from the team environment.
 
 ## How It Works
 
-The bot is built on the Discord API and talks to scio.ly over its API. When someone starts a session, Hylas requests questions from scio.ly, formats them for Discord messages, and handles user responses in the channel.
+Hylas uses the Discord API and connects to Scio.ly through its API.
 
-The main pieces:
+When a user starts a session:
 
-- **scio.ly API** — source for question text, answer choices, and metadata
-- **Discord bot** — listens for commands, posts questions, and collects replies
-- **session logic** — tracks who answered what and scores each round
+- Hylas requests questions from Scio.ly
+- the bot formats them into Discord messages
+- users answer inside the channel
+- the session logic tracks answers and scores
+- the bot shows results and missed questions at the end
 
-That separation kept the bot focused on Discord UX while scio.ly stayed the source of truth for content.
+Scio.ly stays the source for the question content, while Hylas focuses on making the experience work smoothly inside Discord.
 
-## Why It Matters
+## From Bot to Tournament Branding
 
-Reducing the gap between chatting and studying makes practice happen more often. If your team is already in Discord after school, starting a quick Scio.ly round takes a few seconds instead of opening another tool and losing momentum.
+Hylas also became more than just a Discord bot. When I later founded a Science Olympiad invitational tournament, I used the same name and identity for **Hylas Science Olympiad**.
+
+That connection made sense to me because both projects had the same goal: making Science Olympiad resources more accessible and easier for teams to use. Scio.ly and Hylas helped students practice. Hylas SO extended that same idea into a full tournament experience.
+
+The name became a bridge between two parts of my Science Olympiad work:
+
+- **Hylas bot:** quick practice inside Discord
+- **Hylas SO:** an invitational tournament for teams to compete and prepare
+
+This helped turn the project from one tool into a broader Science Olympiad brand around practice, competition, and team support.
+
+## Problems I Had to Solve
+
+**Discord is not built like a quiz website.**
+I had to design the bot around messages, commands, and channel replies instead of normal webpage buttons.
+
+**Quiz sessions needed structure.**
+If multiple people were answering at once, the bot had to keep track of who was in the session, what question they were on, and which answers were correct.
+
+**The bot needed to feel fast.**
+If practice took too many steps to start, people would not use it. I focused on making the commands simple so a team could begin a round quickly.
+
+**The project needed a clear identity.**
+Once Hylas became part of both the bot and the invitational, I had to think about it less like a random tool name and more like a recognizable Science Olympiad brand.
+
+## Skills Developed
+
+- Discord API
+- API integration
+- backend logic
+- quiz session management
+- user experience design
+- command-based interfaces
+- Science Olympiad resource development
+- tournament branding
+- community-building
+
+## What It Taught Me
+
+This project taught me that a useful tool does not always need to create something completely new. Sometimes the bigger improvement is making an existing resource easier to use.
+
+Scio.ly already helped students practice. Hylas made that practice fit better into how teams actually communicate. Later, Hylas SO carried the same idea into a tournament setting: helping teams prepare, compete, and stay connected.
+
+By the end, Hylas became both a technical project and a community project. It started as a Discord bot, but it grew into part of the identity behind a larger Science Olympiad initiative.
