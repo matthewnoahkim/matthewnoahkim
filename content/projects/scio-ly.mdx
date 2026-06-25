@@ -1,20 +1,39 @@
 ﻿---
 title: "Scio.ly"
-tags: ["Science Olympiad", "Web"]
+tags: ["Science Olympiad", "Discord", "API"]
 links:
-  demo: "https://www.scio.ly/"
+  demo: "https://tinyurl.com/hylasthecat2"
 featured: true
 category: "coding"
 ---
 
-[Scio.ly](https://www.scio.ly/) is a platform for Science Olympiad practice questions and study resources.
+[Scio.ly](https://www.scio.ly/) is a platform for Science Olympiad practice questions and study resources. I built **Hylas**, a Discord bot that connects to the scio.ly API so teams can practice directly in their server instead of switching to a separate website.
 
-## Discord integration
+## Why I Built It
 
-I built a Discord bot (Hylas) that pulls questions from scio.ly's database and serves them where most SO teams already hang out — so practicing feels like part of the team chat, not a separate chore.
+Most Science Olympiad teams already use Discord for announcements, event coordination, and general team chat. Scio.ly had great question content, but opening another tab to study added friction. I wanted practice to feel like part of the conversation — something you could start in the same channel where you already talk about events and tests.
 
-The bot tracks answers and shows what you got wrong. You can practice solo or compete with teammates.
+## What Hylas Does
 
-## Why it matters
+Hylas pulls questions from scio.ly and serves them inside Discord. You can practice on your own or compete with teammates in a server channel.
 
-Most Science Olympiad teams use Discord for communication. Reducing friction between chatting and studying makes practice happen more often.
+- fetch practice questions by event or topic through the scio.ly API
+- run quiz sessions in Discord with slash commands or bot prompts
+- track answers and show what you got wrong after each round
+- keep studying in the same place teams already hang out
+
+## How It Works
+
+The bot is built on the Discord API and talks to scio.ly over its API. When someone starts a session, Hylas requests questions from scio.ly, formats them for Discord messages, and handles user responses in the channel.
+
+The main pieces:
+
+- **scio.ly API** — source for question text, answer choices, and metadata
+- **Discord bot** — listens for commands, posts questions, and collects replies
+- **session logic** — tracks who answered what and scores each round
+
+That separation kept the bot focused on Discord UX while scio.ly stayed the source of truth for content.
+
+## Why It Matters
+
+Reducing the gap between chatting and studying makes practice happen more often. If your team is already in Discord after school, starting a quick Scio.ly round takes a few seconds instead of opening another tool and losing momentum.

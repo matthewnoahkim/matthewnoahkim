@@ -35,6 +35,7 @@ export const COMPLETE_PROJECT_SLUGS = new Set([
   'miura-ori',
   'origami-strain',
   'metamaterial-generator',
+  'scio-ly',
 ]);
 
 export function isCompleteProject(slug: string): boolean {
