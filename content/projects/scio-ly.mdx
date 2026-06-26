@@ -11,85 +11,96 @@ featured: true
 category: "coding"
 ---
 
-**Scio.ly** is a platform for Science Olympiad practice questions and study resources. I also built **Hylas**, a Discord bot that connects to the Scio.ly API so teams can practice directly inside their server.
+**Scio.ly** is a platform for Science Olympiad practice questions and study resources. I first found the site while searching for better practice materials for my team, and I thought it was one of the most useful Science Olympiad tools I had seen.
 
-## Why I Built It
+## How I Got Involved
 
-Most Science Olympiad teams already use Discord for announcements, event planning, and team communication. Scio.ly had useful practice questions, but using a separate website added one more step.
+Most Science Olympiad teams already use Discord for announcements, event planning, and studying. Scio.ly had strong practice content, but students still had to leave Discord and open a separate website to use it.
 
-I wanted practice to feel easier to start. Instead of opening another tab, students could begin a quick quiz in the same Discord channel where they already talk about events and tests.
+I reached out to the creators with an idea: what if Scio.ly questions could run directly inside Discord? They liked the idea and asked me to build it. That became **Hylas**, a Discord bot connected to the Scio.ly question database.
 
 ## What Hylas Does
 
-Hylas brings Scio.ly practice questions into Discord.
+Hylas lets students practice Scio.ly questions inside a Discord server.
 
 Teams can use it to:
 
 - fetch questions by event or topic
-- start quiz sessions in a server channel
-- answer questions through bot prompts or commands
-- review missed questions after a round
-- practice alone or compete with teammates
+- answer questions directly in Discord
+- run quick practice rounds with teammates
+- check answers automatically
+- review missed questions after each round
+- access questions with images and answer choices from the Scio.ly database
 
-The main idea was to make studying feel less separate from the team environment.
+The goal was to make practice feel like part of the team conversation instead of a separate activity.
 
-## How It Works
+## Technical Work
 
-Hylas uses the Discord API and connects to Scio.ly through its API.
+The hardest part was not just sending questions into Discord. It was making the bot handle real student answers in a fair way.
 
-When a user starts a session:
+For multiple-choice questions, the bot had to connect each question to the correct answer choices and images from the database. If a question had a diagram, chart, or image-based prompt, Hylas needed to pull the right file and display it cleanly in Discord. I had to make sure the database structure, API response, and Discord message formatting all lined up.
 
-- Hylas requests questions from Scio.ly
-- the bot formats them into Discord messages
-- users answer inside the channel
-- the session logic tracks answers and scores
-- the bot shows results and missed questions at the end
+For free-response questions, answer checking was more complicated. Students do not always type the exact answer in the same format. They might use different capitalization, abbreviations, units, or wording. At the same time, the bot could not be so loose that vague or incorrect answers were marked right.
 
-Scio.ly stays the source for the question content, while Hylas focuses on making the experience work smoothly inside Discord.
-
-## From Bot to Tournament Branding
-
-Hylas also became more than just a Discord bot. When I later founded a Science Olympiad invitational tournament, I used the same name and identity for **Hylas Science Olympiad**.
-
-That connection made sense to me because both projects had the same goal: making Science Olympiad resources more accessible and easier for teams to use. Scio.ly and Hylas helped students practice. Hylas SO extended that same idea into a full tournament experience.
-
-The name became a bridge between two parts of my Science Olympiad work:
-
-- **Hylas bot:** quick practice inside Discord
-- **Hylas SO:** an invitational tournament for teams to compete and prepare
-
-This helped turn the project from one tool into a broader Science Olympiad brand around practice, competition, and team support.
+I worked on making the answer-checking system more flexible without making it too forgiving. The bot needed to recognize answers that were meaningfully correct, while still rejecting responses that were too vague or missing key information.
 
 ## Problems I Had to Solve
 
-**Discord is not built like a quiz website.**
-I had to design the bot around messages, commands, and channel replies instead of normal webpage buttons.
+**Discord messages are limited compared to a website.**
+A website can show images, answer boxes, buttons, and explanations in a controlled layout. Discord is just messages, commands, and replies. I had to format questions so they still made sense inside a chat channel.
 
-**Quiz sessions needed structure.**
-If multiple people were answering at once, the bot had to keep track of who was in the session, what question they were on, and which answers were correct.
+**Questions had different formats.**
+Some had answer choices, some had images, some needed short answers, and some depended on exact units or wording. I had to make the bot handle different question types without breaking the practice flow.
 
-**The bot needed to feel fast.**
-If practice took too many steps to start, people would not use it. I focused on making the commands simple so a team could begin a round quickly.
+**Answer checking needed balance.**
+Exact matching was too strict, but AI-based or fuzzy checking could be too generous. I worked on checking whether a student's answer was close enough to the expected answer while still requiring the important content.
 
-**The project needed a clear identity.**
-Once Hylas became part of both the bot and the invitational, I had to think about it less like a random tool name and more like a recognizable Science Olympiad brand.
+**Images and metadata had to stay connected.**
+A question was not just text. It could include answer choices, event tags, difficulty, explanations, and images. I helped connect that data cleanly so the bot could fetch and display the full question correctly.
+
+**The API had to support the bot smoothly.**
+The Discord bot depended on Scio.ly's backend. I worked on API construction and data organization so questions could be requested, filtered, and sent to Discord reliably.
+
+**The site needed to stay stable.**
+As I became more involved, I also worked on website security and protections against DDoS-style attacks so the platform could stay usable as more students accessed it.
+
+## Larger Role
+
+Although I started with the Discord bot, my role expanded into other parts of Scio.ly.
+
+I worked on:
+
+- Discord bot development
+- AI-assisted answer checking
+- API construction
+- question data organization
+- image database support
+- website security
+- recruiting other coders to help grow the image database
+- supporting the project through Southern California Science Olympiad and SciConnect nonprofits
+
+## From Bot to Tournament Branding
+
+Hylas later became more than the name of the Discord bot. When I founded a Science Olympiad invitational tournament, I used the same name for **Hylas Science Olympiad**.
+
+That connection made sense because both projects had the same purpose: helping Science Olympiad teams practice and prepare. Hylas started as a bot for quick practice, then became part of a larger identity around resources, competition, and team support.
 
 ## Skills Developed
 
 - Discord API
-- API integration
-- backend logic
-- quiz session management
-- user experience design
-- command-based interfaces
+- backend development
+- API design
+- database organization
+- AI-assisted answer checking
+- fuzzy matching / response validation
+- image and metadata handling
+- website security
 - Science Olympiad resource development
-- tournament branding
-- community-building
 
 ## What It Taught Me
 
-This project taught me that a useful tool does not always need to create something completely new. Sometimes the bigger improvement is making an existing resource easier to use.
+Scio.ly taught me that making a tool useful is often about handling all the messy details around the main idea.
 
-Scio.ly already helped students practice. Hylas made that practice fit better into how teams actually communicate. Later, Hylas SO carried the same idea into a tournament setting: helping teams prepare, compete, and stay connected.
+The idea sounded simple: put practice questions in Discord. But to make that actually work, I had to think about answer formats, image handling, database structure, API reliability, student behavior, and fair grading.
 
-By the end, Hylas became both a technical project and a community project. It started as a Discord bot, but it grew into part of the identity behind a larger Science Olympiad initiative.
+That made the project much more interesting. I was not just building a bot that posted questions. I was building a practice system that had to understand how students actually answer, study, and interact in a team setting.
