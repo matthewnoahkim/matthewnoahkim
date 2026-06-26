@@ -46,22 +46,16 @@ I worked on making the answer-checking system more flexible without making it to
 
 ## Problems I Had to Solve
 
-**Discord messages are limited compared to a website.**
 A website can show images, answer boxes, buttons, and explanations in a controlled layout. Discord is just messages, commands, and replies. I had to format questions so they still made sense inside a chat channel.
 
-**Questions had different formats.**
-Some had answer choices, some had images, some needed short answers, and some depended on exact units or wording. I had to make the bot handle different question types without breaking the practice flow.
+Some questions had answer choices, some had images, some needed short answers, and some depended on exact units or wording. I had to make the bot handle different question types without breaking the practice flow.
 
-**Answer checking needed balance.**
-Exact matching was too strict, but AI-based or fuzzy checking could be too generous. I worked on checking whether a student's answer was close enough to the expected answer while still requiring the important content.
+Exact matching for checking answers was too strict, but AI-based or fuzzy checking could be too generous. I worked on checking whether a student's answer was close enough to the expected answer while still requiring the important content.
 
-**Images and metadata had to stay connected.**
 A question was not just text. It could include answer choices, event tags, difficulty, explanations, and images. I helped connect that data cleanly so the bot could fetch and display the full question correctly.
 
-**The API had to support the bot smoothly.**
 The Discord bot depended on Scio.ly's backend. I worked on API construction and data organization so questions could be requested, filtered, and sent to Discord reliably.
 
-**The site needed to stay stable.**
 As I became more involved, I also worked on website security and protections against DDoS-style attacks so the platform could stay usable as more students accessed it.
 
 ## Larger Role
@@ -77,9 +71,9 @@ I worked on:
 - image database support
 - website security
 - recruiting other coders to help grow the image database
-- supporting the project through Southern California Science Olympiad and SciConnect nonprofits
+- supporting the project through connections with Southern California Science Olympiad and SciConnect nonprofits
 
-## From Bot to Tournament Branding
+## Invitational Tournament
 
 Hylas later became more than the name of the Discord bot. When I founded a Science Olympiad invitational tournament, I used the same name for **Hylas Science Olympiad**.
 
@@ -91,16 +85,5 @@ That connection made sense because both projects had the same purpose: helping S
 - backend development
 - API design
 - database organization
-- AI-assisted answer checking
-- fuzzy matching / response validation
 - image and metadata handling
 - website security
-- Science Olympiad resource development
-
-## What It Taught Me
-
-Scio.ly taught me that making a tool useful is often about handling all the messy details around the main idea.
-
-The idea sounded simple: put practice questions in Discord. But to make that actually work, I had to think about answer formats, image handling, database structure, API reliability, student behavior, and fair grading.
-
-That made the project much more interesting. I was not just building a bot that posted questions. I was building a practice system that had to understand how students actually answer, study, and interact in a team setting.
