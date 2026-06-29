@@ -27,7 +27,7 @@ export const MATERIALS: Record<MaterialType, MaterialDef> = {
   road: {
     name: 'Road',
     type: 'road',
-    stiffness: 15000,
+    stiffness: 10000,
     damping: 60,
     nodeMassContribution: 2,
     tensionFailureStrain: 0.1,
@@ -40,7 +40,7 @@ export const MATERIALS: Record<MaterialType, MaterialDef> = {
   beam: {
     name: 'Beam',
     type: 'beam',
-    stiffness: 12000,
+    stiffness: 7500,
     damping: 50,
     nodeMassContribution: 1.5,
     tensionFailureStrain: 0.12,

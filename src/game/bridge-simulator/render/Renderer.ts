@@ -109,9 +109,9 @@ export class Renderer {
   }
 
   private drawGrid(ctx: CanvasRenderingContext2D, level: LevelDef, mode: GameMode): void {
-    if (mode !== 'build') return;
     const { buildBounds, gridSize } = level;
-    ctx.strokeStyle = 'rgba(0, 0, 0, 0.08)';
+    const alpha = mode === 'build' ? 0.08 : 0.05;
+    ctx.strokeStyle = `rgba(0, 0, 0, ${alpha})`;
     ctx.lineWidth = 1 / this.scale;
     for (let x = buildBounds.x; x <= buildBounds.x + buildBounds.width; x += gridSize) {
       ctx.beginPath();
@@ -125,8 +125,10 @@ export class Renderer {
       ctx.lineTo(buildBounds.x + buildBounds.width, y);
       ctx.stroke();
     }
-    ctx.strokeStyle = 'rgba(26, 115, 232, 0.25)';
-    ctx.strokeRect(buildBounds.x, buildBounds.y, buildBounds.width, buildBounds.height);
+    if (mode === 'build') {
+      ctx.strokeStyle = 'rgba(26, 115, 232, 0.25)';
+      ctx.strokeRect(buildBounds.x, buildBounds.y, buildBounds.width, buildBounds.height);
+    }
   }
 
   private drawWater(ctx: CanvasRenderingContext2D, level: LevelDef): void {
@@ -182,7 +184,24 @@ export class Renderer {
     ctx.fillText('FINISH', level.finishX, level.finishY - 54);
   }
 
-  /** Compute stress color from member state (simulation only). */
+  /** Interpolate between two hex colors. t in [0, 1]. */
+  private lerpColor(a: string, b: string, t: number): string {
+    const parse = (hex: string) => {
+      const n = parseInt(hex.slice(1), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255] as const;
+    };
+    const [ar, ag, ab] = parse(a);
+    const [br, bg, bb] = parse(b);
+    const r = Math.round(ar + (br - ar) * t);
+    const g = Math.round(ag + (bg - ag) * t);
+    const bl = Math.round(ab + (bb - ab) * t);
+    return `rgb(${r}, ${g}, ${bl})`;
+  }
+
+  /**
+   * Stress colors during simulation:
+   * gray (low) → blue (tension) or orange (compression) → red (near failure)
+   */
   private getMemberColor(member: Member, mode: GameMode): { color: string; width: number } {
     const mat = getMaterial(member.material);
     const baseWidth = mat.lineWidth / this.scale;
@@ -195,25 +214,23 @@ export class Renderer {
       return { color: mat.color, width: baseWidth };
     }
 
-    // Refresh strain for color display from current geometry
     member.updateDisplayStress();
 
-    const ratio = member.stressRatio;
+    // Amplify for visibility — real strain is small but should read clearly on screen
+    const ratio = Math.min(1, member.stressRatio * 3);
     let color: string;
 
-    if (ratio < 0.05) {
-      color = mat.color;
-    } else if (ratio >= 0.85) {
-      color = '#c62828';
+    if (ratio >= 0.9) {
+      color = '#d32f2f';
     } else if (member.isInTension) {
-      const t = Math.min(1, ratio / 0.85);
-      color = `rgb(${Math.round(26 + t * 20)}, ${Math.round(115 - t * 30)}, ${Math.round(232 - t * 80)})`;
+      color = this.lerpColor('#bdbdbd', '#1565c0', ratio);
+    } else if (member.strain < -0.001) {
+      color = this.lerpColor('#bdbdbd', '#e65100', ratio);
     } else {
-      const t = Math.min(1, ratio / 0.85);
-      color = `rgb(${Math.round(230 - t * 30)}, ${Math.round(81 - t * 50)}, ${Math.round(0 + t * 20)})`;
+      color = '#bdbdbd';
     }
 
-    const width = (mat.lineWidth * (1 + ratio * 2)) / this.scale;
+    const width = (mat.lineWidth * (1 + ratio * 2.5)) / this.scale;
     return { color, width: Math.max(baseWidth, width) };
   }
 

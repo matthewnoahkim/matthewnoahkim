@@ -35,7 +35,7 @@ export const LEVEL: LevelDef = {
   gravity: 900,
   width: 1200,
   height: 320,
-  buildBounds: { x: 120, y: 80, width: 960, height: 180 },
+  buildBounds: { x: 40, y: 20, width: 1120, height: 260 },
   gridSize: 20,
   startX: 150,
   startY: 220,
