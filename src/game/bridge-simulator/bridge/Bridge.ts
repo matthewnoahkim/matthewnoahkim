@@ -58,18 +58,22 @@ export class Bridge {
     return this.members.filter((m) => !m.broken && m.material === 'road');
   }
 
-  /** Find a node exactly at a grid intersection. */
-  findNodeAtGrid(x: number, y: number, gridSize: number): Node | null {
-    const tolerance = gridSize * 0.05;
+  /** Find a node near a grid point or click. */
+  findNearestNode(x: number, y: number, maxDistance: number): Node | null {
+    let best: Node | null = null;
+    let bestDist = maxDistance;
     for (const node of this.nodes) {
-      if (
-        Math.abs(node.position.x - x) < tolerance &&
-        Math.abs(node.position.y - y) < tolerance
-      ) {
-        return node;
+      const dist = Math.hypot(node.position.x - x, node.position.y - y);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = node;
       }
     }
-    return null;
+    return best;
+  }
+
+  findNodeAtGrid(x: number, y: number, gridSize: number): Node | null {
+    return this.findNearestNode(x, y, gridSize * 0.75);
   }
 
   /** Get existing node at grid point or create one (non-anchor). */

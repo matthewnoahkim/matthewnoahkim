@@ -52,6 +52,8 @@ export default function BridgeSimulatorGame() {
 
     const onResize = () => game.handleResize();
     window.addEventListener('resize', onResize);
+    // Canvas may have zero size on first paint — resize again after layout
+    requestAnimationFrame(() => game.handleResize());
 
     return () => {
       window.removeEventListener('resize', onResize);

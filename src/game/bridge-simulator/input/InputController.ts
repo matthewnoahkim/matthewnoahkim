@@ -14,7 +14,12 @@ export function snapToGrid(x: number, y: number, gridSize: number): { x: number;
   };
 }
 
-/** Snap to grid, preferring an existing node/anchor when the click is nearby. */
+function inBuildBounds(x: number, y: number, level: LevelDef): boolean {
+  const b = level.buildBounds;
+  return x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height;
+}
+
+/** Snap click to nearest node, or to a grid point inside the build area. */
 export function resolveGridPoint(
   x: number,
   y: number,
@@ -22,17 +27,13 @@ export function resolveGridPoint(
   bridge: Bridge,
   level: LevelDef
 ): { x: number; y: number } | null {
-  const snapRadius = gridSize * 0.55;
-  for (const node of bridge.nodes) {
-    const dist = Math.hypot(x - node.position.x, y - node.position.y);
-    if (dist < snapRadius) {
-      return { x: node.position.x, y: node.position.y };
-    }
+  const nearest = bridge.findNearestNode(x, y, gridSize * 0.75);
+  if (nearest) {
+    return { x: nearest.position.x, y: nearest.position.y };
   }
 
   const grid = snapToGrid(x, y, gridSize);
-  const b = level.buildBounds;
-  if (grid.x < b.x || grid.x > b.x + b.width || grid.y < b.y || grid.y > b.y + b.height) {
+  if (!inBuildBounds(grid.x, grid.y, level)) {
     return null;
   }
   return grid;
@@ -44,6 +45,15 @@ export class InputController {
   mouseWorld = { x: 0, y: 0 };
   mouseScreen = { x: 0, y: 0 };
   hoveredMember: Member | null = null;
+  private createdStartNode: Node | null = null;
+
+  private onWindowMouseMove = (e: MouseEvent): void => {
+    this.updateMouseFromEvent(e);
+  };
+
+  private onWindowMouseUp = (e: MouseEvent): void => {
+    this.finishDrag(e);
+  };
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -62,34 +72,54 @@ export class InputController {
       onPruneNodes: () => void;
     }
   ) {
-    canvas.addEventListener('mousedown', this.onMouseDown);
-    canvas.addEventListener('mousemove', this.onMouseMove);
-    canvas.addEventListener('mouseup', this.onMouseUp);
-    canvas.addEventListener('mouseleave', this.onMouseUp);
+    this.canvas.addEventListener('mousedown', this.onMouseDown);
+    this.canvas.addEventListener('mousemove', this.onMouseMove);
+    this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   }
 
   destroy(): void {
+    this.endDragListeners();
     this.canvas.removeEventListener('mousedown', this.onMouseDown);
     this.canvas.removeEventListener('mousemove', this.onMouseMove);
-    this.canvas.removeEventListener('mouseup', this.onMouseUp);
-    this.canvas.removeEventListener('mouseleave', this.onMouseUp);
   }
 
-  private onMouseDown = (e: MouseEvent): void => {
-    const { bridge, level, mode, tool } = this.getState();
-    if (mode !== 'build') return;
-
+  private updateMouseFromEvent(e: MouseEvent): void {
     const rect = this.canvas.getBoundingClientRect();
     const sx = e.clientX - rect.left;
     const sy = e.clientY - rect.top;
-    const world = this.renderer.screenToWorld(sx, sy);
-    this.mouseWorld = world;
+    this.mouseWorld = this.renderer.screenToWorld(sx, sy);
     this.mouseScreen = { x: sx, y: sy };
+  }
 
-    const grid = resolveGridPoint(world.x, world.y, level.gridSize, bridge, level);
+  private beginDragListeners(): void {
+    window.addEventListener('mousemove', this.onWindowMouseMove);
+    window.addEventListener('mouseup', this.onWindowMouseUp);
+  }
+
+  private endDragListeners(): void {
+    window.removeEventListener('mousemove', this.onWindowMouseMove);
+    window.removeEventListener('mouseup', this.onWindowMouseUp);
+  }
+
+  private onMouseDown = (e: MouseEvent): void => {
+    if (e.button !== 0) return;
+
+    const { bridge, level, mode, tool } = this.getState();
+    if (mode !== 'build') return;
+
+    e.preventDefault();
+    this.updateMouseFromEvent(e);
+
+    const grid = resolveGridPoint(
+      this.mouseWorld.x,
+      this.mouseWorld.y,
+      level.gridSize,
+      bridge,
+      level
+    );
     if (!grid) return;
 
-    const hitMember = this.findMemberAt(bridge, world.x, world.y);
+    const hitMember = this.findMemberAt(bridge, this.mouseWorld.x, this.mouseWorld.y);
 
     if (tool === 'delete') {
       if (hitMember) {
@@ -99,63 +129,86 @@ export class InputController {
       return;
     }
 
-    const startNode = bridge.findNodeAtGrid(grid.x, grid.y, level.gridSize);
+    // Draw: start from existing junction/anchor, or create one on the grid
+    let startNode = bridge.findNearestNode(grid.x, grid.y, level.gridSize * 0.75);
+    if (!startNode) {
+      startNode = bridge.getOrCreateGridNode(
+        grid.x,
+        grid.y,
+        level.gridSize,
+        (node) => this.callbacks.onNodeCreated(node)
+      );
+      this.createdStartNode = startNode;
+    } else {
+      this.createdStartNode = null;
+    }
+
     if (startNode) {
       this.dragStartNode = startNode;
       this.isDragging = true;
+      this.beginDragListeners();
     }
   };
 
   private onMouseMove = (e: MouseEvent): void => {
     const { bridge } = this.getState();
-    const rect = this.canvas.getBoundingClientRect();
-    const sx = e.clientX - rect.left;
-    const sy = e.clientY - rect.top;
-    this.mouseWorld = this.renderer.screenToWorld(sx, sy);
-    this.mouseScreen = { x: sx, y: sy };
-
+    this.updateMouseFromEvent(e);
     this.hoveredMember = this.findMemberAt(bridge, this.mouseWorld.x, this.mouseWorld.y);
   };
 
-  private onMouseUp = (): void => {
+  private finishDrag(e: MouseEvent): void {
     if (!this.isDragging || !this.dragStartNode) {
       this.isDragging = false;
+      this.endDragListeners();
       return;
     }
+
+    this.updateMouseFromEvent(e);
 
     const { bridge, material, level } = this.getState();
-    const grid = resolveGridPoint(this.mouseWorld.x, this.mouseWorld.y, level.gridSize, bridge, level);
-
-    if (!grid) {
-      this.isDragging = false;
-      this.dragStartNode = null;
-      return;
-    }
-
-    const endNode = bridge.getOrCreateGridNode(
-      grid.x,
-      grid.y,
+    const grid = resolveGridPoint(
+      this.mouseWorld.x,
+      this.mouseWorld.y,
       level.gridSize,
-      (node) => this.callbacks.onNodeCreated(node)
+      bridge,
+      level
     );
 
-    if (endNode && endNode !== this.dragStartNode) {
-      const member = bridge.addMember(this.dragStartNode, endNode, material);
-      if (member) this.callbacks.onMemberCreated(member);
+    if (grid) {
+      const endNode = bridge.getOrCreateGridNode(
+        grid.x,
+        grid.y,
+        level.gridSize,
+        (node) => this.callbacks.onNodeCreated(node)
+      );
+
+      if (endNode && endNode !== this.dragStartNode) {
+        const member = bridge.addMember(this.dragStartNode, endNode, material);
+        if (member) this.callbacks.onMemberCreated(member);
+      }
     }
 
-    this.isDragging = false;
-    this.dragStartNode = null;
-  };
+    // Remove junction created on mousedown if the drag did not place a member
+    if (this.createdStartNode) {
+      const start = this.createdStartNode;
+      const hasMember = bridge.members.some(
+        (m) => !m.broken && (m.nodeA === start || m.nodeB === start)
+      );
+      if (!hasMember && !start.isAnchor) {
+        bridge.removeNode(start);
+      }
+      this.callbacks.onPruneNodes();
+    }
 
-  private findNodeAt(bridge: Bridge, x: number, y: number, gridSize: number): Node | null {
-    const grid = snapToGrid(x, y, gridSize);
-    return bridge.findNodeAtGrid(grid.x, grid.y, gridSize);
+    this.dragStartNode = null;
+    this.createdStartNode = null;
+    this.isDragging = false;
+    this.endDragListeners();
   }
 
   private findMemberAt(bridge: Bridge, x: number, y: number): Member | null {
     const scale = this.renderer.getScale();
-    const threshold = 8 / scale;
+    const threshold = 10 / scale;
     const point = new Vec2(x, y);
     for (const member of bridge.members) {
       if (member.broken) continue;
@@ -163,11 +216,6 @@ export class InputController {
       if (proj.distance < threshold) return member;
     }
     return null;
-  }
-
-  private inBuildBounds(x: number, y: number, level: LevelDef): boolean {
-    const b = level.buildBounds;
-    return x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height;
   }
 
   getPreviewLine(): {
@@ -180,11 +228,16 @@ export class InputController {
     const { mode, tool, material, level, bridge } = this.getState();
     if (mode !== 'build' || tool !== 'draw' || !this.isDragging || !this.dragStartNode) return null;
 
-    const grid = resolveGridPoint(this.mouseWorld.x, this.mouseWorld.y, level.gridSize, bridge, level);
+    const grid = resolveGridPoint(
+      this.mouseWorld.x,
+      this.mouseWorld.y,
+      level.gridSize,
+      bridge,
+      level
+    );
     if (!grid) return null;
 
-    const inBounds = true;
-    const endNode = bridge.findNodeAtGrid(grid.x, grid.y, level.gridSize);
+    const endNode = bridge.findNearestNode(grid.x, grid.y, level.gridSize * 0.75);
     const duplicate =
       endNode &&
       bridge.members.some(
@@ -199,7 +252,7 @@ export class InputController {
       toX: grid.x,
       toY: grid.y,
       material,
-      valid: inBounds && !duplicate && !(endNode === this.dragStartNode),
+      valid: !duplicate && !(endNode === this.dragStartNode),
     };
   }
 }
