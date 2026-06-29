@@ -125,10 +125,8 @@ export class Renderer {
     ctx.scale(this.scale, this.scale);
 
     this.drawGrid(ctx, level, mode);
-    this.drawWater(ctx, level);
     this.drawTerrain(ctx, level);
     this.drawAnchorZones(ctx, level, mode);
-    this.drawGroundLine(ctx, level);
     this.drawBridge(ctx, bridge, mode);
     this.drawFloatingHighlight(ctx, floatingComponents);
     this.drawPreviewLine(ctx, previewLine, mode);
@@ -177,11 +175,6 @@ export class Renderer {
     }
   }
 
-  private drawWater(ctx: CanvasRenderingContext2D, level: LevelDef): void {
-    ctx.fillStyle = 'rgba(26, 115, 232, 0.12)';
-    ctx.fillRect(0, level.waterY, level.width, level.height - level.waterY);
-  }
-
   private drawTerrain(ctx: CanvasRenderingContext2D, level: LevelDef): void {
     for (const poly of level.terrain) {
       ctx.fillStyle = poly.color;
@@ -193,15 +186,6 @@ export class Renderer {
       ctx.lineWidth = 2 / this.scale;
       ctx.stroke();
     }
-  }
-
-  private drawGroundLine(ctx: CanvasRenderingContext2D, level: LevelDef): void {
-    ctx.strokeStyle = '#5d4037';
-    ctx.lineWidth = 2 / this.scale;
-    ctx.beginPath();
-    ctx.moveTo(0, level.startY);
-    ctx.lineTo(level.width, level.startY);
-    ctx.stroke();
   }
 
   private drawAnchorZones(ctx: CanvasRenderingContext2D, level: LevelDef, mode: GameMode): void {

@@ -102,7 +102,6 @@ export class InputController {
       const hitMember = this.findMemberAt(bridge, this.mouseWorld.x, this.mouseWorld.y);
       if (hitMember) {
         this.callbacks.onMemberRemoved(hitMember);
-        this.callbacks.onPruneNodes();
       }
       return;
     }
@@ -112,11 +111,12 @@ export class InputController {
 
     let startNode = findNodeAtPoint(bridge, snap.x, snap.y, NODE_MERGE_TOLERANCE);
     if (!startNode) {
-      startNode = bridge.getOrCreateNodeAt(snap.x, snap.y, NODE_MERGE_TOLERANCE, (node) =>
+      startNode = bridge.getOrCreateJunctionAt(snap.x, snap.y, NODE_MERGE_TOLERANCE, (node) =>
         this.callbacks.onNodeCreated(node)
       );
       this.createdStartNode = startNode;
     } else {
+      bridge.splitMembersThroughNode(startNode, NODE_MERGE_TOLERANCE);
       this.createdStartNode = null;
     }
 
@@ -146,13 +146,21 @@ export class InputController {
     const snap = this.resolveSnap();
 
     if (snap) {
-      const endNode = bridge.getOrCreateNodeAt(snap.x, snap.y, NODE_MERGE_TOLERANCE, (node) =>
-        this.callbacks.onNodeCreated(node)
+      const onNodeCreated = (node: Node) => this.callbacks.onNodeCreated(node);
+      const endNode = bridge.getOrCreateJunctionAt(
+        snap.x,
+        snap.y,
+        NODE_MERGE_TOLERANCE,
+        onNodeCreated
       );
 
       if (endNode && endNode !== this.dragStartNode) {
         const member = bridge.addMember(this.dragStartNode, endNode, material);
-        if (member) this.callbacks.onMemberCreated(member);
+        if (member) {
+          bridge.resolveCrossings(NODE_MERGE_TOLERANCE, onNodeCreated);
+          this.callbacks.onMemberCreated(member);
+          this.callbacks.onPruneNodes();
+        }
       }
     }
 
@@ -182,10 +190,11 @@ export class InputController {
     let bestDist = Infinity;
 
     for (const member of bridge.members) {
-      if (member.broken) continue;
       const mat = getMaterial(member.material);
-      const threshold = (mat.lineWidth * 4 + 10) / scale;
+      const screenHit = 20 / scale;
+      const threshold = Math.max(screenHit, (mat.lineWidth * 5 + 12) / scale);
       const proj = projectOntoSegment(point, member.nodeA.position, member.nodeB.position);
+      if (!proj.onSegment && proj.distance > threshold * 0.5) continue;
       if (proj.distance < threshold && proj.distance < bestDist) {
         bestDist = proj.distance;
         best = member;

@@ -88,12 +88,14 @@ export class Game {
           this.notify();
         },
         onMemberRemoved: (member) => {
+          this.bridge.deleteMember(member);
           this.undoStack.push({ type: 'removeMember', member });
           updateNodeMasses(this.bridge.nodes, this.bridge.members);
           this.notify();
         },
         onPruneNodes: () => {
           this.bridge.pruneOrphanNodes();
+          updateNodeMasses(this.bridge.nodes, this.bridge.members);
           this.notify();
         },
       }

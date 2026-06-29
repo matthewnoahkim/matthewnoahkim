@@ -1,6 +1,7 @@
 import { Node, resetNodeIdCounter } from '../physics/Node';
-import { Member, resetMemberIdCounter } from '../physics/Member';
+import { Member, resetMemberIdCounter, projectOntoSegment } from '../physics/Member';
 import { getMaterial, type MaterialType } from './Material';
+import { nearPoint, segmentIntersect } from '../physics/geometry';
 
 export class Bridge {
   nodes: Node[] = [];
@@ -32,6 +33,21 @@ export class Bridge {
   removeMember(member: Member): void {
     const idx = this.members.indexOf(member);
     if (idx >= 0) this.members.splice(idx, 1);
+  }
+
+  /** Remove a member and drop any non-anchor nodes no longer attached to structure. */
+  deleteMember(member: Member): void {
+    this.removeMember(member);
+    this.pruneOrphanNodes();
+  }
+
+  countMemberConnections(node: Node): number {
+    let count = 0;
+    for (const m of this.members) {
+      if (m.broken) continue;
+      if (m.nodeA === node || m.nodeB === node) count++;
+    }
+    return count;
   }
 
   removeNode(node: Node): boolean {
@@ -88,11 +104,103 @@ export class Bridge {
     tolerance: number,
     onCreated?: (node: Node) => void
   ): Node | null {
-    const existing = this.findNodeNear(x, y, tolerance);
-    if (existing) return existing;
-    const node = this.addNode(x, y);
-    onCreated?.(node);
+    return this.getOrCreateJunctionAt(x, y, tolerance, onCreated);
+  }
+
+  /**
+   * Get or create a node at (x, y) and split any members that pass through it.
+   * Use when placing endpoints on existing segments or at crossings.
+   */
+  getOrCreateJunctionAt(
+    x: number,
+    y: number,
+    tolerance: number,
+    onCreated?: (node: Node) => void
+  ): Node | null {
+    let node = this.findNodeNear(x, y, tolerance);
+    if (!node) {
+      node = this.addNode(x, y);
+      onCreated?.(node);
+    }
+    this.splitMembersThroughNode(node, tolerance);
     return node;
+  }
+
+  /** Split a member into two at an interior junction node. */
+  splitMemberAtNode(member: Member, node: Node, tolerance = 4): boolean {
+    if (member.broken || member.nodeA === node || member.nodeB === node) return false;
+
+    const proj = projectOntoSegment(node.position, member.nodeA.position, member.nodeB.position);
+    if (proj.distance > tolerance || proj.t <= 0.02 || proj.t >= 0.98) return false;
+
+    const { nodeA, nodeB, material } = member;
+    this.removeMember(member);
+    this.addMember(nodeA, node, material);
+    this.addMember(node, nodeB, material);
+    return true;
+  }
+
+  /** Split every member whose interior passes through this node. */
+  splitMembersThroughNode(node: Node, tolerance = 4): void {
+    for (const member of [...this.members]) {
+      if (member.broken || member.nodeA === node || member.nodeB === node) continue;
+      const proj = projectOntoSegment(node.position, member.nodeA.position, member.nodeB.position);
+      if (proj.distance <= tolerance && proj.t > 0.02 && proj.t < 0.98) {
+        this.splitMemberAtNode(member, node, tolerance);
+      }
+    }
+  }
+
+  /**
+   * After adding a member, resolve interior crossings by creating shared junction nodes.
+   */
+  resolveCrossings(tolerance: number, onNodeCreated?: (node: Node) => void): void {
+    let changed = true;
+    let guard = 0;
+
+    while (changed && guard++ < 40) {
+      changed = false;
+      const members = this.members.filter((m) => !m.broken);
+
+      for (let i = 0; i < members.length; i++) {
+        for (let j = i + 1; j < members.length; j++) {
+          const m1 = members[i];
+          const m2 = members[j];
+
+          const hit = segmentIntersect(
+            m1.nodeA.position.x,
+            m1.nodeA.position.y,
+            m1.nodeB.position.x,
+            m1.nodeB.position.y,
+            m2.nodeA.position.x,
+            m2.nodeA.position.y,
+            m2.nodeB.position.x,
+            m2.nodeB.position.y
+          );
+          if (!hit) continue;
+
+          if (this.isMemberEndpoint(hit.x, hit.y, m1, tolerance)) continue;
+          if (this.isMemberEndpoint(hit.x, hit.y, m2, tolerance)) continue;
+
+          this.getOrCreateJunctionAt(hit.x, hit.y, tolerance, onNodeCreated);
+          changed = true;
+          break;
+        }
+        if (changed) break;
+      }
+    }
+  }
+
+  private isMemberEndpoint(
+    x: number,
+    y: number,
+    member: Member,
+    tolerance: number
+  ): boolean {
+    return (
+      nearPoint(x, y, member.nodeA.position.x, member.nodeA.position.y, tolerance) ||
+      nearPoint(x, y, member.nodeB.position.x, member.nodeB.position.y, tolerance)
+    );
   }
 
   findNodeAtGrid(x: number, y: number, gridSize: number): Node | null {
@@ -131,21 +239,24 @@ export class Bridge {
     return node;
   }
 
-  /** Remove user nodes with no attached members. */
+  /** Remove user nodes with no attached members (repeat until stable). */
   pruneOrphanNodes(): void {
-    const toRemove = this.nodes.filter(
-      (n) =>
-        !n.isAnchor &&
-        !n.fixed &&
-        !this.members.some(
-          (m) => !m.broken && (m.nodeA === n || m.nodeB === n)
-        )
-    );
-    for (const node of toRemove) {
-      const idx = this.nodes.indexOf(node);
-      if (idx >= 0) {
-        this.nodes.splice(idx, 1);
-        this.userNodeIds.delete(node.id);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      const toRemove = this.nodes.filter(
+        (n) =>
+          !n.isAnchor &&
+          !n.fixed &&
+          this.countMemberConnections(n) === 0
+      );
+      for (const node of toRemove) {
+        const idx = this.nodes.indexOf(node);
+        if (idx >= 0) {
+          this.nodes.splice(idx, 1);
+          this.userNodeIds.delete(node.id);
+          changed = true;
+        }
       }
     }
   }

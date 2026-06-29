@@ -47,9 +47,9 @@ export class Member {
    * still fail from bending even when axial strain stays near zero.
    */
   accumulateWheelLoad(load: number, t: number): void {
-    const refSpan = 288;
-    const spanFactor = Math.max(0.38, Math.pow(this.restLength / refSpan, 1.12));
-    const positionFactor = 0.56 + 0.85 * t * (1 - t);
+    const refSpan = 305;
+    const spanFactor = Math.max(0.36, Math.pow(this.restLength / refSpan, 1.06));
+    const positionFactor = 0.57 + 0.75 * t * (1 - t);
     this.wheelLoadAccum += load * spanFactor * positionFactor;
   }
 
@@ -113,8 +113,8 @@ export class Member {
 
     const mat = getMaterial(this.material);
     const capacity = mat.stiffness * mat.tensionFailureStrain * this.restLength;
-    const materialFactor = this.material === 'road' ? 0.59 : 0.47;
-    const bendScale = 0.34;
+    const materialFactor = this.material === 'road' ? 0.48 : 0.38;
+    const bendScale = 0.25;
     const loadStrain = (this.wheelLoadAccum * materialFactor * bendScale) / Math.max(capacity, 1);
     const loadRatio = loadStrain / mat.tensionFailureStrain;
 
@@ -159,8 +159,8 @@ export class Member {
       // Buckling: long compression members fail more easily.
       // Compression members fail more easily when long because they can buckle.
       // This is why truss bridges use triangles and bracing to shorten unsupported compression members.
-      const referenceLength = 132;
-      const bucklingFactor = Math.max(0.41, Math.min(1.0, referenceLength / this.restLength));
+      const referenceLength = 150;
+      const bucklingFactor = Math.max(0.48, Math.min(1.0, referenceLength / this.restLength));
       failureStrain = mat.compressionFailureStrain * bucklingFactor;
       if (bucklingFactor < 1.0) this.bucklingApplied = true;
     }
