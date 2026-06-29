@@ -4,9 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useImmersiveNav } from '@/app/(site)/ImmersiveNavContext';
 import { Game, type BuildTool, type GameMode, type ResultState } from '@/game/impossible-bridge-simulator/game/Game';
 import type { MaterialType } from '@/game/impossible-bridge-simulator/bridge/Material';
-import '@/game/bridge-simulator/styles.css';
+import '@/game/impossible-bridge-simulator/styles.css';
 
-export default function BridgeSimulatorGame() {
+export default function ImpossibleBridgeSimulatorGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gameRef = useRef<Game | null>(null);
   const [, tick] = useState(0);

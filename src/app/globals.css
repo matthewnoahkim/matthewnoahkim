@@ -171,7 +171,7 @@ p:last-child {
   position: relative;
 }
 
-/* Bridge simulator — full viewport, no site chrome */
+/* Impossible Bridge Simulator — full viewport, no site chrome */
 .site--immersive {
   padding: 0;
   min-height: 100dvh;

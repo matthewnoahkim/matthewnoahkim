@@ -10,7 +10,7 @@ export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
 };
 
 export const FUN_PAGE_ORDER = [
-  'bridge-simulator',
+  'impossible-bridge-simulator',
   'useless-facts',
   'tier-list',
   'hot-takes',

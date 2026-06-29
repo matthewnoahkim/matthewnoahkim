@@ -7,7 +7,7 @@ import SiteSidebarNav from './SiteSidebarNav';
 import { ImmersiveNavContext } from './ImmersiveNavContext';
 import type { FunNavItem, ProjectNavItem } from '@/lib/project-categories';
 
-const SIDEBAR_COLLAPSED_PATHS = new Set(['/fun/bridge-simulator']);
+const SIDEBAR_COLLAPSED_PATHS = new Set(['/fun/impossible-bridge-simulator']);
 
 interface SiteLayoutClientProps {
   projects: ProjectNavItem[];
