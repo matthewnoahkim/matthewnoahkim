@@ -74,8 +74,6 @@ export default function AdminApp() {
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [blogForm, setBlogForm] = useState<BlogForm>(emptyBlog);
   const [projectForm, setProjectForm] = useState<ProjectForm>(emptyProject);
-  const [codingGateEnabled, setCodingGateEnabled] = useState(true);
-  const [settingsLoading, setSettingsLoading] = useState(false);
   const showMsg = (msg: string) => {
     setMessage(msg);
     setTimeout(() => setMessage(''), 4000);
@@ -105,18 +103,6 @@ export default function AdminApp() {
     setLoading(false);
   }, [apiFetch, contentType]);
 
-  const loadSettings = useCallback(async () => {
-    setSettingsLoading(true);
-    try {
-      const res = await apiFetch('/api/admin/settings');
-      const data = await res.json();
-      setCodingGateEnabled(data.codingGateEnabled !== false);
-    } catch {
-      showMsg('Failed to load site settings');
-    }
-    setSettingsLoading(false);
-  }, [apiFetch]);
-
   const checkAuth = useCallback(async () => {
     try {
       const res = await fetch(`/api/admin/content?type=blog`);
@@ -130,10 +116,6 @@ export default function AdminApp() {
   useEffect(() => {
     checkAuth();
   }, [checkAuth]);
-
-  useEffect(() => {
-    if (authed) loadSettings();
-  }, [authed, loadSettings]);
 
   useEffect(() => {
     if (authed && view === 'list') loadList();
@@ -160,29 +142,6 @@ export default function AdminApp() {
     await fetch('/api/admin/logout', { method: 'POST' });
     setAuthed(false);
     setView('list');
-  };
-
-  const handleCodingGateToggle = async () => {
-    const next = !codingGateEnabled;
-    setSettingsLoading(true);
-    try {
-      const res = await apiFetch('/api/admin/settings', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ codingGateEnabled: next }),
-      });
-      if (!res.ok) throw new Error('save failed');
-      const data = await res.json();
-      setCodingGateEnabled(data.codingGateEnabled !== false);
-      showMsg(
-        data.codingGateEnabled
-          ? 'Coding project password protection enabled.'
-          : 'Coding project password protection disabled.'
-      );
-    } catch {
-      showMsg('Failed to update site settings');
-    }
-    setSettingsLoading(false);
   };
 
   const openNew = () => {
@@ -363,26 +322,6 @@ export default function AdminApp() {
           Log out
         </button>
       </p>
-
-      <div className="block" style={{ marginBottom: '1.5rem' }}>
-        <h3 className="subheading">Site settings</h3>
-        <label className="admin-toggle">
-          <input
-            type="checkbox"
-            checked={codingGateEnabled}
-            onChange={handleCodingGateToggle}
-            disabled={settingsLoading}
-          />
-          <span>
-            Password-protect coding projects
-            {!codingGateEnabled && (
-              <span className="empty-note" style={{ display: 'block', marginTop: '0.25rem' }}>
-                Coding pages are open without the SciOly question.
-              </span>
-            )}
-          </span>
-        </label>
-      </div>
 
       <div className="tabs">
         <button
