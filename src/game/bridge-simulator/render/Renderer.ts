@@ -17,21 +17,57 @@ export class Renderer {
   private scale = 1;
   private offsetX = 0;
   private offsetY = 0;
+  private cssWidth = 1;
+  private cssHeight = 1;
 
-  resize(canvas: HTMLCanvasElement, level: LevelDef): void {
+  /**
+   * Sync viewport letterboxing from the canvas element's current on-screen size.
+   * Must run before render and before converting pointer coordinates.
+   */
+  syncViewport(canvas: HTMLCanvasElement, level: LevelDef): void {
     const rect = canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
 
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
+    const bitmapW = Math.round(rect.width * dpr);
+    const bitmapH = Math.round(rect.height * dpr);
+    if (canvas.width !== bitmapW || canvas.height !== bitmapH) {
+      canvas.width = bitmapW;
+      canvas.height = bitmapH;
+    }
 
-    // Uniform scale only — never stretch X and Y independently
+    this.cssWidth = rect.width;
+    this.cssHeight = rect.height;
+
     const scaleX = rect.width / level.width;
     const scaleY = rect.height / level.height;
     this.scale = Math.min(scaleX, scaleY);
     this.offsetX = (rect.width - level.width * this.scale) / 2;
     this.offsetY = (rect.height - level.height * this.scale) / 2;
+  }
+
+  resize(canvas: HTMLCanvasElement, level: LevelDef): void {
+    this.syncViewport(canvas, level);
+  }
+
+  /** Browser client coordinates → canvas CSS pixels → world coordinates. */
+  clientToWorld(
+    canvas: HTMLCanvasElement,
+    level: LevelDef,
+    clientX: number,
+    clientY: number
+  ): { world: { x: number; y: number }; screen: { x: number; y: number } } {
+    this.syncViewport(canvas, level);
+    const rect = canvas.getBoundingClientRect();
+    const sx = clientX - rect.left;
+    const sy = clientY - rect.top;
+    return {
+      screen: { x: sx, y: sy },
+      world: {
+        x: (sx - this.offsetX) / this.scale,
+        y: (sy - this.offsetY) / this.scale,
+      },
+    };
   }
 
   worldToScreen(x: number, y: number): { x: number; y: number } {
@@ -41,6 +77,7 @@ export class Renderer {
     };
   }
 
+  /** @deprecated use clientToWorld — kept for internal use after sync */
   screenToWorld(sx: number, sy: number): { x: number; y: number } {
     return {
       x: (sx - this.offsetX) / this.scale,
@@ -50,6 +87,10 @@ export class Renderer {
 
   getScale(): number {
     return this.scale;
+  }
+
+  getCssSize(): { width: number; height: number } {
+    return { width: this.cssWidth, height: this.cssHeight };
   }
 
   render(
@@ -62,11 +103,15 @@ export class Renderer {
     hoverInfo: HoverInfo | null,
     floatingComponents: Node[][],
     previewLine: { from: Node; toX: number; toY: number; material: MaterialType; valid: boolean } | null,
-    paused: boolean
+    paused: boolean,
+    mouseWorld: { x: number; y: number } | null
   ): void {
+    const canvas = ctx.canvas;
+    this.syncViewport(canvas, level);
+
     const dpr = window.devicePixelRatio || 1;
-    const w = ctx.canvas.width / dpr;
-    const h = ctx.canvas.height / dpr;
+    const w = this.cssWidth;
+    const h = this.cssHeight;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = true;
@@ -82,14 +127,15 @@ export class Renderer {
     this.drawGrid(ctx, level, mode);
     this.drawWater(ctx, level);
     this.drawTerrain(ctx, level);
+    this.drawAnchorZones(ctx, level, mode);
     this.drawGroundLine(ctx, level);
-    this.drawStartFinish(ctx, level);
     this.drawBridge(ctx, bridge, mode);
     this.drawFloatingHighlight(ctx, floatingComponents);
     this.drawPreviewLine(ctx, previewLine, mode);
+    this.drawSnapCursor(ctx, mouseWorld, mode);
     this.drawCar(ctx, car);
     this.drawParticles(ctx, particles);
-    this.drawAnchorNodes(ctx, bridge);
+    this.drawAnchorNodes(ctx, bridge, mode);
     this.drawGridJunctions(ctx, bridge, level, mode);
 
     if (paused && mode === 'simulation') {
@@ -158,30 +204,25 @@ export class Renderer {
     ctx.stroke();
   }
 
-  private drawStartFinish(ctx: CanvasRenderingContext2D, level: LevelDef): void {
-    const lineW = 3 / this.scale;
+  private drawAnchorZones(ctx: CanvasRenderingContext2D, level: LevelDef, mode: GameMode): void {
     const fontSize = Math.max(11, 14 / this.scale);
 
-    // Start line (green)
-    ctx.strokeStyle = '#2e7d32';
-    ctx.lineWidth = lineW;
-    ctx.beginPath();
-    ctx.moveTo(level.startX, level.startY - 48);
-    ctx.lineTo(level.startX, level.startY + 8);
-    ctx.stroke();
-    ctx.fillStyle = '#2e7d32';
-    ctx.font = `${fontSize}px sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.fillText('START', level.startX, level.startY - 54);
+    for (const zone of level.anchorZones) {
+      const isStart = zone.label === 'start';
+      ctx.fillStyle = isStart ? 'rgba(46, 125, 50, 0.14)' : 'rgba(230, 81, 0, 0.14)';
+      ctx.fillRect(zone.x, zone.y, zone.width, zone.height);
+      ctx.strokeStyle = isStart ? 'rgba(46, 125, 50, 0.45)' : 'rgba(230, 81, 0, 0.45)';
+      ctx.lineWidth = 2 / this.scale;
+      ctx.strokeRect(zone.x, zone.y, zone.width, zone.height);
 
-    // Finish line (orange)
-    ctx.strokeStyle = '#e65100';
-    ctx.beginPath();
-    ctx.moveTo(level.finishX, level.finishY - 48);
-    ctx.lineTo(level.finishX, level.finishY + 8);
-    ctx.stroke();
-    ctx.fillStyle = '#e65100';
-    ctx.fillText('FINISH', level.finishX, level.finishY - 54);
+      if (mode === 'build') {
+        ctx.fillStyle = isStart ? '#2e7d32' : '#e65100';
+        ctx.font = `bold ${fontSize}px sans-serif`;
+        ctx.textAlign = 'center';
+        const label = isStart ? 'START' : 'FINISH';
+        ctx.fillText(label, zone.x + zone.width / 2, zone.y - 8 / this.scale);
+      }
+    }
   }
 
   /** Interpolate between two hex colors. t in [0, 1]. */
@@ -259,16 +300,14 @@ export class Renderer {
     }
   }
 
-  private drawAnchorNodes(ctx: CanvasRenderingContext2D, bridge: Bridge): void {
+  private drawAnchorNodes(ctx: CanvasRenderingContext2D, bridge: Bridge, mode: GameMode): void {
+    if (mode !== 'build') return;
     for (const node of bridge.nodes) {
       if (!node.isAnchor) continue;
-      ctx.fillStyle = '#f9a825';
+      ctx.fillStyle = 'rgba(249, 168, 37, 0.55)';
       ctx.beginPath();
-      ctx.arc(node.position.x, node.position.y, 6 / this.scale, 0, Math.PI * 2);
+      ctx.arc(node.position.x, node.position.y, 3 / this.scale, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#f57f17';
-      ctx.lineWidth = 2 / this.scale;
-      ctx.stroke();
     }
   }
 
@@ -317,6 +356,25 @@ export class Renderer {
     ctx.lineTo(preview.toX, preview.toY);
     ctx.stroke();
     ctx.setLineDash([]);
+
+    // Endpoint marker — shows exactly where the member will attach
+    ctx.fillStyle = preview.valid ? 'rgba(26, 115, 232, 0.85)' : 'rgba(198, 40, 40, 0.85)';
+    ctx.beginPath();
+    ctx.arc(preview.toX, preview.toY, 5 / this.scale, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  /** Raw cursor position in world space (build mode). */
+  private drawSnapCursor(
+    ctx: CanvasRenderingContext2D,
+    mouseWorld: { x: number; y: number } | null,
+    mode: GameMode
+  ): void {
+    if (!mouseWorld || mode !== 'build') return;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+    ctx.beginPath();
+    ctx.arc(mouseWorld.x, mouseWorld.y, 4 / this.scale, 0, Math.PI * 2);
+    ctx.fill();
   }
 
   private drawCar(ctx: CanvasRenderingContext2D, car: Car): void {
@@ -363,10 +421,7 @@ export class Renderer {
 
   private drawHoverTooltip(ctx: CanvasRenderingContext2D, hover: HoverInfo, mode: GameMode): void {
     const mat = getMaterial(hover.member.material);
-    const lines = [
-      `${mat.name} · ${Math.round(hover.member.restLength)}px`,
-      `Cost: $${hover.member.getCost().toFixed(1)}`,
-    ];
+    const lines = [`${mat.name} · ${Math.round(hover.member.restLength)}px`];
     if (mode === 'simulation') {
       const modeStr = hover.member.isInTension ? 'Tension' : 'Compression';
       lines.push(`${modeStr}: ${Math.round(hover.member.stressRatio * 100)}%`);

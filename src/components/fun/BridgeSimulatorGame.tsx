@@ -15,12 +15,9 @@ export default function BridgeSimulatorGame() {
   const [mode, setMode] = useState<GameMode>('build');
   const [tool, setTool] = useState<BuildTool>('draw');
   const [material, setMaterial] = useState<MaterialType>('beam');
-  const [cost, setCost] = useState(0);
-  const [budget, setBudget] = useState(0);
   const [result, setResult] = useState<ResultState>('none');
   const [resultMessage, setResultMessage] = useState('');
   const [paused, setPaused] = useState(false);
-  const [slowMotion, setSlowMotion] = useState(false);
   const [warnings, setWarnings] = useState<string[]>([]);
 
   useEffect(() => {
@@ -32,12 +29,9 @@ export default function BridgeSimulatorGame() {
         setMode(g.mode);
         setTool(g.tool);
         setMaterial(g.material);
-        setCost(g.getCost());
-        setBudget(g.level.budget);
         setResult(g.result);
         setResultMessage(g.resultMessage);
         setPaused(g.paused);
-        setSlowMotion(g.slowMotion);
         setWarnings(g.validateBeforeSimulate().warnings);
         refresh();
       },
@@ -52,7 +46,6 @@ export default function BridgeSimulatorGame() {
 
     const onResize = () => game.handleResize();
     window.addEventListener('resize', onResize);
-    // Canvas may have zero size on first paint — resize again after layout
     requestAnimationFrame(() => game.handleResize());
 
     return () => {
@@ -106,7 +99,7 @@ export default function BridgeSimulatorGame() {
           </div>
 
           <div className="bsg-toolbar-group">
-            {(['road', 'beam', 'cable'] as MaterialType[]).map((m) => (
+            {(['road', 'beam'] as MaterialType[]).map((m) => (
               <button
                 key={m}
                 type="button"
@@ -173,16 +166,6 @@ export default function BridgeSimulatorGame() {
                 </button>
                 <button
                   type="button"
-                  className="bsg-btn"
-                  onClick={() => {
-                    g?.toggleSlowMotion();
-                    refresh();
-                  }}
-                >
-                  {slowMotion ? 'Normal Speed' : 'Slow Motion'}
-                </button>
-                <button
-                  type="button"
                   className="bsg-btn danger"
                   onClick={() => {
                     g?.resetSimulation();
@@ -194,6 +177,14 @@ export default function BridgeSimulatorGame() {
               </>
             )}
           </div>
+
+          {isSimulating && (
+            <div className="bsg-toolbar-group bsg-legend-inline">
+              <span className="bsg-swatch tension" /> Tension
+              <span className="bsg-swatch compression" /> Compression
+              <span className="bsg-swatch failure" /> Near failure
+            </div>
+          )}
         </div>
 
         <div className="bsg-canvas-wrap">
@@ -203,24 +194,6 @@ export default function BridgeSimulatorGame() {
         {warnings.length > 0 && mode === 'build' && (
           <div className="bsg-warnings">{warnings.join(' · ')}</div>
         )}
-
-        <div className="bsg-status">
-          <span>
-            Cost:{' '}
-            <strong className={cost > budget ? 'over-budget' : 'under-budget'}>${cost.toFixed(0)}</strong>
-            {' / '}${budget}
-          </span>
-          <span>
-            Mode: <strong>{mode === 'build' ? 'Build' : 'Simulation'}</strong>
-          </span>
-          {isSimulating && (
-            <span className="bsg-legend-inline">
-              <span className="bsg-swatch tension" /> Tension
-              <span className="bsg-swatch compression" /> Compression
-              <span className="bsg-swatch failure" /> Near failure
-            </span>
-          )}
-        </div>
 
         {result !== 'none' && resultMessage && (
           <div className={`bsg-result ${result}`}>{resultMessage}</div>

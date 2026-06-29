@@ -1,7 +1,7 @@
 import { Bridge, resetBridgeIds } from '../bridge/Bridge';
 import type { MaterialType } from '../bridge/Material';
 import { Car, type CarState } from '../entities/Car';
-import { LEVEL, type LevelDef } from './Level';
+import { LEVEL, type LevelDef, generateAnchorPoints } from './Level';
 import { PhysicsEngine, updateNodeMasses } from '../physics/PhysicsEngine';
 import { Renderer, type HoverInfo } from '../render/Renderer';
 import { InputController } from '../input/InputController';
@@ -13,7 +13,7 @@ import { Member } from '../physics/Member';
 export type GameMode = 'build' | 'simulation';
 export type BuildTool = 'draw' | 'delete';
 
-export type ResultState = 'none' | 'success' | 'partial' | 'failed';
+export type ResultState = 'none' | 'success' | 'failed';
 
 export interface GameCallbacks {
   onStateChange?: (game: Game) => void;
@@ -34,7 +34,6 @@ export class Game {
   result: ResultState = 'none';
   resultMessage = '';
   paused = false;
-  slowMotion = false;
 
   bridge: Bridge;
   car: Car;
@@ -51,6 +50,7 @@ export class Game {
   private animationId = 0;
   private lastTime = 0;
   private brokenCount = 0;
+  private resizeObserver: ResizeObserver | null = null;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -59,7 +59,7 @@ export class Game {
     resetBridgeIds();
     this.level = LEVEL;
     this.bridge = new Bridge();
-    this.car = new Car(this.level.startX, this.level.startY - 30);
+    this.car = new Car(this.level.startX, this.level.startY);
     this.physics = new PhysicsEngine();
     this.renderer = new Renderer();
     this.setupAnchors();
@@ -98,6 +98,11 @@ export class Game {
         },
       }
     );
+
+    const resizeObserver = new ResizeObserver(() => this.handleResize());
+    resizeObserver.observe(this.canvas);
+    this.resizeObserver = resizeObserver;
+
     this.lastTime = performance.now();
     this.loop();
   }
@@ -105,10 +110,8 @@ export class Game {
   private setupAnchors(): void {
     this.physics.gravity = this.level.gravity;
     this.anchorNodes = [];
-    for (const a of this.level.anchors) {
-      const gx = Math.round(a.x / this.level.gridSize) * this.level.gridSize;
-      const gy = Math.round(a.y / this.level.gridSize) * this.level.gridSize;
-      const node = this.bridge.addNode(gx, gy, { fixed: true, isAnchor: true });
+    for (const a of generateAnchorPoints(this.level)) {
+      const node = this.bridge.addNode(a.x, a.y, { fixed: true, isAnchor: true });
       this.anchorNodes.push(node);
     }
     this.car.mass = this.level.carMass;
@@ -118,7 +121,7 @@ export class Game {
   resetLevel(): void {
     this.bridge = new Bridge();
     this.setupAnchors();
-    this.car = new Car(this.level.startX, this.level.startY - 30);
+    this.car = new Car(this.level.startX, this.level.startY);
     this.car.mass = this.level.carMass;
     this.undoStack = [];
     this.particles = [];
@@ -138,6 +141,7 @@ export class Game {
 
   destroy(): void {
     cancelAnimationFrame(this.animationId);
+    this.resizeObserver?.disconnect();
     this.input?.destroy();
   }
 
@@ -187,11 +191,7 @@ export class Game {
   }
 
   clearBridge(): void {
-    const userMembers = [...this.bridge.members].filter(
-      (m) => !m.nodeA.isAnchor || !m.nodeB.isAnchor
-    );
-    for (const m of userMembers) this.bridge.removeMember(m);
-    this.bridge.nodes = this.bridge.nodes.filter((n) => n.isAnchor);
+    this.bridge.clearAllUserContent();
     this.undoStack = [];
     updateNodeMasses(this.bridge.nodes, this.bridge.members);
     this.notify();
@@ -199,13 +199,9 @@ export class Game {
 
   validateBeforeSimulate(): { ok: boolean; warnings: string[] } {
     const warnings: string[] = [];
-    const cost = this.bridge.calculateCost();
 
     if (!this.bridge.hasRoadPath(this.level.startX, this.level.finishX)) {
       warnings.push('No continuous road path from start to finish.');
-    }
-    if (cost > this.level.budget) {
-      warnings.push(`Over budget ($${cost.toFixed(0)} / $${this.level.budget}).`);
     }
     const floating = this.bridge.getDisconnectedComponents();
     if (floating.length > 0) {
@@ -217,18 +213,18 @@ export class Game {
 
   startSimulation(): void {
     const validation = this.validateBeforeSimulate();
-    if (validation.warnings.length > 0 && !validation.warnings.every((w) => w.includes('Over budget'))) {
-      if (!this.bridge.hasRoadPath(this.level.startX, this.level.finishX)) {
-        this.result = 'failed';
-        this.resultMessage = validation.warnings[0];
-        this.notify();
-        return;
-      }
+    if (!this.bridge.hasRoadPath(this.level.startX, this.level.finishX)) {
+      this.result = 'failed';
+      this.resultMessage = validation.warnings[0] ?? 'No road path from start to finish.';
+      this.notify();
+      return;
     }
 
+    this.storeInitialPositions();
     this.bridge.resetSimulation(this.initialPositions);
-    this.car.reset(this.level.startX, this.level.startY - 30);
+    this.car.reset(this.level.startX, this.level.startY);
     this.car.mass = this.level.carMass;
+    this.car.alignToSurface(this.bridge, this.level);
     this.car.startDriving();
     this.particles = [];
     this.physics.resetFailures();
@@ -245,7 +241,7 @@ export class Game {
   resetSimulation(): void {
     this.bridge.resetSimulation(this.initialPositions);
     for (const member of this.bridge.members) member.broken = false;
-    this.car.reset(this.level.startX, this.level.startY - 30);
+    this.car.reset(this.level.startX, this.level.startY);
     this.particles = [];
     this.physics.resetFailures();
     this.physicsAccumulator = 0;
@@ -262,15 +258,6 @@ export class Game {
       this.paused = !this.paused;
       this.notify();
     }
-  }
-
-  toggleSlowMotion(): void {
-    this.slowMotion = !this.slowMotion;
-    this.notify();
-  }
-
-  getCost(): number {
-    return this.bridge.calculateCost();
   }
 
   getCarState(): CarState {
@@ -297,49 +284,37 @@ export class Game {
 
   private update(dt: number): void {
     if (this.mode === 'simulation' && !this.paused) {
-      const slowFactor = this.slowMotion ? 0.35 : 1;
+      this.car.applyLoadsToRoad(this.bridge, this.level, this.physics.gravity, dt);
 
-      for (let i = 0; i < (slowFactor < 1 ? 1 : 1); i++) {
-        this.car.applyLoadsToRoad(this.bridge, this.physics.gravity);
+      const result = this.physics.step(
+        this.bridge.nodes,
+        this.bridge.members,
+        this.physicsAccumulator,
+        dt
+      );
+      this.physicsAccumulator = result.accumulator;
 
-        const result = this.physics.step(
-          this.bridge.nodes,
-          this.bridge.members,
-          this.physicsAccumulator,
-          dt * slowFactor
-        );
-        this.physicsAccumulator = result.accumulator;
-
-        for (const failure of result.failures) {
-          this.brokenCount++;
-          const member = this.bridge.members.find((m) => m.id === failure.memberId);
-          if (member) {
-            const mx = (member.nodeA.position.x + member.nodeB.position.x) / 2;
-            const my = (member.nodeA.position.y + member.nodeB.position.y) / 2;
-            const color = getMaterial(member.material).color;
-            this.particles.push(...spawnBreakParticles(mx, my, color));
-          }
+      for (const failure of result.failures) {
+        this.brokenCount++;
+        const member = this.bridge.members.find((m) => m.id === failure.memberId);
+        if (member) {
+          const mx = (member.nodeA.position.x + member.nodeB.position.x) / 2;
+          const my = (member.nodeA.position.y + member.nodeB.position.y) / 2;
+          const color = getMaterial(member.material).color;
+          this.particles.push(...spawnBreakParticles(mx, my, color));
         }
       }
 
-      this.car.update(dt, this.level.finishX, this.level.fallY, this.slowMotion ? 0.35 : 1);
+      this.car.update(dt, this.level.finishX, this.level.fallY);
     }
 
     this.particles = updateParticles(this.particles, dt);
   }
 
   private checkEndConditions(): void {
-    const cost = this.bridge.calculateCost();
-    const underBudget = cost <= this.level.budget;
-
     if (this.car.state === 'finished') {
-      if (underBudget) {
-        this.result = 'success';
-        this.resultMessage = `Success! Bridge held — cost $${cost.toFixed(0)} / $${this.level.budget}.`;
-      } else {
-        this.result = 'partial';
-        this.resultMessage = `Bridge works, but over budget ($${cost.toFixed(0)} / $${this.level.budget}).`;
-      }
+      this.result = 'success';
+      this.resultMessage = 'Success! The bridge held.';
       this.callbacks.onResult?.(this.result, this.resultMessage);
       this.notify();
     } else if (this.car.state === 'fallen' || this.car.state === 'stuck') {
@@ -375,7 +350,8 @@ export class Game {
       hoverInfo,
       floating,
       this.input?.getPreviewLine() ?? null,
-      this.paused
+      this.paused,
+      this.mode === 'build' ? this.input?.mouseWorld ?? null : null
     );
   }
 

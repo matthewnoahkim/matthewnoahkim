@@ -2,42 +2,14 @@ import { Bridge } from '../bridge/Bridge';
 import { Node } from '../physics/Node';
 import { Member, projectOntoSegment } from '../physics/Member';
 import { Vec2 } from '../physics/Vec2';
+import { getMaterial } from '../bridge/Material';
 import type { LevelDef } from '../game/Level';
 import type { MaterialType } from '../bridge/Material';
 import type { GameMode, BuildTool } from '../game/Game';
 import { Renderer } from '../render/Renderer';
+import { resolveSnapPoint, findNodeAtPoint } from './SnapResolver';
 
-export function snapToGrid(x: number, y: number, gridSize: number): { x: number; y: number } {
-  return {
-    x: Math.round(x / gridSize) * gridSize,
-    y: Math.round(y / gridSize) * gridSize,
-  };
-}
-
-function inBuildBounds(x: number, y: number, level: LevelDef): boolean {
-  const b = level.buildBounds;
-  return x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height;
-}
-
-/** Snap click to nearest node, or to a grid point inside the build area. */
-export function resolveGridPoint(
-  x: number,
-  y: number,
-  gridSize: number,
-  bridge: Bridge,
-  level: LevelDef
-): { x: number; y: number } | null {
-  const nearest = bridge.findNearestNode(x, y, gridSize * 0.75);
-  if (nearest) {
-    return { x: nearest.position.x, y: nearest.position.y };
-  }
-
-  const grid = snapToGrid(x, y, gridSize);
-  if (!inBuildBounds(grid.x, grid.y, level)) {
-    return null;
-  }
-  return grid;
-}
+const NODE_MERGE_TOLERANCE = 4;
 
 export class InputController {
   dragStartNode: Node | null = null;
@@ -84,11 +56,27 @@ export class InputController {
   }
 
   private updateMouseFromEvent(e: MouseEvent): void {
-    const rect = this.canvas.getBoundingClientRect();
-    const sx = e.clientX - rect.left;
-    const sy = e.clientY - rect.top;
-    this.mouseWorld = this.renderer.screenToWorld(sx, sy);
-    this.mouseScreen = { x: sx, y: sy };
+    const { level } = this.getState();
+    const { world, screen } = this.renderer.clientToWorld(
+      this.canvas,
+      level,
+      e.clientX,
+      e.clientY
+    );
+    this.mouseWorld = world;
+    this.mouseScreen = screen;
+  }
+
+  private resolveSnap(): { x: number; y: number } | null {
+    const { bridge, level } = this.getState();
+    this.renderer.syncViewport(this.canvas, level);
+    return resolveSnapPoint(
+      this.mouseWorld.x,
+      this.mouseWorld.y,
+      bridge,
+      level,
+      this.renderer.getScale()
+    );
   }
 
   private beginDragListeners(): void {
@@ -110,18 +98,8 @@ export class InputController {
     e.preventDefault();
     this.updateMouseFromEvent(e);
 
-    const grid = resolveGridPoint(
-      this.mouseWorld.x,
-      this.mouseWorld.y,
-      level.gridSize,
-      bridge,
-      level
-    );
-    if (!grid) return;
-
-    const hitMember = this.findMemberAt(bridge, this.mouseWorld.x, this.mouseWorld.y);
-
     if (tool === 'delete') {
+      const hitMember = this.findMemberAt(bridge, this.mouseWorld.x, this.mouseWorld.y);
       if (hitMember) {
         this.callbacks.onMemberRemoved(hitMember);
         this.callbacks.onPruneNodes();
@@ -129,14 +107,13 @@ export class InputController {
       return;
     }
 
-    // Draw: start from existing junction/anchor, or create one on the grid
-    let startNode = bridge.findNearestNode(grid.x, grid.y, level.gridSize * 0.75);
+    const snap = this.resolveSnap();
+    if (!snap) return;
+
+    let startNode = findNodeAtPoint(bridge, snap.x, snap.y, NODE_MERGE_TOLERANCE);
     if (!startNode) {
-      startNode = bridge.getOrCreateGridNode(
-        grid.x,
-        grid.y,
-        level.gridSize,
-        (node) => this.callbacks.onNodeCreated(node)
+      startNode = bridge.getOrCreateNodeAt(snap.x, snap.y, NODE_MERGE_TOLERANCE, (node) =>
+        this.callbacks.onNodeCreated(node)
       );
       this.createdStartNode = startNode;
     } else {
@@ -165,21 +142,12 @@ export class InputController {
 
     this.updateMouseFromEvent(e);
 
-    const { bridge, material, level } = this.getState();
-    const grid = resolveGridPoint(
-      this.mouseWorld.x,
-      this.mouseWorld.y,
-      level.gridSize,
-      bridge,
-      level
-    );
+    const { bridge, material } = this.getState();
+    const snap = this.resolveSnap();
 
-    if (grid) {
-      const endNode = bridge.getOrCreateGridNode(
-        grid.x,
-        grid.y,
-        level.gridSize,
-        (node) => this.callbacks.onNodeCreated(node)
+    if (snap) {
+      const endNode = bridge.getOrCreateNodeAt(snap.x, snap.y, NODE_MERGE_TOLERANCE, (node) =>
+        this.callbacks.onNodeCreated(node)
       );
 
       if (endNode && endNode !== this.dragStartNode) {
@@ -188,7 +156,6 @@ export class InputController {
       }
     }
 
-    // Remove junction created on mousedown if the drag did not place a member
     if (this.createdStartNode) {
       const start = this.createdStartNode;
       const hasMember = bridge.members.some(
@@ -207,15 +174,24 @@ export class InputController {
   }
 
   private findMemberAt(bridge: Bridge, x: number, y: number): Member | null {
+    const { level } = this.getState();
+    this.renderer.syncViewport(this.canvas, level);
     const scale = this.renderer.getScale();
-    const threshold = 10 / scale;
     const point = new Vec2(x, y);
+    let best: Member | null = null;
+    let bestDist = Infinity;
+
     for (const member of bridge.members) {
       if (member.broken) continue;
+      const mat = getMaterial(member.material);
+      const threshold = (mat.lineWidth * 4 + 10) / scale;
       const proj = projectOntoSegment(point, member.nodeA.position, member.nodeB.position);
-      if (proj.distance < threshold) return member;
+      if (proj.distance < threshold && proj.distance < bestDist) {
+        bestDist = proj.distance;
+        best = member;
+      }
     }
-    return null;
+    return best;
   }
 
   getPreviewLine(): {
@@ -225,19 +201,13 @@ export class InputController {
     material: MaterialType;
     valid: boolean;
   } | null {
-    const { mode, tool, material, level, bridge } = this.getState();
+    const { mode, tool, material, bridge } = this.getState();
     if (mode !== 'build' || tool !== 'draw' || !this.isDragging || !this.dragStartNode) return null;
 
-    const grid = resolveGridPoint(
-      this.mouseWorld.x,
-      this.mouseWorld.y,
-      level.gridSize,
-      bridge,
-      level
-    );
-    if (!grid) return null;
+    const snap = this.resolveSnap();
+    if (!snap) return null;
 
-    const endNode = bridge.findNearestNode(grid.x, grid.y, level.gridSize * 0.75);
+    const endNode = findNodeAtPoint(bridge, snap.x, snap.y, NODE_MERGE_TOLERANCE);
     const duplicate =
       endNode &&
       bridge.members.some(
@@ -249,8 +219,8 @@ export class InputController {
 
     return {
       from: this.dragStartNode,
-      toX: grid.x,
-      toY: grid.y,
+      toX: snap.x,
+      toY: snap.y,
       material,
       valid: !duplicate && !(endNode === this.dragStartNode),
     };

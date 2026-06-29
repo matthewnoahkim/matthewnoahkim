@@ -1,9 +1,15 @@
 import { Vec2 } from '../physics/Vec2';
-import { Node } from '../physics/Node';
-import { Member, projectOntoSegment } from '../physics/Member';
+import { Member } from '../physics/Member';
 import type { Bridge } from '../bridge/Bridge';
+import { getGroundYAtX, type LevelDef } from '../game/Level';
 
 export type CarState = 'waiting' | 'driving' | 'fallen' | 'finished' | 'stuck';
+
+interface SurfaceContact {
+  surfaceY: number;
+  member: Member | null;
+  t: number;
+}
 
 export class Car {
   position: Vec2;
@@ -18,27 +24,46 @@ export class Car {
   state: CarState = 'waiting';
   stuckTimer = 0;
 
-  /** Per-wheel support state */
   wheelSupported = [false, false];
   wheelY = [0, 0];
 
-  constructor(startX: number, startY: number) {
-    this.position = new Vec2(startX, startY);
-    this.wheelY = [startY, startY];
+  constructor(startX: number, roadY: number) {
+    const wheelCenterY = roadY - this.wheelRadius;
+    const bodyY = wheelCenterY - this.bodyHeight + 4;
+    this.position = new Vec2(startX, bodyY);
+    this.wheelY = [wheelCenterY, wheelCenterY];
   }
 
-  reset(startX: number, startY: number): void {
-    this.position.set(startX, startY);
+  reset(startX: number, roadY: number): void {
+    const wheelCenterY = roadY - this.wheelRadius;
+    const bodyY = wheelCenterY - this.bodyHeight + 4;
+    this.position.set(startX, bodyY);
     this.velocity.set(0, 0);
     this.wheelAngle = 0;
     this.state = 'waiting';
     this.stuckTimer = 0;
     this.wheelSupported = [false, false];
-    this.wheelY = [startY, startY];
+    this.wheelY = [wheelCenterY, wheelCenterY];
   }
 
   startDriving(): void {
     this.state = 'driving';
+  }
+
+  /** Place both wheels on road or bank terrain before physics runs. */
+  alignToSurface(bridge: Bridge, level: LevelDef): void {
+    const halfBase = this.wheelBase / 2;
+    for (let i = 0; i < 2; i++) {
+      const wheelX = this.position.x + (i === 0 ? -halfBase : halfBase);
+      const contact = this.findSurfaceAtX(bridge, level, wheelX, this.wheelY[i]);
+      if (contact) {
+        this.wheelSupported[i] = true;
+        this.wheelY[i] = contact.surfaceY - this.wheelRadius;
+      } else {
+        this.wheelSupported[i] = false;
+      }
+    }
+    this.syncBodyToWheels(0);
   }
 
   getWheelPositions(): [Vec2, Vec2] {
@@ -49,80 +74,131 @@ export class Car {
     ];
   }
 
-  /**
-   * Apply wheel loads to road nodes.
-   * Load distribution: wheelLoad = (carMass * g) / 2
-   * Interpolate between segment endpoints based on wheel position along road.
-   */
-  applyLoadsToRoad(bridge: Bridge, gravity: number): void {
-    const wheelLoad = (this.mass * gravity) / 2;
+  private findSurfaceAtX(
+    bridge: Bridge,
+    level: LevelDef,
+    wheelX: number,
+    wheelCenterY: number
+  ): SurfaceContact | null {
+    const road = this.findRoadAtX(bridge, wheelX, wheelCenterY);
+    if (road) return road;
+
+    const groundY = getGroundYAtX(level, wheelX);
+    if (groundY !== null) {
+      const wheelBottom = wheelCenterY + this.wheelRadius;
+      const gap = wheelBottom - groundY;
+      if (gap >= -12 && gap <= 50) {
+        return { surfaceY: groundY, member: null, t: 0 };
+      }
+    }
+    return null;
+  }
+
+  private findRoadAtX(bridge: Bridge, wheelX: number, wheelCenterY: number): SurfaceContact | null {
     const roadMembers = bridge.getRoadMembers();
-    const wheels = this.getWheelPositions();
+    let best: SurfaceContact | null = null;
+    let bestGap = Infinity;
 
-    for (let i = 0; i < 2; i++) {
-      const wheel = wheels[i];
-      let best: { member: Member; proj: ReturnType<typeof projectOntoSegment> } | null = null;
+    for (const member of roadMembers) {
+      const ax = member.nodeA.position.x;
+      const ay = member.nodeA.position.y;
+      const bx = member.nodeB.position.x;
+      const by = member.nodeB.position.y;
+      const dx = bx - ax;
+      const dy = by - ay;
 
-      for (const member of roadMembers) {
-        const proj = projectOntoSegment(
-          wheel,
-          member.nodeA.position,
-          member.nodeB.position
-        );
-        if (proj.distance < this.wheelRadius + 8 && proj.onSegment) {
-          if (!best || proj.distance < best.proj.distance) {
-            best = { member, proj };
-          }
-        }
+      let t: number;
+      let roadY: number;
+
+      if (Math.abs(dx) < 1e-6) {
+        if (Math.abs(wheelX - ax) > 6) continue;
+        t = 0;
+        roadY = ay;
+      } else {
+        t = (wheelX - ax) / dx;
+        if (t < -0.02 || t > 1.02) continue;
+        roadY = ay + t * dy;
       }
 
-      if (best) {
-        this.wheelSupported[i] = true;
-        const { member, proj } = best;
-        this.wheelY[i] = proj.closest.y - this.wheelRadius;
+      const wheelBottom = wheelCenterY + this.wheelRadius;
+      const gap = wheelBottom - roadY;
+      if (gap < -12 || gap > 50) continue;
 
-        // Distribute load: farther endpoint gets less load
-        const t = proj.t;
-        const loadA = wheelLoad * (1 - t);
-        const loadB = wheelLoad * t;
-
-        if (!member.nodeA.fixed) member.nodeA.force.y += loadA;
-        if (!member.nodeB.fixed) member.nodeB.force.y += loadB;
-      } else {
-        this.wheelSupported[i] = false;
-        this.wheelY[i] += this.velocity.y * (1 / 60);
+      const score = Math.abs(gap);
+      if (score < bestGap) {
+        bestGap = score;
+        best = {
+          surfaceY: roadY,
+          member,
+          t: Math.max(0, Math.min(1, t)),
+        };
       }
     }
 
-    // Body follows wheels when supported
+    return best;
+  }
+
+  applyLoadsToRoad(bridge: Bridge, level: LevelDef, gravity: number, dt: number): void {
+    const wheelLoad = (this.mass * gravity) / 2;
+    const halfBase = this.wheelBase / 2;
+
+    for (const member of bridge.members) {
+      member.resetWheelLoads();
+    }
+
+    for (let i = 0; i < 2; i++) {
+      const wheelX = this.position.x + (i === 0 ? -halfBase : halfBase);
+      const contact = this.findSurfaceAtX(bridge, level, wheelX, this.wheelY[i]);
+
+      if (contact) {
+        this.wheelSupported[i] = true;
+        this.wheelY[i] = contact.surfaceY - this.wheelRadius;
+
+        if (contact.member) {
+          const { member, t } = contact;
+          member.accumulateWheelLoad(wheelLoad, t);
+          const loadA = wheelLoad * (1 - t);
+          const loadB = wheelLoad * t;
+          if (!member.nodeA.fixed) member.nodeA.force.y += loadA;
+          if (!member.nodeB.fixed) member.nodeB.force.y += loadB;
+        }
+      } else {
+        this.wheelSupported[i] = false;
+        this.velocity.y += gravity * dt;
+        this.wheelY[i] += this.velocity.y * dt;
+      }
+    }
+
+    this.syncBodyToWheels(dt);
+  }
+
+  private syncBodyToWheels(dt: number): void {
     if (this.wheelSupported[0] && this.wheelSupported[1]) {
       this.position.y = Math.min(this.wheelY[0], this.wheelY[1]) - this.bodyHeight + 4;
+      this.velocity.y = 0;
     } else if (this.wheelSupported[0]) {
       this.position.y = this.wheelY[0] - this.bodyHeight + 4;
+      this.velocity.y *= 0.5;
     } else if (this.wheelSupported[1]) {
       this.position.y = this.wheelY[1] - this.bodyHeight + 4;
+      this.velocity.y *= 0.5;
     } else {
-      // Fall under gravity
-      this.velocity.y += gravity * (1 / 60);
-      this.position.y += this.velocity.y * (1 / 60);
+      this.position.y += this.velocity.y * dt;
     }
   }
 
-  update(dt: number, finishX: number, fallY: number, slowMotion: number): void {
+  update(dt: number, finishX: number, fallY: number): void {
     if (this.state !== 'driving') return;
 
-    const timeScale = slowMotion;
-    const effectiveDt = dt * timeScale;
-
     if (this.wheelSupported[0] && this.wheelSupported[1]) {
-      this.position.x += this.speed * effectiveDt;
-      this.wheelAngle += (this.speed / this.wheelRadius) * effectiveDt;
+      this.position.x += this.speed * dt;
+      this.wheelAngle += (this.speed / this.wheelRadius) * dt;
       this.stuckTimer = 0;
     } else if (this.wheelSupported[0] || this.wheelSupported[1]) {
-      this.position.x += this.speed * 0.3 * effectiveDt;
-      this.stuckTimer += effectiveDt;
+      this.position.x += this.speed * 0.25 * dt;
+      this.stuckTimer += dt;
     } else {
-      this.stuckTimer += effectiveDt;
+      this.stuckTimer += dt;
     }
 
     if (this.position.x >= finishX) {

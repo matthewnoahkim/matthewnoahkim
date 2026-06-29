@@ -50,10 +50,6 @@ export class Bridge {
     return this.nodes.find((n) => n.id === id);
   }
 
-  calculateCost(): number {
-    return this.members.filter((m) => !m.broken).reduce((sum, m) => sum + m.getCost(), 0);
-  }
-
   getRoadMembers(): Member[] {
     return this.members.filter((m) => !m.broken && m.material === 'road');
   }
@@ -72,8 +68,49 @@ export class Bridge {
     return best;
   }
 
+  findNodeNear(x: number, y: number, maxDistance: number): Node | null {
+    let best: Node | null = null;
+    let bestDist = maxDistance;
+    for (const node of this.nodes) {
+      const dist = Math.hypot(node.position.x - x, node.position.y - y);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = node;
+      }
+    }
+    return best;
+  }
+
+  /** Get existing node at a point or create one (any angle / intersection). */
+  getOrCreateNodeAt(
+    x: number,
+    y: number,
+    tolerance: number,
+    onCreated?: (node: Node) => void
+  ): Node | null {
+    const existing = this.findNodeNear(x, y, tolerance);
+    if (existing) return existing;
+    const node = this.addNode(x, y);
+    onCreated?.(node);
+    return node;
+  }
+
   findNodeAtGrid(x: number, y: number, gridSize: number): Node | null {
-    return this.findNearestNode(x, y, gridSize * 0.75);
+    return this.findNodeAtExactGrid(x, y, gridSize);
+  }
+
+  /** Node at this exact grid crossing only — avoids snapping to adjacent cells. */
+  findNodeAtExactGrid(gridX: number, gridY: number, gridSize: number): Node | null {
+    const tol = gridSize * 0.05;
+    for (const node of this.nodes) {
+      if (
+        Math.abs(node.position.x - gridX) < tol &&
+        Math.abs(node.position.y - gridY) < tol
+      ) {
+        return node;
+      }
+    }
+    return null;
   }
 
   /** Get existing node at grid point or create one (non-anchor). */
@@ -87,7 +124,7 @@ export class Bridge {
       x: Math.round(x / gridSize) * gridSize,
       y: Math.round(y / gridSize) * gridSize,
     };
-    const existing = this.findNodeAtGrid(snapped.x, snapped.y, gridSize);
+    const existing = this.findNodeAtExactGrid(snapped.x, snapped.y, gridSize);
     if (existing) return existing;
     const node = this.addNode(snapped.x, snapped.y);
     onCreated?.(node);

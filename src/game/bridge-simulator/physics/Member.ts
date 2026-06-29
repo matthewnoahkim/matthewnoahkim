@@ -27,6 +27,8 @@ export class Member {
   stressRatio = 0;
   isInTension = false;
   bucklingApplied = false;
+  /** Wheel loads on this member this frame (for bending stress on fixed-end spans). */
+  wheelLoadAccum = 0;
 
   constructor(nodeA: Node, nodeB: Node, material: MaterialType) {
     this.id = nextMemberId++;
@@ -36,8 +38,19 @@ export class Member {
     this.restLength = nodeA.position.distance(nodeB.position);
   }
 
-  getCost(): number {
-    return getMaterial(this.material).costPerPixel * this.restLength;
+  resetWheelLoads(): void {
+    this.wheelLoadAccum = 0;
+  }
+
+  /**
+   * Point load on a span — long horizontal members between fixed anchors
+   * still fail from bending even when axial strain stays near zero.
+   */
+  accumulateWheelLoad(load: number, t: number): void {
+    const refSpan = 288;
+    const spanFactor = Math.max(0.38, Math.pow(this.restLength / refSpan, 1.12));
+    const positionFactor = 0.56 + 0.85 * t * (1 - t);
+    this.wheelLoadAccum += load * spanFactor * positionFactor;
   }
 
   /**
@@ -91,6 +104,25 @@ export class Member {
     }
 
     this.updateStressRatio(currentLength);
+    this.applyLoadBendingStress();
+  }
+
+  /** Bending stress from wheel loads — critical for long fixed-end spans. */
+  private applyLoadBendingStress(): void {
+    if (this.wheelLoadAccum <= 0) return;
+
+    const mat = getMaterial(this.material);
+    const capacity = mat.stiffness * mat.tensionFailureStrain * this.restLength;
+    const materialFactor = this.material === 'road' ? 0.59 : 0.47;
+    const bendScale = 0.34;
+    const loadStrain = (this.wheelLoadAccum * materialFactor * bendScale) / Math.max(capacity, 1);
+    const loadRatio = loadStrain / mat.tensionFailureStrain;
+
+    if (loadRatio > this.stressRatio) {
+      this.stressRatio = loadRatio;
+      this.strain = loadStrain;
+      this.isInTension = true;
+    }
   }
 
   /** Read-only stress update for rendering (does not apply forces to nodes). */
@@ -106,10 +138,10 @@ export class Member {
 
     if (!mat.canTakeCompression && displacement <= 0) {
       this.stressRatio = 0;
-      return;
+    } else {
+      this.updateStressRatio(currentLength);
     }
-
-    this.updateStressRatio(currentLength);
+    this.applyLoadBendingStress();
   }
 
   /**
@@ -127,8 +159,8 @@ export class Member {
       // Buckling: long compression members fail more easily.
       // Compression members fail more easily when long because they can buckle.
       // This is why truss bridges use triangles and bracing to shorten unsupported compression members.
-      const referenceLength = 120;
-      const bucklingFactor = Math.max(0.35, Math.min(1.0, referenceLength / this.restLength));
+      const referenceLength = 132;
+      const bucklingFactor = Math.max(0.41, Math.min(1.0, referenceLength / this.restLength));
       failureStrain = mat.compressionFailureStrain * bucklingFactor;
       if (bucklingFactor < 1.0) this.bucklingApplied = true;
     }
@@ -207,5 +239,5 @@ export function projectOntoSegment(
   t = Math.max(0, Math.min(1, t));
   const closest = Vec2.lerp(a, b, t);
   const distance = point.distance(closest);
-  return { t, closest, distance, onSegment: t > 0 && t < 1 || t === 0 || t === 1 };
+  return { t, closest, distance, onSegment: t >= -0.02 && t <= 1.02 };
 }
