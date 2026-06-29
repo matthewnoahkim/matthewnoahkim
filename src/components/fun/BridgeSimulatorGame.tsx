@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useImmersiveNav } from '@/app/(site)/ImmersiveNavContext';
-import { Game, type BuildTool, type GameMode, type ResultState } from '@/game/bridge-simulator/game/Game';
-import type { MaterialType } from '@/game/bridge-simulator/bridge/Material';
+import { Game, type BuildTool, type GameMode, type ResultState } from '@/game/impossible-bridge-simulator/game/Game';
+import type { MaterialType } from '@/game/impossible-bridge-simulator/bridge/Material';
 import '@/game/bridge-simulator/styles.css';
 
 export default function BridgeSimulatorGame() {
