@@ -313,6 +313,16 @@ p:last-child {
   font-weight: 700;
 }
 
+.nav-outline-heading--link {
+  cursor: pointer;
+  user-select: auto;
+  text-decoration: none;
+}
+
+.nav-outline-heading--link:hover {
+  text-decoration: none;
+}
+
 .nav-outline-leaf {
   display: block;
   font-size: var(--font-nav);

@@ -3,14 +3,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   CATEGORY_LABELS,
-  ORIGAMI_GALLERY_URL,
   PROJECT_CATEGORIES,
   isProjectCategory,
   projectPath,
   sortProjectsForNav,
   type ProjectCategory,
 } from '@/lib/project-categories';
-import { getProjectsByCategory } from '@/lib/content';
+import { getCategoryPage, getProjectsByCategory } from '@/lib/content';
+import { MDXContent } from '@/lib/mdx';
 import ProjectBreadcrumbs from '../ProjectBreadcrumbs';
 
 interface CategoryPageProps {
@@ -41,21 +41,19 @@ export default async function ProjectCategoryPage({ params }: CategoryPageProps)
   const label = CATEGORY_LABELS[category];
 
   if (category === 'origami') {
+    const page = getCategoryPage('origami');
+
+    if (!page) {
+      notFound();
+    }
+
     return (
-      <div>
-        <ProjectBreadcrumbs
-          items={[{ label }]}
-        />
-        <h2 className="section-bar">{label}</h2>
-        <p className="lede">
-          Origami models and crease-pattern designs. Photos are hosted on Flickr.
-        </p>
-        <p className="project-links">
-          <a href={ORIGAMI_GALLERY_URL} target="_blank" rel="noopener noreferrer">
-            View Flickr albums →
-          </a>
-        </p>
-      </div>
+      <article>
+        <ProjectBreadcrumbs items={[{ label: page.title }]} />
+        <h2 className="section-bar">{page.title}</h2>
+        <hr />
+        <MDXContent source={page.content} />
+      </article>
     );
   }
 

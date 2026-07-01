@@ -25,9 +25,6 @@ export function funPath(slug: string): string {
   return `/fun/${slug}`;
 }
 
-export const ORIGAMI_GALLERY_URL =
-  'https://www.flickr.com/photos/199674925@N06/albums';
-
 export function isProjectCategory(value: string): value is ProjectCategory {
   return (PROJECT_CATEGORIES as readonly string[]).includes(value);
 }

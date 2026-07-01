@@ -18,7 +18,7 @@ export class Car {
   bodyHeight = 18;
   wheelRadius = 10;
   wheelBase = 36;
-  mass = 80;
+  mass = 10;
   speed = 70;
   wheelAngle = 0;
   state: CarState = 'waiting';

@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   CATEGORY_LABELS,
-  ORIGAMI_GALLERY_URL,
   PROJECT_CATEGORIES,
+  categoryPath,
   funPath,
   projectPath,
   sortFunPagesForNav,
@@ -42,11 +42,25 @@ export default function SiteSidebarNav({ projects, funPages }: SiteSidebarNavPro
 
         <ul className="nav-outline-tree" aria-label="Project categories">
           {PROJECT_CATEGORIES.map((category) => {
-            const isCategorySection =
-              category !== 'origami' &&
-              sortProjectsForNav(projects, category).some(
-                (project) => pathname === projectPath(project)
+            if (category === 'origami') {
+              const href = categoryPath('origami');
+              const isActive = pathname === href;
+
+              return (
+                <li key={category} className="nav-outline-branch">
+                  <Link
+                    href={href}
+                    className={linkClass(isActive, 'nav-outline-heading nav-outline-heading--link')}
+                  >
+                    {CATEGORY_LABELS.origami}
+                  </Link>
+                </li>
               );
+            }
+
+            const isCategorySection = sortProjectsForNav(projects, category).some(
+              (project) => pathname === projectPath(project)
+            );
 
             return (
               <li key={category} className="nav-outline-branch">
@@ -57,34 +71,21 @@ export default function SiteSidebarNav({ projects, funPages }: SiteSidebarNavPro
                 </span>
 
                 <ul className="nav-outline-tree nav-outline-tree--nested">
-                  {category === 'origami' ? (
-                    <li>
-                      <a
-                        href={ORIGAMI_GALLERY_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="nav-outline-leaf nav-outline-leaf--external"
-                      >
-                        Flickr albums ↗
-                      </a>
-                    </li>
-                  ) : (
-                    sortProjectsForNav(projects, category).map((project) => {
-                      const href = projectPath(project);
-                      const isActive = pathname === href;
+                  {sortProjectsForNav(projects, category).map((project) => {
+                    const href = projectPath(project);
+                    const isActive = pathname === href;
 
-                      return (
-                        <li key={project.slug}>
-                          <Link
-                            href={href}
-                            className={linkClass(isActive, 'nav-outline-leaf')}
-                          >
-                            {project.title}
-                          </Link>
-                        </li>
-                      );
-                    })
-                  )}
+                    return (
+                      <li key={project.slug}>
+                        <Link
+                          href={href}
+                          className={linkClass(isActive, 'nav-outline-leaf')}
+                        >
+                          {project.title}
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </li>
             );

@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import readingTime from 'reading-time';
-import { isProjectCategory, type ProjectCategory } from './project-categories';
+import { isProjectCategory, CATEGORY_LABELS, type ProjectCategory } from './project-categories';
 
 const contentDirectory = path.join(process.cwd(), 'content');
 
@@ -148,6 +148,29 @@ export function getFeaturedProjects(): Project[] {
 
 export function getProjectsByCategory(category: ProjectCategory): Project[] {
   return getProjects().filter((project) => project.category === category);
+}
+
+export interface CategoryPage {
+  slug: ProjectCategory;
+  title: string;
+  content: string;
+}
+
+export function getCategoryPage(category: ProjectCategory): CategoryPage | null {
+  const filePath = path.join(contentDirectory, 'categories', `${category}.mdx`);
+
+  if (!fs.existsSync(filePath)) {
+    return null;
+  }
+
+  const fileContents = fs.readFileSync(filePath, 'utf8');
+  const { data, content } = matter(fileContents);
+
+  return {
+    slug: category,
+    title: data.title || CATEGORY_LABELS[category],
+    content,
+  };
 }
 
 export interface FunPage {
