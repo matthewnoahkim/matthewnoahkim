@@ -162,7 +162,12 @@ p:last-child {
   line-height: 1.2;
 }
 
-.site-resume-button:hover {
+a.site-resume-button:link,
+a.site-resume-button:visited {
+  color: #ffffff;
+}
+
+a.site-resume-button:hover {
   background: var(--link-hover);
   border-color: var(--link-hover);
   color: #ffffff;
