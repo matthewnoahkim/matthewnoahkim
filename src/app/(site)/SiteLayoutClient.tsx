@@ -44,6 +44,14 @@ export default function SiteLayoutClient({ projects, funPages, children }: SiteL
             <h1 className="site-title">
               <Link href="/">Matthew Kim</Link>
             </h1>
+            <a
+              className="site-resume-button"
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Resume
+            </a>
           </header>
         )}
 
