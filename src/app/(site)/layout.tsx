@@ -7,14 +7,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <h1 className="site-title">
           <Link href="/">Matthew Kim</Link>
         </h1>
-        <a
-          className="site-resume-button"
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Resume
-        </a>
       </header>
 
       <div className="site-main">
