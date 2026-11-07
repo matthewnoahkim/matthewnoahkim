@@ -238,6 +238,31 @@ a.site-resume-button:hover {
   margin-top: 0;
 }
 
+/* STEM portfolio page */
+
+.stem-subhead {
+  font-size: var(--font-header);
+  margin-top: 1.5em;
+  margin-bottom: 0.75em;
+}
+
+.stem-demo {
+  margin: 0 0 2em;
+}
+
+.stem-demo figcaption {
+  margin-bottom: 0.5em;
+}
+
+.stem-demo video {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  border: 1px solid var(--border);
+  background: #000000;
+}
+
 @media (max-width: 640px) {
   .site {
     padding: 1.25rem var(--site-gutter) 3rem;
