@@ -41,14 +41,6 @@ export default function StemPortfolioPage() {
       </ul>
 
       <h3 className="stem-subhead">Demos</h3>
-      {demos.map((demo) => (
-        <figure key={demo.file} className="stem-demo">
-          <figcaption>{demo.title}</figcaption>
-          <video controls preload="metadata" playsInline src={`${base}/${demo.file}`}>
-            <a href={`${base}/${demo.file}`}>Download the {demo.title} demo</a>
-          </video>
-        </figure>
-      ))}
       <ul>
         {liveDemos.map((demo) => (
           <li key={demo.url}>
@@ -59,6 +51,14 @@ export default function StemPortfolioPage() {
           </li>
         ))}
       </ul>
+      {demos.map((demo) => (
+        <figure key={demo.file} className="stem-demo">
+          <figcaption>{demo.title}</figcaption>
+          <video controls preload="metadata" playsInline src={`${base}/${demo.file}`}>
+            <a href={`${base}/${demo.file}`}>Download the {demo.title} demo</a>
+          </video>
+        </figure>
+      ))}
     </div>
   );
 }
