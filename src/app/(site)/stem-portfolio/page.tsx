@@ -50,15 +50,17 @@ export default function StemPortfolioPage() {
             (live demo)
           </li>
         ))}
+        {demos.map((demo) => (
+          <li key={demo.file}>
+            <figure className="stem-demo">
+              <figcaption>{demo.title} (demo video)</figcaption>
+              <video controls preload="metadata" playsInline src={`${base}/${demo.file}`}>
+                <a href={`${base}/${demo.file}`}>Download the {demo.title} demo</a>
+              </video>
+            </figure>
+          </li>
+        ))}
       </ul>
-      {demos.map((demo) => (
-        <figure key={demo.file} className="stem-demo">
-          <figcaption>{demo.title}</figcaption>
-          <video controls preload="metadata" playsInline src={`${base}/${demo.file}`}>
-            <a href={`${base}/${demo.file}`}>Download the {demo.title} demo</a>
-          </video>
-        </figure>
-      ))}
     </div>
   );
 }
