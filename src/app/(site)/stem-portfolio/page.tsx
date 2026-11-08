@@ -16,8 +16,11 @@ const documents = [
 
 const demos = [
   { title: 'FEAI', file: 'demo-feai.mp4' },
-  { title: 'Metamaterial Generator', file: 'demo-metamaterial-generator.mp4' },
-  { title: 'Origami Strain', file: 'demo-origami-strain.mp4' },
+];
+
+const liveDemos = [
+  { title: 'Metamaterial Generator', url: 'https://metamaterial-generator.vercel.app' },
+  { title: 'Origami Strain', url: 'https://origamistrain.vercel.app' },
 ];
 
 export default function StemPortfolioPage() {
@@ -46,6 +49,16 @@ export default function StemPortfolioPage() {
           </video>
         </figure>
       ))}
+      <ul>
+        {liveDemos.map((demo) => (
+          <li key={demo.url}>
+            <a href={demo.url} target="_blank" rel="noopener noreferrer">
+              {demo.title}
+            </a>{' '}
+            (live demo)
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
