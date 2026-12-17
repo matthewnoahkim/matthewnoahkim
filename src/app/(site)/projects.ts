@@ -12,7 +12,7 @@ export const projects: Project[] = [
   {
     id: 'feai',
     title: 'FEAI.app',
-    url: 'https://feai.app',
+    url: 'https://research.feai.app',
     image: { src: '/images/feai-bracket.png', alt: 'von Mises stress results on an L-bracket in FEAI', width: 798, height: 821 },
     description:
       'A finite element analysis tool that uses machine learning to make engineering design ' +
@@ -30,7 +30,7 @@ export const projects: Project[] = [
   {
     id: 'metamaterial-generator',
     title: 'Metamaterial Generator',
-    url: 'https://matthewnoahkim.github.io/metamaterial-generator/index.html',
+    url: 'https://matthewnoahkim.github.io/metamaterial-generator/overview.html',
     image: { src: '/images/metamaterial-cells-2x3.png', alt: 'Six generated metamaterial unit cells', width: 528, height: 800, tall: true },
     links: [
       { label: 'GitHub', url: 'https://github.com/matthewnoahkim/metamaterial-generator' },
@@ -56,7 +56,7 @@ export const projects: Project[] = [
   {
     id: 'origami-strain',
     title: 'Origami Strain',
-    url: 'https://matthewnoahkim.github.io/origami-strain/index.html',
+    url: 'https://matthewnoahkim.github.io/origami-strain/overview.html',
     image: { src: '/images/origami-strain-saturated.png', alt: 'Folded origami sheet with a strain color map around a local deformation', width: 879, height: 712 },
     links: [{ label: 'GitHub', url: 'https://github.com/matthewnoahkim/origami-strain' }],
     description:
