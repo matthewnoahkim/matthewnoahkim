@@ -11,7 +11,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'feai',
-    title: 'FEAI',
+    title: 'FEAI.app',
     url: 'https://feai.app',
     image: { src: '/images/feai-bracket.png', alt: 'von Mises stress results on an L-bracket in FEAI', width: 798, height: 821 },
     description:
