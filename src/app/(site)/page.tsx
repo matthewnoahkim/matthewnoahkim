@@ -10,12 +10,11 @@ export default function HomePage() {
           Hi! My name is Matthew and I like to get my hands dirty with materials. Sometimes I’m
           tinkering and testing with physical prototypes and other times I’m modeling them on my
           computer. Throughout my projects, I’ve picked up skills such as Physics-Informed Neural
-          Networks and Finite Element Analysis. I’m a very quick learner and often find myself so
-          excited that I jump into new ideas maybe even before I’m fully ready :)
+          Networks and Finite Element Analysis.
         </p>
         <p>
           Besides working on research projects, I enjoy Science Olympiad (Boomilever and
-          Thermodynamics are the best! Sorry Codebusters 😄), tennis, origami, and boba.
+          Thermodynamics are the best!), tennis, origami, and boba.
         </p>
       </section>
 

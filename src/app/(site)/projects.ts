@@ -58,15 +58,15 @@ export const projects: Project[] = [
     image: { src: '/images/origami-strain-tight.png', alt: 'Folded origami sheet with a strain color map around a local deformation', width: 879, height: 712 },
     links: [{ label: 'GitHub', url: 'https://github.com/matthewnoahkim/origami-strain' }],
     description:
-      'An interactive origami simulator for measuring strain as a crease ' +
-      'pattern folds. (2nd place, 2026 Synopsys Fair)',
+      'An origami simulator that measures where, and how much, a crease pattern stretches the ' +
+      'sheet as it folds. (2nd place, 2026 Synopsys Fair)',
     details: [
-      'Folds crease patterns in real time; stiffness, damping and fold angle update the result ' +
-        'immediately.',
-      'Adds a panel that records engineering strain against dihedral angle across a full fold, ' +
-        'with chart and data export.',
-      'Imports FOLD and SVG patterns and exports STL; handles origami, kirigami, curved creases ' +
-        'and patterns with holes.',
+      'Bar-and-hinge model: the pattern is triangulated, and edges, creases and triangle angles ' +
+        'act as linear-elastic springs that resist stretching, drive folding and limit shear.',
+      'Explicit GPU solver: forward Euler steps with neighbor damping. No global stiffness ' +
+        'matrix is assembled, so every node updates in parallel in WebGL shaders.',
+      'Engineering strain per edge, averaged at each node into a color map, then recorded at ' +
+        'every degree from 0° to 180° of fold and exported as CSV.',
     ],
   },
 ];
