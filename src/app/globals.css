@@ -254,12 +254,23 @@ ol {
   white-space: nowrap;
 }
 
+.section.about {
+  margin-bottom: 6rem;
+}
+
 .about p {
   font-size: 17px;
   line-height: 1.7;
 }
 
 /* Project cards */
+
+.projects-heading {
+  margin-bottom: 2rem;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
 
 .card-list > li + li {
   margin-top: 3rem;

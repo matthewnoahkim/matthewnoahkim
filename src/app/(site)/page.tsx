@@ -19,7 +19,7 @@ export default function HomePage() {
       </section>
 
       <section id="projects" className="section" aria-label="Projects">
-        <h2 className="section-heading">Projects</h2>
+        <h2 className="projects-heading">Selected Projects:</h2>
         <ol className="card-list">
           {projects.map((project) => (
             <li key={project.id} id={project.id} className="card">

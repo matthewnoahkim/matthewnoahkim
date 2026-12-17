@@ -16,8 +16,10 @@ export const projects: Project[] = [
     image: { src: '/images/feai-bracket.png', alt: 'von Mises stress results on an L-bracket in FEAI', width: 798, height: 821 },
     description:
       'A finite element analysis tool that uses machine learning to make engineering design ' +
-      'simulation more accessible.',
+      'simulation quicker and easier.',
     details: [
+      'Custom LLM to convert natural-language into engineering operations.',
+      'Surrogate model to predict results of linear-elastic structural analyses in milliseconds.',
       'Text to CAD: describe a part in plain language and get editable, feature-based geometry.',
       'Text to FEA: set up loads, constraints and a structural analysis in plain language, then ' +
         'view results such as von Mises stress.',
@@ -38,9 +40,9 @@ export const projects: Project[] = [
       },
     ],
     description:
-      'Physics-guided generative design of mechanical metamaterial unit cells. A small ' +
-      'conditional diffusion model proposes a periodic cell for a requested volume fraction and ' +
-      "stiffness (or Poisson's ratio), and a few physics-based corrections finish it. (UMN CIMS Lab)",
+      'Researched a physics-guided generative design of mechanical metamaterial unit cells. Built ' +
+      'a conditional diffusion model that creates a periodic cell given a target volume fraction and ' +
+      "stiffness (or Poisson's ratio). (UMN CIMS Lab)",
     details: [
       'Across 240 paired designs, reached a median 95% of the stiffness of a 150-iteration ' +
         'topology optimization in 7 solver calls, versus 100 for a standard schedule.',
@@ -55,10 +57,10 @@ export const projects: Project[] = [
     id: 'origami-strain',
     title: 'Origami Strain',
     url: 'https://matthewnoahkim.github.io/origami-strain/index.html',
-    image: { src: '/images/origami-strain-tight.png', alt: 'Folded origami sheet with a strain color map around a local deformation', width: 879, height: 712 },
+    image: { src: '/images/origami-strain-saturated.png', alt: 'Folded origami sheet with a strain color map around a local deformation', width: 879, height: 712 },
     links: [{ label: 'GitHub', url: 'https://github.com/matthewnoahkim/origami-strain' }],
     description:
-      'An origami simulator that measures where, and how much, a crease pattern stretches the ' +
+      'Built an origami simulator that measures where, and how much, a crease pattern stretches the ' +
       'sheet as it folds. (2nd place, 2026 Synopsys Fair)',
     details: [
       'Bar-and-hinge model: the pattern is triangulated, and edges, creases and triangle angles ' +
