@@ -1,33 +1,75 @@
-const projects = [
-  { title: 'FEAI', url: 'https://feai.app' },
-  {
-    title: 'Metamaterial Generator',
-    url: 'https://matthewnoahkim.github.io/metamaterial-generator/index.html',
-  },
-  {
-    title: 'Origami Strain',
-    url: 'https://matthewnoahkim.github.io/origami-strain/index.html',
-  },
-];
+import Image from 'next/image';
+import { projects } from './projects';
 
 export default function HomePage() {
   return (
-    <div>
-      <p className="page-intro">
-        Greetings! My name is Matthew. This is where I keep all of my fun or interesting
-        projects. This page is rendered with Next.js and written in TypeScript.
-      </p>
+    <>
+      <section id="about" className="section about" aria-label="About me">
+        <h2 className="section-heading">About</h2>
+        <p>
+          Hi! My name is Matthew and I like to get my hands dirty with materials. Sometimes I’m
+          tinkering and testing with physical prototypes and other times I’m modeling them on my
+          computer. Throughout my projects, I’ve picked up skills such as Physics-Informed Neural
+          Networks and Finite Element Analysis. I’m a very quick learner and often find myself so
+          excited that I jump into new ideas maybe even before I’m fully ready :)
+        </p>
+        <p>
+          Besides working on research projects, I enjoy Science Olympiad (Boomilever and
+          Thermodynamics are the best! Sorry Codebusters 😄), tennis, origami, and boba.
+        </p>
+      </section>
 
-      <h2 className="section-bar">Projects</h2>
-      <ul className="project-list">
-        {projects.map((project) => (
-          <li key={project.url}>
-            <a href={project.url} target="_blank" rel="noopener noreferrer">
-              {project.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+      <section id="projects" className="section" aria-label="Projects">
+        <h2 className="section-heading">Projects</h2>
+        <ol className="card-list">
+          {projects.map((project) => (
+            <li key={project.id} id={project.id} className="card">
+              <div className="card-hover-bg" aria-hidden="true" />
+              <div className="card-body">
+                <h3 className="card-title">
+                  <a href={project.url} target="_blank" rel="noopener noreferrer">
+                    <span className="card-link-overlay" aria-hidden="true" />
+                    {project.title}
+                    <span className="arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                </h3>
+                <p className="card-description">{project.description}</p>
+                <ul className="card-details">
+                  {project.details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+                {project.links && (
+                  <ul className="card-links" aria-label="Related links">
+                    {project.links.map((link) => (
+                      <li key={link.url}>
+                        <a href={link.url} target="_blank" rel="noopener noreferrer">
+                          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path d="M12.232 4.232a2.5 2.5 0 013.536 3.536l-1.225 1.224a.75.75 0 001.061 1.06l1.224-1.224a4 4 0 00-5.656-5.656l-3 3a4 4 0 00.225 5.865.75.75 0 00.977-1.138 2.5 2.5 0 01-.142-3.667l3-3z" />
+                            <path d="M11.603 7.963a.75.75 0 00-.977 1.138 2.5 2.5 0 01.142 3.667l-3 3a2.5 2.5 0 01-3.536-3.536l1.225-1.224a.75.75 0 00-1.061-1.06l-1.224 1.224a4 4 0 105.656 5.656l3-3a4 4 0 00-.225-5.865z" />
+                          </svg>
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <div className={project.image.tall ? 'card-image card-image--tall' : 'card-image'}>
+                <Image
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={project.image.width}
+                  height={project.image.height}
+                  sizes="(max-width: 700px) 100vw, 300px"
+                />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
   );
 }

@@ -1,0 +1,72 @@
+export type Project = {
+  id: string;
+  title: string;
+  url: string;
+  links?: { label: string; url: string }[];
+  image: { src: string; alt: string; width: number; height: number; tall?: boolean };
+  description: string;
+  details: string[];
+};
+
+export const projects: Project[] = [
+  {
+    id: 'feai',
+    title: 'FEAI',
+    url: 'https://feai.app',
+    image: { src: '/images/feai-bracket.png', alt: 'von Mises stress results on an L-bracket in FEAI', width: 798, height: 821 },
+    description:
+      'A finite element analysis tool that uses machine learning to make engineering design ' +
+      'simulation more accessible.',
+    details: [
+      'Text to CAD: describe a part in plain language and get editable, feature-based geometry.',
+      'Text to FEA: set up loads, constraints and a structural analysis in plain language, then ' +
+        'view results such as von Mises stress.',
+      'Workbenches for parts, sketches, assemblies, meshing, materials, the FEM workflow and ' +
+        'technical drawings.',
+    ],
+  },
+  {
+    id: 'metamaterial-generator',
+    title: 'Metamaterial Generator',
+    url: 'https://matthewnoahkim.github.io/metamaterial-generator/index.html',
+    image: { src: '/images/metamaterial-cells-2x3.png', alt: 'Six generated metamaterial unit cells', width: 528, height: 800, tall: true },
+    links: [
+      { label: 'GitHub', url: 'https://github.com/matthewnoahkim/metamaterial-generator' },
+      {
+        label: 'Paper (Regeneron STS)',
+        url: 'https://matthewnoahkim.github.io/metamaterial-generator/paper.pdf',
+      },
+    ],
+    description:
+      'Physics-guided generative design of mechanical metamaterial unit cells. A small ' +
+      'conditional diffusion model proposes a periodic cell for a requested volume fraction and ' +
+      "stiffness (or Poisson's ratio), and a few physics-based corrections finish it. (UMN CIMS Lab)",
+    details: [
+      'Across 240 paired designs, reached a median 95% of the stiffness of a 150-iteration ' +
+        'topology optimization in 7 solver calls, versus 100 for a standard schedule.',
+      'Produces distinct, near-optimal cells: none within 5% of any training cell.',
+      "A dedicated auxetic route gave connected, negative-Poisson's-ratio cells in all 48 tested " +
+        'cases (median ν = −0.57).',
+      'Runs entirely in the browser: both diffusion models, the homogenization solver and SIMP ' +
+        'refinement.',
+    ],
+  },
+  {
+    id: 'origami-strain',
+    title: 'Origami Strain',
+    url: 'https://matthewnoahkim.github.io/origami-strain/index.html',
+    image: { src: '/images/origami-strain-tight.png', alt: 'Folded origami sheet with a strain color map around a local deformation', width: 879, height: 712 },
+    links: [{ label: 'GitHub', url: 'https://github.com/matthewnoahkim/origami-strain' }],
+    description:
+      'An interactive origami simulator for measuring strain as a crease ' +
+      'pattern folds. (2nd place, 2026 Synopsys Fair)',
+    details: [
+      'Folds crease patterns in real time; stiffness, damping and fold angle update the result ' +
+        'immediately.',
+      'Adds a panel that records engineering strain against dihedral angle across a full fold, ' +
+        'with chart and data export.',
+      'Imports FOLD and SVG patterns and exports STL; handles origami, kirigami, curved creases ' +
+        'and patterns with holes.',
+    ],
+  },
+];

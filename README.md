@@ -25,9 +25,9 @@
 
 | Project | What it is | Stack |
 | --- | --- | --- |
-| [**Metamaterial Generator**](https://metamaterial-generator.vercel.app) | Interactive exploration of metamaterial geometry and behavior | Web / Computational Design |
-| [**Origami Strain**](https://origamistrain.vercel.app) | A live visualization for exploring origami strain | Web / Visualization |
-| [**FEAI**](https://matthewkim.dev/stem-portfolio) | Finite-element / AI notes and demonstration work | Engineering / Python |
+| [**FEAI**](https://feai.app) | Finite element analysis tool with machine learning, including Text to CAD and Text to FEA | Web / Engineering / ML |
+| [**Metamaterial Generator**](https://matthewnoahkim.github.io/metamaterial-generator/index.html) | Physics-guided diffusion model that generates mechanical metamaterial unit cells ([paper](https://matthewnoahkim.github.io/metamaterial-generator/paper.pdf)) | Web / ML / Computational Design |
+| [**Origami Strain**](https://matthewnoahkim.github.io/origami-strain/index.html) | Interactive GPU origami simulator with strain recording across a full fold | Web / Simulation |
 
 ## Tech
 
