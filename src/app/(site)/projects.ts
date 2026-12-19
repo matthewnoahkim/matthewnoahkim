@@ -36,7 +36,7 @@ export const projects: Project[] = [
     id: 'feai',
     title: 'FEAI.app',
     badge: 'Beta version',
-    url: 'https://research.feai.app',
+    url: 'https://www.feai.app',
     image: { src: '/images/feai-bracket.png', alt: 'von Mises stress results on an L-bracket in FEAI', width: 798, height: 821 },
     description:
       'A finite element analysis tool that uses machine learning to make engineering design ' +
