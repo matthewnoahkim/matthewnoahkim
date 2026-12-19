@@ -28,7 +28,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
               <Link href="/">Matthew Kim</Link>
             </h1>
             <p className="sidebar-tagline">
-              Materials Science / Mechanical Engineering</p>
+              Materials Science / Mechanical Engineering / Scientific Computing</p>
             <h2 className="sidebar-points-title">Interests:</h2>
             <ul className="sidebar-points">
               {focusPoints.map((point) => (

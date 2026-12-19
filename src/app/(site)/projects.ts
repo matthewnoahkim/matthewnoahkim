@@ -1,17 +1,41 @@
 export type Project = {
   id: string;
   title: string;
-  url: string;
+  url?: string;
+  badge?: string;
   links?: { label: string; url: string }[];
-  image: { src: string; alt: string; width: number; height: number; tall?: boolean };
+  image?: { src: string; alt: string; width: number; height: number; tall?: boolean };
   description: string;
   details: string[];
 };
 
 export const projects: Project[] = [
   {
+    id: 'bone-density-pinn',
+    title: 'Bone Density PINNs',
+    badge: 'In progress',
+    description:
+      'Designing a physics-informed neural network (PINN) that maps how bone density and ' +
+      'stiffness vary along a loaded bone-like bar using only a few noisy displacement sensors, ' +
+      'as a cheaper, explainable alternative to CT scans. (Partner project)',
+    details: [
+      'Two small networks predict displacement and density; the training loss combines the ' +
+        'sensor data, the bar’s force-equilibrium equation, boundary conditions and a ' +
+        'smoothness prior.',
+      'Density is tied to stiffness by the Morgan et al. power law (E = aρ^b, femoral neck) and ' +
+        'kept within the trabecular range of 0.10–0.60 g/cm³, so every prediction traces through ' +
+        'displacement → stiffness → density.',
+      'Benchmarking on exact synthetic data against two controls (the same network without ' +
+        'physics, and a supervised data-only network), on held-out cases that include an unseen ' +
+        'density pattern.',
+      'Targets: density error ≤ 10% at 1% noise with 8 sensors, at least 50% lower error than the ' +
+        'no-physics control, and low-density "lesions" located within 2.5 mm.',
+    ],
+  },
+  {
     id: 'feai',
     title: 'FEAI.app',
+    badge: 'Beta version',
     url: 'https://research.feai.app',
     image: { src: '/images/feai-bracket.png', alt: 'von Mises stress results on an L-bracket in FEAI', width: 798, height: 821 },
     description:
@@ -69,6 +93,22 @@ export const projects: Project[] = [
         'matrix is assembled, so every node updates in parallel in WebGL shaders.',
       'Engineering strain per edge, averaged at each node into a color map, then recorded at ' +
         'every degree from 0° to 180° of fold and exported as CSV.',
+    ],
+  },
+  {
+    id: 'himcm',
+    title: 'Math Modeling (HiMCM)',
+    links: [{ label: 'Paper', url: '/himcm-paper.pdf' }],
+    description:
+      'Ranked all 387 U.S. metro areas for high school students, where each student’s ' +
+      'priorities set how much each of 19 criteria counts. (2026 HiMCM, Problem A; team ' +
+      'project)',
+    details: [
+      'Built a 19-criterion dataset (7,353 values) from FBI, EPA, Census, NCES and ' +
+        'OpenStreetMap data, with empirical Bayes smoothing and flagged gap-filling.',
+      'Scored every one of the 1,000,000 possible student profiles; San Jose ranked first for ' +
+        '81.2% of them, followed by Santa Maria–Santa Barbara and Boulder.',
+      'Sensitivity analysis showed the same three metros on top under nearly every setting tested.',
     ],
   },
 ];

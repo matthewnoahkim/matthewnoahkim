@@ -6,16 +6,29 @@ export default function HomePage() {
     <>
       <section id="about" className="section about" aria-label="About me">
         <h2 className="section-heading">About</h2>
-        <p>
-          Hi! My name is Matthew and I like to get my hands dirty with materials. Sometimes I’m
-          tinkering and testing with physical prototypes and other times I’m modeling them on my
-          computer. Throughout my projects, I’ve picked up skills such as Physics-Informed Neural
-          Networks and Finite Element Analysis.
-        </p>
-        <p>
-          Besides working on research projects, I enjoy Science Olympiad (Boomilever and
-          Thermodynamics are the best!), tennis, origami, and boba.
-        </p>
+        <div className="about-body">
+          <Image
+            className="about-headshot"
+            src="/images/headshot-portrait.jpg"
+            alt="Matthew Kim"
+            width={524}
+            height={900}
+            sizes="150px"
+            priority
+          />
+          <div className="about-text">
+            <p>
+              Hi! My name is Matthew and I like to get my hands dirty with materials. Sometimes I’m
+              tinkering and testing with physical prototypes and other times I’m modeling them on my
+              computer. Throughout my projects, I’ve picked up skills such as Physics-Informed Neural
+              Networks and Finite Element Analysis.
+            </p>
+            <p>
+              Besides working on research projects, I enjoy Science Olympiad (Boomilever and
+              Thermodynamics are the best!), tennis, origami, and boba.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section id="projects" className="section" aria-label="Projects">
@@ -26,13 +39,18 @@ export default function HomePage() {
               <div className="card-hover-bg" aria-hidden="true" />
               <div className="card-body">
                 <h3 className="card-title">
-                  <a href={project.url} target="_blank" rel="noopener noreferrer">
-                    <span className="card-link-overlay" aria-hidden="true" />
-                    {project.title}
-                    <span className="arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
+                  {project.url ? (
+                    <a href={project.url} target="_blank" rel="noopener noreferrer">
+                      <span className="card-link-overlay" aria-hidden="true" />
+                      {project.title}
+                      <span className="arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  ) : (
+                    project.title
+                  )}
+                  {project.badge && <span className="card-badge">{project.badge}</span>}
                 </h3>
                 <p className="card-description">{project.description}</p>
                 <ul className="card-details">
@@ -56,15 +74,17 @@ export default function HomePage() {
                   </ul>
                 )}
               </div>
-              <div className={project.image.tall ? 'card-image card-image--tall' : 'card-image'}>
-                <Image
-                  src={project.image.src}
-                  alt={project.image.alt}
-                  width={project.image.width}
-                  height={project.image.height}
-                  sizes="(max-width: 700px) 100vw, 300px"
-                />
-              </div>
+              {project.image && (
+                <div className={project.image.tall ? 'card-image card-image--tall' : 'card-image'}>
+                  <Image
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    width={project.image.width}
+                    height={project.image.height}
+                    sizes="(max-width: 700px) 100vw, 300px"
+                  />
+                </div>
+              )}
             </li>
           ))}
         </ol>
