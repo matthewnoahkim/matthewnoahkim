@@ -278,6 +278,16 @@ ol {
   min-width: 0;
 }
 
+.about-text a:link,
+.about-text a:visited {
+  color: var(--accent);
+}
+
+.about-text a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
 .about p {
   font-size: 17px;
   line-height: 1.7;

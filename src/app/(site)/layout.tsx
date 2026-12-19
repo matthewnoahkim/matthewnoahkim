@@ -6,8 +6,8 @@ import { projects } from './projects';
 const navItems = projects.map((p) => ({ id: p.id, label: p.title }));
 
 const focusPoints = [
-  'AI for material discovery & mechanical simulation',
-  'Building tools that make engineering design more accessible',
+  'AI for material discovery & mechanical analysis',
+  'Building tools that help engineering design',
 ];
 
 const contactLinks = [
@@ -28,7 +28,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
               <Link href="/">Matthew Kim</Link>
             </h1>
             <p className="sidebar-tagline">
-              Materials Science / Mechanical Engineering / Scientific Computing</p>
+              Materials Science / Mechanical Engineering / Scientific Computing
+            </p>
             <h2 className="sidebar-points-title">Interests:</h2>
             <ul className="sidebar-points">
               {focusPoints.map((point) => (

@@ -24,8 +24,13 @@ export default function HomePage() {
               Networks and Finite Element Analysis.
             </p>
             <p>
-              Besides working on research projects, I enjoy Science Olympiad (Boomilever and
-              Thermodynamics are the best!), tennis, origami, and boba.
+              Besides working on research projects,{' '}
+              <a href="https://www.lahscioly.org" target="_blank" rel="noopener noreferrer">
+                Science Olympiad
+              </a>{' '}
+              has been a big part of my life, giving me opportunities
+              to build teams. (Boomilever & Thermodynamics are my events this year!)
+              I also enjoy tennis, origami, and boba.
             </p>
           </div>
         </div>
