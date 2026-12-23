@@ -48,14 +48,14 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             </ul>
             <div className="sidebar-bio">
               <p>
-                Hi! My name is Matthew. I love experimenting with materials. Sometimes I'm tinkering with physical prototypes. Other times, I'm modeling their behavior on the computer. Along the way, I’ve picked up computational methods like finite element analysis and physics-informed neural networks.
+                Hi! My name is Matthew. I love experimenting with materials. Sometimes I'm experimenting with physical prototypes. Other times, I'm modeling their behavior computationally. Throughout my projects, I’ve picked up skills such as Physics-Informed Neural Networks and Finite Element Analysis.
               </p>
               <p>
                 Besides working on research projects,{' '}
                 <a href="https://www.lahscioly.org" target="_blank" rel="noopener noreferrer">
                   Science Olympiad
                 </a>{' '}
-has been a big part of my life, giving me opportunities to build teams and explore the corners of STEM. (Boomilever and Thermodynamics are my events this year!) I also enjoy playing tennis, folding origami, and boba.
+                has been a big part of my life, giving me opportunities to build teams and explore the corners of STEM. (Boomilever and Thermodynamics are my events this year!) I also enjoy playing tennis, folding origami, and boba.
               </p>
             </div>
           </div>
