@@ -1,10 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import SectionNav from './SectionNav';
-import Spotlight from './Spotlight';
-import { projects } from './projects';
-
-const navItems = projects.map((p) => ({ id: p.id, label: p.title }));
+import SidebarPin from './SidebarPin';
 
 const focusPoints = [
   'AI for material discovery & mechanical analysis',
@@ -20,8 +16,6 @@ const contactLinks = [
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="site">
-      <Spotlight />
-
       <div className="site-inner">
         <header className="sidebar">
           <div>
@@ -42,7 +36,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 <p className="sidebar-tagline">
                   <span>Materials Science</span>
                   <span>Mechanical Engineering</span>
-                  <span>Scientific Computing</span>
+                  <span>Computational Engineering</span>
                 </p>
               </div>
             </div>
@@ -52,7 +46,18 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 <li key={point}>{point}</li>
               ))}
             </ul>
-            <SectionNav sections={navItems} />
+            <div className="sidebar-bio">
+              <p>
+                Hi! My name is Matthew. I love experimenting with materials. Sometimes I'm tinkering with physical prototypes. Other times, I'm modeling their behavior on the computer. Along the way, I’ve picked up computational methods like finite element analysis and physics-informed neural networks.
+              </p>
+              <p>
+                Besides working on research projects,{' '}
+                <a href="https://www.lahscioly.org" target="_blank" rel="noopener noreferrer">
+                  Science Olympiad
+                </a>{' '}
+has been a big part of my life, giving me opportunities to build teams and explore the corners of STEM. (Boomilever and Thermodynamics are my events this year!) I also enjoy playing tennis, folding origami, and boba.
+              </p>
+            </div>
           </div>
 
           <div id="contact" className="sidebar-footer">
@@ -71,9 +76,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 </li>
               ))}
             </ul>
-            <p className="footer-note">© {new Date().getFullYear()} Matthew Kim</p>
           </div>
         </header>
+        <SidebarPin />
 
         <div className="content">
           <main>{children}</main>

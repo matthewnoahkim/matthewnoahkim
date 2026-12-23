@@ -80,22 +80,6 @@ ol {
   list-style: none;
 }
 
-/* Cursor spotlight */
-
-.spotlight {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(
-    600px circle at var(--x, 50%) var(--y, 50%),
-    rgba(26, 115, 232, 0.07),
-    transparent 80%
-  );
-}
-
 /* Two-column shell */
 
 .site {
@@ -115,11 +99,15 @@ ol {
 }
 
 .sidebar {
+  /* Scrolls with the page, then pins once its bottom links are in view
+     (--sidebar-top is set by SidebarPin.tsx) */
   position: sticky;
-  top: 0;
-  width: 30%;
+  top: var(--sidebar-top, 0px);
+  align-self: flex-start;
+  min-height: 100vh;
+  /* 40/60 split: about panel 40%, projects 60% (gap taken proportionally) */
+  width: calc(40% - 1.6rem);
   flex-shrink: 0;
-  max-height: 100vh;
   padding: 4.25rem 0 6rem;
   display: flex;
   flex-direction: column;
@@ -188,6 +176,26 @@ ol {
   color: var(--heading);
 }
 
+.sidebar-bio {
+  margin-top: 1.5rem;
+  max-width: 36rem;
+}
+
+.sidebar-bio p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.sidebar-bio a:link,
+.sidebar-bio a:visited {
+  color: var(--accent);
+}
+
+.sidebar-bio a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
 .sidebar-points-title {
   margin-top: 1.5rem;
   margin-bottom: 0.6rem;
@@ -219,50 +227,6 @@ ol {
   background: var(--accent);
 }
 
-.section-nav ul {
-  margin-top: 4rem;
-  width: max-content;
-}
-
-.section-nav a {
-  display: flex;
-  align-items: center;
-  padding: 0.75rem 0;
-}
-
-.section-nav-line {
-  display: block;
-  width: 2rem;
-  height: 1px;
-  margin-right: 1rem;
-  background: var(--line);
-  transition:
-    width 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.section-nav-text {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-soft);
-  transition: color 0.15s ease;
-}
-
-.section-nav a:hover .section-nav-line,
-.section-nav a:focus-visible .section-nav-line,
-.section-nav a.is-active .section-nav-line {
-  width: 4rem;
-  background: var(--heading);
-}
-
-.section-nav a:hover .section-nav-text,
-.section-nav a:focus-visible .section-nav-text,
-.section-nav a.is-active .section-nav-text {
-  color: var(--heading);
-}
-
 /* Sections */
 
 .section {
@@ -284,37 +248,6 @@ ol {
   white-space: nowrap;
 }
 
-.section.about {
-  margin-bottom: 3.75rem;
-}
-
-.about-body {
-  display: flex;
-  align-items: flex-start;
-  gap: 2rem;
-}
-
-
-.about-text {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.about-text a:link,
-.about-text a:visited {
-  color: var(--accent);
-}
-
-.about-text a:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-}
-
-.about p {
-  font-size: 17px;
-  line-height: 1.7;
-}
-
 /* Project cards */
 
 .projects-heading {
@@ -325,11 +258,7 @@ ol {
 }
 
 .card-list > li + li {
-  margin-top: 3rem;
-}
-
-.card-list:hover > .card:not(:hover) {
-  opacity: 0.5;
+  margin-top: 1.5rem;
 }
 
 .card {
@@ -338,22 +267,9 @@ ol {
   display: flex;
   align-items: flex-start;
   gap: 2.5rem;
-  transition: opacity 0.2s ease;
-}
-
-.card-hover-bg {
-  position: absolute;
-  inset: -1rem -1.5rem;
-  z-index: 0;
+  padding: 1.5rem;
+  border: 2px solid var(--card-ring);
   border-radius: 8px;
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.card:hover .card-hover-bg {
-  background: var(--card-hover);
-  box-shadow: inset 0 1px 0 0 var(--card-ring), 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
 .card-body,
@@ -375,13 +291,16 @@ ol {
 }
 
 .card-title a:link,
-.card-title a:visited {
-  color: var(--heading);
+.card-title a:visited,
+.card-links a:link,
+.card-links a:visited {
+  color: var(--accent);
 }
 
-.card:hover .card-title a,
-.card-title a:focus-visible {
-  color: var(--accent);
+.card-title a:hover,
+.card-links a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
 .card-badge {
@@ -400,13 +319,6 @@ ol {
   pointer-events: none;
 }
 
-.card-link-overlay {
-  position: absolute;
-  inset: -1rem -1.5rem;
-  z-index: 0;
-  border-radius: 8px;
-}
-
 .arrow {
   display: inline-block;
   margin-left: 0.3rem;
@@ -414,7 +326,6 @@ ol {
   transition: transform 0.15s ease;
 }
 
-.card:hover .arrow,
 .footer-links a:hover .arrow {
   transform: translate(2px, -2px);
 }
@@ -422,29 +333,6 @@ ol {
 .card-description {
   margin-top: 0.5rem;
   margin-bottom: 0.75rem;
-}
-
-.card-details {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--text-soft);
-}
-
-.card-details li {
-  position: relative;
-  padding-left: 1rem;
-  margin-bottom: 0.35rem;
-}
-
-.card-details li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.65em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--line);
 }
 
 .card-links {
@@ -473,22 +361,24 @@ ol {
   flex: 0 0 300px;
 }
 
-.card-image--tall {
-  flex-basis: 260px;
+.card-image--small {
+  flex-basis: 120px;
+}
+
+.card-image--origami {
+  flex-basis: 185px;
+}
+
+.card-image--narrow {
+  flex-basis: 150px;
 }
 
 .card-image img {
   display: block;
   width: 100%;
   height: auto;
-  border: 2px solid var(--card-ring);
   border-radius: 6px;
   background: #ffffff;
-  transition: border-color 0.2s ease;
-}
-
-.card:hover .card-image img {
-  border-color: var(--line);
 }
 
 /* Sidebar contact links */
@@ -503,15 +393,10 @@ ol {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
-  margin-bottom: 1rem;
 }
 
 .footer-links a {
   font-weight: 500;
-}
-
-.footer-note {
-  color: var(--text-soft);
 }
 
 /* 404 */
@@ -542,12 +427,8 @@ ol {
   .sidebar {
     position: static;
     width: 100%;
-    max-height: none;
+    min-height: 0;
     padding: 5rem 0 3rem;
-  }
-
-  .section-nav {
-    display: none;
   }
 
   .sidebar-footer {
@@ -586,36 +467,16 @@ ol {
     background: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(8px);
   }
-
-  .card-list:hover > .card:not(:hover) {
-    opacity: 1;
-  }
-
-
-  .card-hover-bg,
-  .card-link-overlay {
-    inset: 0;
-  }
-
-  .card:hover .card-hover-bg {
-    background: none;
-    box-shadow: none;
-  }
 }
 
 @media (max-width: 700px) {
-  .about-body {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
   .card {
     flex-direction: column;
     gap: 1.25rem;
+    padding: 1.25rem;
   }
 
-  .card-image,
-  .card-image--tall {
+  .card-image {
     flex-basis: auto;
     width: 100%;
     max-width: 340px;

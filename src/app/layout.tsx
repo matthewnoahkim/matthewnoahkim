@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: 'Matthew Kim',
     template: '%s | Matthew Kim',
   },
-  description: 'Mechanical engineering and computer science projects.',
+  description: 'Materials Science, Mechanical Engineering, and Computational Engineering projects.',
 };
 
 export default function RootLayout({
