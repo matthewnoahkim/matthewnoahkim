@@ -7,15 +7,6 @@ export default function HomePage() {
       <section id="about" className="section about" aria-label="About me">
         <h2 className="section-heading">About</h2>
         <div className="about-body">
-          <Image
-            className="about-headshot"
-            src="/images/headshot-portrait.jpg"
-            alt="Matthew Kim"
-            width={524}
-            height={900}
-            sizes="150px"
-            priority
-          />
           <div className="about-text">
             <p>
               Hi! My name is Matthew and I like to get my hands dirty with materials. Sometimes I’m

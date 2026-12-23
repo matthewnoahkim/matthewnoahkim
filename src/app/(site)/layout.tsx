@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import SectionNav from './SectionNav';
 import Spotlight from './Spotlight';
@@ -11,7 +12,7 @@ const focusPoints = [
 ];
 
 const contactLinks = [
-  { label: 'Email', href: 'mailto:mattnoahkim@gmail.com', external: false },
+  { label: 'Email', href: 'mailto:hi@mnk.me', external: false },
   { label: 'Discord', href: 'https://discord.com/users/1130877958844846190', external: true },
   { label: 'Resume', href: '/resume.pdf', external: true },
 ];
@@ -24,12 +25,27 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <div className="site-inner">
         <header className="sidebar">
           <div>
-            <h1 className="sidebar-name">
-              <Link href="/">Matthew Kim</Link>
-            </h1>
-            <p className="sidebar-tagline">
-              Materials Science / Mechanical Engineering / Scientific Computing
-            </p>
+            <div className="sidebar-intro">
+              <Image
+                className="sidebar-headshot"
+                src="/images/headshot-portrait.jpg"
+                alt="Matthew Kim"
+                width={524}
+                height={900}
+                sizes="130px"
+                priority
+              />
+              <div className="sidebar-intro-text">
+                <h1 className="sidebar-name">
+                  <Link href="/">Matthew Kim</Link>
+                </h1>
+                <p className="sidebar-tagline">
+                  <span>Materials Science</span>
+                  <span>Mechanical Engineering</span>
+                  <span>Scientific Computing</span>
+                </p>
+              </div>
+            </div>
             <h2 className="sidebar-points-title">Interests:</h2>
             <ul className="sidebar-points">
               {focusPoints.map((point) => (
