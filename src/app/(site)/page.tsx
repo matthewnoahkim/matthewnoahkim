@@ -37,7 +37,7 @@ export default function HomePage() {
               <span className="card-badge">Beta version</span>
             </h3>
             <p className="card-description">
-              Developing a browser-based finite element analysis tool that uses machine learning to make engineering design
+              Developed a browser-based finite element analysis tool that uses machine learning to make engineering design
               simulation quicker and easier.
             </p>
           </div>

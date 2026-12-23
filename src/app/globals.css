@@ -399,6 +399,16 @@ ol {
   font-weight: 500;
 }
 
+.footer-links a:link,
+.footer-links a:visited {
+  color: var(--accent);
+}
+
+.footer-links a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
 /* 404 */
 
 .not-found-title {

@@ -48,7 +48,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             </ul>
             <div className="sidebar-bio">
               <p>
-                Hi! My name is Matthew. I love experimenting with materials. Sometimes I'm experimenting with physical prototypes. Other times, I'm modeling their behavior computationally. Throughout my projects, I’ve picked up skills such as Physics-Informed Neural Networks and Finite Element Analysis.
+                Hi! My name is Matthew. I love experimenting with materials. Sometimes I'm experimenting with physical prototypes. Other times, I'm modeling their behavior computationally using physics-informed neural networks, finite element analysis, and more.
               </p>
               <p>
                 Besides working on research projects,{' '}
