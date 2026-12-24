@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 1008 1008" width="1008" height="1008">
+<title>Stick figure crease pattern</title>
+<rect x="-4" y="-4" width="1008" height="1008" fill="#fff"/>
+<path d="M268 0L229 131M771 131L732 0M0 0L182 314M182 314L500 131M1000 0L818 314M818 314L500 131M500 131L500 500M182 314L0 1000M818 314L1000 1000M500 500L0 1000M500 500L1000 1000M500 710L500 866M500 866L0 1000M500 866L1000 1000" stroke="#e5483e" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M0 0L229 131M229 131L500 131M500 131L771 131M771 131L1000 0M500 0L500 131M229 131L182 314M771 131L818 314M500 131L0 1000M500 131L1000 1000M500 500L500 710M500 866L500 1000M500 710L0 1000M500 710L1000 1000" stroke="#3d5fd9" stroke-width="4" stroke-linecap="round" fill="none"/>
+<rect x="0" y="0" width="1000" height="1000" fill="none" stroke="#1f2937" stroke-width="5"/>
+</svg>

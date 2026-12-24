@@ -11,6 +11,7 @@ const contactLinks = [
   { label: 'Email', href: 'mailto:hi@mnk.me', external: false },
   { label: 'Discord', href: 'https://discord.com/users/1130877958844846190', external: true },
   { label: 'Resume', href: '/resume.pdf', external: true },
+  { label: 'GitHub', href: 'https://github.com/matthewnoahkim', external: true },
 ];
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
