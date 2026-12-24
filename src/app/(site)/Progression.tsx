@@ -1,10 +1,11 @@
 /**
- * Schematic of how my engineering work connects.
+ * Mind map of how my engineering work connects: Origami on the left, the coding projects across
+ * the top, Science Olympiad in the middle, research along the bottom, FEAI.app on the right.
  * Pastel boxes (title + description) placed by hand in SVG units; box sizes loosely follow
  * how big each part of my story is (small / medium / large set the type size too).
- * Connectors are smooth curves with arrowheads: each leaves one side of a box and enters a
- * side of another, so moving a box keeps its connectors attached. Box text is HTML in a
- * <foreignObject> so it wraps itself; heights were sized to fit each description.
+ * Connectors are soft curves with arrowheads: each leaves one side of a box and enters a side of
+ * another, optionally through waypoints, so moving a box keeps its connectors attached. Box text
+ * is HTML in a <foreignObject> so it wraps itself; heights were sized to fit each description.
  */
 
 type Swatch = 'yellow' | 'taupe' | 'lavender' | 'blue' | 'peach' | 'rose' | 'mint';
@@ -29,124 +30,138 @@ type FlowNode = {
   h: number;
   color: Swatch;
   href?: string;
+  /** Title and description side by side, for a thin bar */
+  inline?: boolean;
 };
 
 const nodes: FlowNode[] = [
   {
-    id: 'origami', title: 'Origami', size: 'large', x: 0, y: 150, w: 640, h: 75, color: 'yellow', href: '/origami',
+    id: 'origami', title: 'Origami', size: 'large', inline: true, x: 0, y: 124, w: 773, h: 56, color: 'yellow', href: '/origami',
     description:
       'Click here to see where my engineering started.',
   },
   {
-    id: 'bell', title: 'Bell.plus', size: 'small', x: 560, y: 0, w: 230, h: 109, color: 'taupe', href: 'https://bell.plus',
-    description:
-      'Proposed reminder and schedule-sharing features to the original creator, then formed and led a developer team',
-  },
-  {
-    id: 'sciolydev', title: 'Scio.ly', size: 'small', x: 1110, y: 0, w: 230, h: 109, color: 'taupe', href: 'https://scio.ly',
-    description:
-      'Initiated ideas for improvement, then contributed as a developer: a Discord Bot for practice problems to help others study',
-  },
-  {
-    id: 'teamy', title: 'Teamy.site', size: 'small', x: 1110, y: 135, w: 230, h: 93, color: 'taupe', href: 'https://www.teamy.site/',
-    description:
-      'Identified SciOly team management inefficiencies as president, so I led a 4-person developer team to fix them',
-  },
-  {
-    id: 'scioly', title: 'Science Olympiad', size: 'large', x: 400, y: 280, w: 500, h: 120, color: 'lavender',
-    description:
-      'Founded Science Olympiad team because I had fun building Tech Challenge with friends during middle school and wanted to bring it to LAHS.',
-  },
-  {
-    id: 'invitational', title: 'Invitational', size: 'small', x: 1000, y: 262, w: 230, h: 109, color: 'lavender',
-    description:
-      'Founded and directed Science Olympiad Invitational Tournaments, which pushed me to develop scalable systems',
-  },
-  {
-    id: 'summer', title: 'Summer Training', size: 'small', x: 1000, y: 395, w: 230, h: 93, color: 'lavender',
-    description:
-      'Directed a 16-week summer training program to pass on what I\'d learned to 100+ middle school students',
-  },
-  {
-    id: 'tech', title: 'Tech Challenge', size: 'medium', x: 90, y: 470, w: 250, h: 98, color: 'blue',
+    id: 'tech', title: 'Tech Challenge', size: 'medium', x: 90, y: 224, w: 323, h: 95, color: 'blue',
     description:
       'Built a foldable wind blocker, taking folding from paper to practical design',
   },
   {
-    id: 'boomi', title: 'Boomilever', size: 'small', x: 380, y: 520, w: 225, h: 109, color: 'blue',
+    id: 'scioly', title: 'LAHS Science Olympiad', size: 'large', x: 489, y: 202, w: 715, h: 150, color: 'lavender', href: 'https://invitational.lahscioly.org',
     description:
-      'My favorite Science Olympiad event! Built and shared structural designs, jigs, and testing setups with online communities.',
+      'Founded Science Olympiad team because I had fun building Tech Challenge with friends during middle school and wanted to bring it to LAHS.',
   },
   {
-    id: 'thermo', title: 'Thermodynamics', size: 'small', x: 620, y: 520, w: 225, h: 125, color: 'blue',
+    id: 'bell', title: 'Bell.plus', size: 'small', x: 424, y: 0, w: 277, h: 106, color: 'taupe', href: 'https://bell.plus',
     description:
-      'Through this Science Olympiad event, I developed more interest in the Materials Science field by combining my passion for physics with chemistry.',
+      'Proposed reminder and schedule-sharing features to the original creator, then formed and led a developer team',
   },
   {
-    id: 'courses', title: 'CAD & FEA Courses', size: 'medium', x: 870, y: 540, w: 250, h: 98, color: 'mint',
-    description:
-      'Designed a 20-session FEA/CAD course connecting my research to SciOly engineering concepts',
-  },
-  {
-    id: 'fea', title: 'Learning FEA', size: 'large', x: 530, y: 700, w: 300, h: 165, color: 'peach', href: '/fea-course-notes.pdf',
-    description:
-      'Completed online engineering and mathematics courses to help with my research projects',
-  },
-  {
-    id: 'feai', title: 'FEAI.app', size: 'large', x: 1180, y: 560, w: 300, h: 200, color: 'rose', href: '#feai',
-    description:
-      'Wanted simulation to be easy to use, so I built a browser-based FEA and CAD platform to model mechanical problems',
-  },
-  {
-    id: 'pinn', title: 'Learning PINN', size: 'medium', x: 905, y: 790, w: 250, h: 115, color: 'peach',
-    description:
-      'Completed a Physics-Informed Neural Networks course to combine physics with machine learning',
-  },
-  {
-    id: 'strain', title: 'Origami Strain', size: 'medium', x: 290, y: 960, w: 250, h: 115, color: 'mint', href: '#origami-strain',
+    id: 'strain', title: 'Origami Strain', size: 'large', x: 296, y: 802, w: 347, h: 132, color: 'mint', href: '#origami-strain',
     description:
       'Investigated programmable stiffness in Miura-ori metamaterials and developed a custom origami strain solver to validate designs',
   },
   {
-    id: 'meta', title: 'Metamaterial', size: 'medium', x: 630, y: 970, w: 260, h: 115, color: 'mint', href: '#metamaterial-generator',
+    id: 'boomi', title: 'Boomilever', size: 'small', x: 496, y: 390, w: 283, h: 106, color: 'blue',
     description:
-      'My first lab internship: developed a machine learning model to design metamaterials with targeted mechanical properties',
+      'My favorite Science Olympiad event! Built and shared structural designs, jigs, and testing setups with online communities.',
   },
   {
-    id: 'bone', title: 'Bone Density', size: 'medium', x: 975, y: 970, w: 270, h: 115, color: 'mint', href: '#bone-density-pinn',
+    id: 'thermo', title: 'Thermodynamics', size: 'small', x: 811, y: 390, w: 260, h: 124, color: 'blue',
     description:
-      'Applying physics-informed machine learning methods to medicine by estimating bone density from mechanical deformation',
+      'Through this Science Olympiad event, I developed more interest in the Materials Science field by combining my passion for physics with chemistry.',
   },
+  {
+    id: 'summer', title: 'Science Olympiad Summer Training', size: 'small', x: 1275, y: 224, w: 316, h: 106, color: 'lavender', href: 'https://summer.lahscioly.org',
+    description:
+      'Founded a summer training program for local middle schoolers to help prepare the next generations of students in LAHS Science Olympiad',
+  },
+  {
+    id: 'invitational', title: 'Los Altos Science Olympiad Invitational', size: 'small', x: 1625, y: 0, w: 215, h: 200, color: 'lavender', href: 'https://invitational.lahscioly.org',
+    description:
+      'Founded an invitational tournament to help raise funds for LAHS Science Olympiad operations and have our team get experience preparing tests early in the season.',
+  },
+  {
+    id: 'sciolydev', title: 'Scio.ly', size: 'small', x: 824, y: 0, w: 277, h: 106, color: 'taupe', href: 'https://scio.ly',
+    description:
+      'Initiated ideas for improvement, then contributed as a developer: a Discord Bot for practice problems to help others study',
+  },
+  {
+    id: 'fea', title: 'Learning FEA', size: 'large', x: 476, y: 554, w: 496, h: 174, color: 'peach', href: '/fea-course-notes.pdf',
+    description:
+      'I discovered Ansys (Finite Element Analysis) after a research mentor recommended it to me. I found bugs in Ansys when simulating thin folding origami sheets, so I took courses on engineering math and the finite element method to create my own FEA solver that I can use for my research.',
+  },
+  {
+    id: 'courses', title: 'CAD & FEA Courses', size: 'medium', x: 1120, y: 390, w: 323, h: 112, color: 'mint',
+    description:
+      'Designed 20 lessons of CAD/FEA connecting my research to familiar concepts for Science Olympiad community.',
+  },
+  {
+    id: 'pinn', title: 'Learning PINN', size: 'medium', x: 1012, y: 599, w: 445, h: 168, color: 'peach',
+    description:
+      'Since FEA can be very computationally expensive, I wanted to learn how to use AI to make analyses more efficient. I started by using VAE (variational autoencoders) but learned that it wasn\'t very good for handling problems that need physics intuition. So I ended up learning PINNs (physics-informed neural networks) through Nvidia PhysicsNeMo Sym and several online videos.',
+  },
+  {
+    id: 'teamy', title: 'Teamy.site', size: 'small', x: 1204, y: 0, w: 277, h: 106, color: 'taupe', href: 'https://www.teamy.site/',
+    description:
+      'Identified SciOly team management inefficiencies as president, so I led a 4-person developer team to fix them',
+  },
+  {
+    id: 'meta', title: 'Metamaterial Generator', size: 'large', x: 759, y: 807, w: 431, h: 115, color: 'mint', href: '#metamaterial-generator',
+    description:
+      'Through Dr. He CIMS Lab, I developed a machine learning model to design metamaterials with targeted mechanical properties',
+  },
+  {
+    id: 'bone', title: 'Bone Density PINNs (WIP)', size: 'medium', x: 1314, y: 812, w: 347, h: 112, color: 'mint', href: '#bone-density-pinn',
+    description:
+      'This is an ongoing partner project where we are applying physics-informed machine learning methods to medicine by estimating bone density from mechanical deformation',
+  },
+  {
+    id: 'feai', title: 'FEAI.app', size: 'large', x: 1540, y: 375, w: 300, h: 300, color: 'taupe', href: '#feai',
+    description:
+      'Wanted mechanical analyses software to be easy to use, so I built a browser-based FEA and CAD platform to model mechanical problems using machine learning.',
+  },
+];
+
+/** Colour key shown under the map */
+const legend: { color: Swatch; label: string }[] = [
+  { color: 'taupe', label: 'Software projects' },
+  { color: 'lavender', label: 'Leadership' },
+  { color: 'blue', label: 'Building projects' },
+  { color: 'peach', label: 'Learning new skills' },
+  { color: 'mint', label: 'Research' },
 ];
 
 const byId = Object.fromEntries(nodes.map((n) => [n.id, n])) as Record<string, FlowNode>;
 
 type Side = 'l' | 'r' | 't' | 'b';
-/** [from, side, position along that side (0–1), to, side, position] */
-const connectors: [string, Side, number, string, Side, number][] = [
-  ['bell', 'r', 0.5, 'sciolydev', 'l', 0.5], // bell.plus → scio.ly
-  ['sciolydev', 'b', 0.5, 'teamy', 't', 0.5], // scio.ly → teamy.site
-  ['scioly', 't', 0.78, 'sciolydev', 'l', 0.7], // science olympiad → scio.ly
-  ['scioly', 't', 0.9, 'teamy', 'l', 0.5], // science olympiad → teamy.site
-  ['scioly', 'r', 0.3, 'invitational', 'l', 0.5], // science olympiad → invitational
-  ['scioly', 'r', 0.8, 'summer', 'l', 0.5], // science olympiad → summer training
+type Point = [number, number];
+/** [from, side, position along that side (0–1), to, side, position, optional waypoints the curve passes through] */
+const connectors: [string, Side, number, string, Side, number, Point[]?][] = [
   ['origami', 'b', 0.3, 'tech', 't', 0.45], // origami → tech challenge
-  ['tech', 't', 0.6, 'scioly', 'l', 0.6], // tech challenge → science olympiad
-  ['scioly', 'b', 0.15, 'boomi', 't', 0.5], // science olympiad → boomi
-  ['scioly', 'b', 0.5, 'thermo', 't', 0.5], // science olympiad → thermo
+  ['origami', 'b', 0.04, 'strain', 'l', 0.4, [[67, 573]]], // origami → origami strain
+  ['tech', 'r', 0.5, 'scioly', 'l', 0.465], // tech challenge → science olympiad
+  ['bell', 'r', 0.5, 'sciolydev', 'l', 0.5], // bell.plus → scio.ly
+  ['sciolydev', 'r', 0.5, 'teamy', 'l', 0.5], // scio.ly → teamy.site
+  ['teamy', 'r', 0.5, 'invitational', 'l', 0.265], // teamy.site → invitational
+  ['scioly', 't', 0.55, 'sciolydev', 'b', 0.3], // science olympiad → scio.ly
+  ['scioly', 't', 0.9, 'teamy', 'b', 0.2], // science olympiad → teamy.site
+  ['scioly', 'r', 0.08, 'invitational', 'l', 0.85], // science olympiad → invitational
+  ['scioly', 'r', 0.75, 'summer', 'l', 0.85], // science olympiad → summer training
+  ['scioly', 'b', 0.15, 'boomi', 't', 0.5], // science olympiad → boomilever
+  ['scioly', 'b', 0.5, 'thermo', 't', 0.5], // science olympiad → thermodynamics
   ['scioly', 'b', 0.88, 'courses', 't', 0.4], // science olympiad → CAD & FEA courses
-  ['boomi', 'b', 0.5, 'fea', 't', 0.25], // boomi → learning FEA
-  ['fea', 'r', 0.08, 'courses', 'b', 0.25], // learning FEA → CAD & FEA courses
-  ['fea', 'r', 0.22, 'feai', 'l', 0.55], // learning FEA → FEAI.app
-  ['pinn', 'r', 0.5, 'feai', 'b', 0.4], // learning PINN → FEAI.app
-  ['strain', 't', 0.6, 'fea', 'l', 0.7], // origami strain → learning FEA
-  ['fea', 'b', 0.6, 'meta', 't', 0.5], // learning FEA → metamaterial
-  ['pinn', 'b', 0.3, 'meta', 'r', 0.5], // learning PINN → metamaterial
-  ['pinn', 'b', 0.7, 'bone', 't', 0.4], // learning PINN → bone density
-  ['origami', 'b', 0.06, 'strain', 'l', 0.5], // origami → origami strain
+  ['fea', 't', 0.6, 'boomi', 'b', 0.5], // learning FEA → boomilever
+  ['strain', 't', 0.4, 'fea', 'l', 0.7], // origami strain → learning FEA
+  ['fea', 'r', 0.03, 'courses', 'b', 0.15], // learning FEA → CAD & FEA courses
+  ['fea', 'r', 0.15, 'feai', 'l', 0.6], // learning FEA → FEAI.app
+  ['fea', 'r', 0.8, 'pinn', 'l', 0.56], // learning FEA → learning PINN
+  ['fea', 'b', 0.75, 'meta', 't', 0.3], // learning FEA → metamaterial generator
+  ['pinn', 'r', 0.2, 'feai', 'l', 0.86], // learning PINN → FEAI.app
+  ['pinn', 'b', 0.2, 'meta', 't', 0.8], // learning PINN → metamaterial generator
+  ['pinn', 'b', 0.8, 'bone', 't', 0.3], // learning PINN → bone density
 ];
 
-const VIEW = { x: -10, y: -10, w: 1500, h: 1105 };
+const VIEW = { x: -10, y: -10, w: 1860, h: 954 };
 
 const normals: Record<Side, [number, number]> = { l: [-1, 0], r: [1, 0], t: [0, -1], b: [0, 1] };
 
@@ -157,15 +172,36 @@ function sidePoint(n: FlowNode, side: Side, f: number): [number, number] {
   return [n.x + n.w * f, n.y + n.h];
 }
 
-/** Cubic curve leaving and entering perpendicular to the box sides */
-function connectorPath(from: string, fs: Side, ff: number, to: string, ts: Side, tf: number) {
+/**
+ * Soft curve leaving and entering perpendicular to the box sides.
+ * With waypoints, a smooth curve passes through each of them (Catmull-Rom spline as cubic Béziers).
+ */
+function connectorPath(from: string, fs: Side, ff: number, to: string, ts: Side, tf: number, via?: Point[]) {
   const [x1, y1] = sidePoint(byId[from], fs, ff);
   const [x2, y2] = sidePoint(byId[to], ts, tf);
-  const k = Math.max(25, Math.min(Math.hypot(x2 - x1, y2 - y1) * 0.45, 260));
+  const r = (v: number) => Math.round(v);
   const [ax, ay] = normals[fs];
   const [bx, by] = normals[ts];
-  const r = (v: number) => Math.round(v);
-  return `M${r(x1)} ${r(y1)} C ${r(x1 + ax * k)} ${r(y1 + ay * k)}, ${r(x2 + bx * k)} ${r(y2 + by * k)}, ${r(x2)} ${r(y2)}`;
+  if (!via?.length) {
+    const k = Math.max(25, Math.min(Math.hypot(x2 - x1, y2 - y1) * 0.45, 260));
+    return `M${r(x1)} ${r(y1)} C ${r(x1 + ax * k)} ${r(y1 + ay * k)}, ${r(x2 + bx * k)} ${r(y2 + by * k)}, ${r(x2)} ${r(y2)}`;
+  }
+  const pts: Point[] = [[x1, y1], ...via, [x2, y2]];
+  const last = pts.length - 1;
+  const dist = (a: Point, b: Point) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  // Tangent at each point: out of / into the boxes at the ends, along the neighbours in between
+  const tangents: Point[] = pts.map((_, i) => {
+    if (i === 0) return [ax * dist(pts[0], pts[1]), ay * dist(pts[0], pts[1])];
+    if (i === last) return [-bx * dist(pts[last - 1], pts[last]), -by * dist(pts[last - 1], pts[last])];
+    return [(pts[i + 1][0] - pts[i - 1][0]) / 2, (pts[i + 1][1] - pts[i - 1][1]) / 2];
+  });
+  let d = `M${r(x1)} ${r(y1)}`;
+  for (let i = 0; i < last; i++) {
+    const [p, q] = [pts[i], pts[i + 1]];
+    const [tp, tq] = [tangents[i], tangents[i + 1]];
+    d += ` C ${r(p[0] + tp[0] / 3)} ${r(p[1] + tp[1] / 3)}, ${r(q[0] - tq[0] / 3)} ${r(q[1] - tq[1] / 3)}, ${r(q[0])} ${r(q[1])}`;
+  }
+  return d;
 }
 
 function Node({ node }: { node: FlowNode }) {
@@ -173,7 +209,9 @@ function Node({ node }: { node: FlowNode }) {
   const external = node.href !== undefined && !node.href.startsWith('#');
 
   const body = (
-    <g className={`flow-node flow-node--${node.size}${node.href ? ' flow-node--link' : ''}`}>
+    <g
+      className={`flow-node flow-node--${node.size}${node.inline ? ' flow-node--inline' : ''}${node.href ? ' flow-node--link' : ''}`}
+    >
       <rect x={node.x} y={node.y} width={node.w} height={node.h} rx={10} fill={swatch.fill} stroke={swatch.stroke} />
       {/* Text is HTML so it wraps; clicks pass through to the link around the box */}
       <foreignObject x={node.x} y={node.y} width={node.w} height={node.h} className="flow-text">
@@ -223,6 +261,19 @@ export default function Progression() {
           <Node key={node.id} node={node} />
         ))}
       </svg>
+
+      <ul className="flow-key" aria-label="Key">
+        {legend.map(({ color, label }) => (
+          <li key={color}>
+            <span
+              className="flow-key-swatch"
+              style={{ background: swatches[color].fill, borderColor: swatches[color].stroke }}
+              aria-hidden="true"
+            />
+            {label}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

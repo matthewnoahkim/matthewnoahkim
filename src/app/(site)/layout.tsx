@@ -34,6 +34,18 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 </p>
               </div>
           </div>
+
+          <div className="header-about">
+            <p>
+              Hi! My name is Matthew. I love experimenting with materials. Sometimes I&apos;m playing with physical prototypes. Other times, I&apos;m modeling their behavior computationally. These experiments have led me to fold origami, develop a strain solver, build a metamaterial generator using machine learning, and create a finite element analysis platform.
+            </p>
+            <p>
+              If someone asked me today, “What do you want to do next?” several of my answers would probably come down to inventing new materials. What materials? I’m not sure yet. But I want to explore what’s possible by designing materials at a microscopic scale and build systems that combine AI, physics-based simulations, and physical experiments to discover and improve new designs.
+            </p>
+            <p>
+              Beyond research, Science Olympiad has been a big part of my life. It’s given me opportunities to build teams, explore different corners of STEM, and connect with the larger SciOly community. What I like the most is working with friends and helping each other. (Boomilever and Thermodynamics are my events this year!) I also enjoy playing tennis and going out for boba tea.
+            </p>
+          </div>
         </header>
 
         <main className="content">{children}</main>
