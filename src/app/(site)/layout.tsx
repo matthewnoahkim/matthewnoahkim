@@ -1,11 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-const focusPoints = [
-  'AI for material discovery & mechanical analysis',
-  'Building tools that help engineering design',
-];
-
 const contactLinks = [
   { label: 'Email', href: 'mailto:hi@mnk.me', external: false },
   { label: 'Discord', href: 'https://discord.com/users/1130877958844846190', external: true },
@@ -39,36 +34,27 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 </p>
               </div>
           </div>
-
-          <div className="header-side">
-            <h2 className="sidebar-points-title">Interests:</h2>
-            <ul className="sidebar-points">
-              {focusPoints.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-
-            <div id="contact" className="sidebar-footer">
-            <ul className="footer-links">
-              {contactLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  >
-                    {link.label}
-                    <span className="arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            </div>
-          </div>
         </header>
 
         <main className="content">{children}</main>
+
+        <footer id="contact" className="site-footer">
+          <ul className="footer-links">
+            {contactLinks.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {link.label}
+                  <span className="arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </footer>
       </div>
     </div>
   );

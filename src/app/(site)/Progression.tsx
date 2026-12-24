@@ -130,6 +130,7 @@ const connectors: [string, Side, number, string, Side, number][] = [
   ['scioly', 't', 0.9, 'teamy', 'l', 0.5], // science olympiad → teamy.site
   ['scioly', 'r', 0.3, 'invitational', 'l', 0.5], // science olympiad → invitational
   ['scioly', 'r', 0.8, 'summer', 'l', 0.5], // science olympiad → summer training
+  ['origami', 'b', 0.3, 'tech', 't', 0.45], // origami → tech challenge
   ['tech', 't', 0.6, 'scioly', 'l', 0.6], // tech challenge → science olympiad
   ['scioly', 'b', 0.15, 'boomi', 't', 0.5], // science olympiad → boomi
   ['scioly', 'b', 0.5, 'thermo', 't', 0.5], // science olympiad → thermo
@@ -197,11 +198,8 @@ function Node({ node }: { node: FlowNode }) {
 
 export default function Progression() {
   return (
-    <section id="progression" className="section section--progression" aria-labelledby="progression-heading">
-      <h2 id="progression-heading" className="projects-heading">
-        How I Got Here:
-      </h2>
-      <svg className="flow" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} aria-labelledby="progression-heading">
+    <section id="progression" className="section section--progression" aria-label="How I got here">
+      <svg className="flow" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} aria-label="How I got here">
         <defs>
           <marker
             id="flow-arrow"

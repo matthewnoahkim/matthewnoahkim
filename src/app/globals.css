@@ -95,31 +95,18 @@ ol {
   padding: 0 6rem;
 }
 
-/* Header: photo + name on the left, interests + contact links on the right */
+/* Header: photo + name, centred */
 .site-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   gap: 2rem 4rem;
   padding: 4.25rem 0 3.5rem;
 }
 
-.header-side {
-  max-width: 26rem;
-}
-
-.header-side .sidebar-points-title {
-  margin-top: 0;
-}
-
 .content {
-  padding-bottom: 6rem;
-}
-
-/* Projects stay at a comfortable reading width under the full-width schematic */
-#projects {
-  max-width: 60rem;
+  padding-bottom: 3rem;
 }
 
 /* Header parts */
@@ -129,6 +116,7 @@ ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 1.25rem 1.5rem;
 }
 
@@ -176,37 +164,6 @@ ol {
   line-height: 1.4;
   letter-spacing: -0.01em;
   color: var(--heading);
-}
-
-.sidebar-points-title {
-  margin-top: 1.5rem;
-  margin-bottom: 0.6rem;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.sidebar-points {
-  max-width: 24rem;
-  color: var(--heading);
-}
-
-.sidebar-points li {
-  position: relative;
-  padding-left: 1.1rem;
-  margin-bottom: 0.5rem;
-  line-height: 1.5;
-}
-
-.sidebar-points li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 /* Sections */
@@ -584,12 +541,12 @@ ol {
   transform: translate(2px, -2px);
 }
 
-/* Sidebar contact links */
+/* Contact links at the bottom of the page */
 
-.sidebar-footer {
-  margin-top: 1.25rem;
-  font-size: 14px;
-  color: var(--text-soft);
+.site-footer {
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--card-ring);
+  font-size: 15px;
 }
 
 .footer-links {
