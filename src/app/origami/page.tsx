@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import DiagramPager from './DiagramPager';
 
 export const metadata: Metadata = {
   title: 'Origami',
@@ -13,8 +14,8 @@ type Fold = {
   caption: string;
   /** Crease pattern, redrawn as a vector (red = mountain, blue = valley) */
   creasePattern?: { src: string; alt: string };
-  /** Step-by-step diagrams: a PDF, shown as a preview of its first page */
-  diagrams?: { pdf: string; preview: string; width: number; height: number; label: string };
+  /** Step-by-step diagrams: a PDF, previewed one page at a time */
+  diagrams?: { pdf: string; pages: string[]; width: number; height: number };
   photo: { src: string; alt: string; width: number; height: number };
 };
 
@@ -22,7 +23,7 @@ const folds: Fold[] = [
   {
     title: 'Ancient Dragon',
     year: 2025,
-    caption: 'Designed by Satoshi Kamiya',
+    caption: 'Designed by Satoshi Kamiya.',
     photo: {
       src: '/images/origami/ancient-dragon-folded.png',
       alt: 'Folded purple paper dragon with spread wings, a long tail and a spiked head',
@@ -33,13 +34,12 @@ const folds: Fold[] = [
   {
     title: 'Sea Lion',
     year: 2025,
-    caption: 'My design, diagrammed in the East Bay Origami Convention 2025 book',
+    caption: 'My design for the 2025 UC Berkeley convention.',
     diagrams: {
       pdf: '/sea-lion-diagrams.pdf',
-      preview: '/images/origami/sea-lion-diagrams-p1.png',
+      pages: [1, 2, 3, 4, 5].map((n) => `/images/origami/sea-lion-diagrams-p${n}.png`),
       width: 1105,
       height: 1430,
-      label: 'Diagrams (PDF, 5 pages)',
     },
     photo: {
       src: '/images/origami/sea-lion-folded.png',
@@ -51,7 +51,7 @@ const folds: Fold[] = [
   {
     title: 'Ant',
     year: 2024,
-    caption: '32x32 grid',
+    caption: 'My design, based off a 32x32 grid.',
     creasePattern: {
       src: '/images/origami/ant-cp.svg',
       alt: 'Box-pleated crease pattern for the ant on a 32 by 32 grid',
@@ -66,7 +66,7 @@ const folds: Fold[] = [
   {
     title: 'Stick Figure',
     year: 2023,
-    caption: '30 degree references',
+    caption: 'My design, based off 30 degree references.',
     creasePattern: {
       src: '/images/origami/stick-figure-cp.svg',
       alt: 'Crease pattern for the stick figure: red mountain and blue valley folds radiating from the bottom corners',
@@ -121,24 +121,7 @@ export default function OrigamiPage() {
                 </figure>
               )}
               {fold.diagrams && (
-                <figure>
-                  <a href={fold.diagrams.pdf} target="_blank" rel="noopener noreferrer" className="fold-diagrams">
-                    <Image
-                      className="fold-cp"
-                      src={fold.diagrams.preview}
-                      alt={`First page of the ${fold.title} diagrams`}
-                      width={fold.diagrams.width}
-                      height={fold.diagrams.height}
-                      sizes="(max-width: 800px) 100vw, 50vw"
-                    />
-                  </a>
-                  <figcaption>
-                    <a href={fold.diagrams.pdf} target="_blank" rel="noopener noreferrer">
-                      {fold.diagrams.label}
-                      <span className="arrow" aria-hidden="true">↗</span>
-                    </a>
-                  </figcaption>
-                </figure>
+                <DiagramPager title={fold.title} {...fold.diagrams} />
               )}
               <figure>
                 <Image

@@ -565,6 +565,35 @@ ol {
   opacity: 0.85;
 }
 
+.diagram-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.diagram-pager button {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--card-ring);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--heading);
+  font: inherit;
+  cursor: pointer;
+}
+
+.diagram-pager button:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.diagram-pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .fold-images figcaption {
   margin-top: 0.6rem;
   font-size: 14px;
