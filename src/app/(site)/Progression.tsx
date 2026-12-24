@@ -1,131 +1,189 @@
 /**
- * Schematic of how my engineering work grew out of origami.
- * Three columns × four rows. Every coordinate is derived from the size constants below, so
- * boxes and gaps can be resized without re-routing edges by hand. Edges are orthogonal and
- * never cross.
+ * Schematic of how my engineering work connects.
+ * Pastel boxes (title + description) placed by hand in SVG units; box sizes loosely follow
+ * how big each part of my story is (small / medium / large set the type size too).
+ * Connectors are smooth curves with arrowheads: each leaves one side of a box and enters a
+ * side of another, so moving a box keeps its connectors attached. Box text is HTML in a
+ * <foreignObject> so it wraps itself; heights were sized to fit each description.
  */
 
-// Box colours: bright fills with a darker outline; dark fills get white text
-type Swatch = 'green' | 'lime' | 'cyan' | 'yellow' | 'orange' | 'salmon' | 'purple' | 'navy' | 'pink' | 'sky';
-const swatches: Record<Swatch, { fill: string; stroke: string; dark?: boolean }> = {
-  green: { fill: '#6ee67a', stroke: '#3f9e4a' },
-  lime: { fill: '#d9f77a', stroke: '#93ad3c' },
-  cyan: { fill: '#79f2f5', stroke: '#3aa9ad' },
-  yellow: { fill: '#fbf77c', stroke: '#b3ad37' },
-  orange: { fill: '#f6962a', stroke: '#b3620d' },
-  salmon: { fill: '#f9867c', stroke: '#b9524a' },
-  pink: { fill: '#ffa6e4', stroke: '#c260a6' },
-  sky: { fill: '#9ccbff', stroke: '#4f8fd6' },
-  purple: { fill: '#9a46f5', stroke: '#6a22b8', dark: true },
-  navy: { fill: '#0d2352', stroke: '#06132f', dark: true },
+type Swatch = 'yellow' | 'taupe' | 'lavender' | 'blue' | 'peach' | 'rose' | 'mint';
+const swatches: Record<Swatch, { fill: string; stroke: string }> = {
+  yellow: { fill: '#fdf3c4', stroke: '#d6c88f' }, // origami
+  taupe: { fill: '#ded5ce', stroke: '#b4a79c' }, // coding & teaching
+  lavender: { fill: '#c0bed6', stroke: '#9593b3' }, // Science Olympiad
+  blue: { fill: '#c1d8ec', stroke: '#91b1ce' }, // events & challenges
+  peach: { fill: '#fccd9f', stroke: '#d6a271' }, // learning
+  rose: { fill: '#e2969a', stroke: '#bd6a70' }, // FEAI.app
+  mint: { fill: '#cbe8ce', stroke: '#98c29e' }, // research
 };
 
 type FlowNode = {
   id: string;
-  col: number;
-  row: number;
   title: string;
-  /** Use \n to break a long subtitle onto two lines */
-  subtitle?: string;
-  href?: string;
+  description: string;
+  size: 'small' | 'medium' | 'large';
+  x: number;
+  y: number;
+  w: number;
+  h: number;
   color: Swatch;
+  href?: string;
 };
 
-// Geometry
-const W = 190; // box width
-const H = 68; // box height (fits a title plus a two-line subtitle)
-const COL_GAP = 28; // gap between columns
-const ROW_GAP = 60; // vertical gap between rows
-const TOP = 6; // headroom above the first row
-
-const colX = (col: number) => col * (W + COL_GAP);
-const rowY = (row: number) => TOP + row * (H + ROW_GAP);
-
-const left = (col: number) => colX(col);
-const right = (col: number) => colX(col) + W;
-const midX = (col: number) => colX(col) + W / 2;
-const top = (row: number) => rowY(row);
-const bottom = (row: number) => rowY(row) + H;
-const midY = (row: number) => rowY(row) + H / 2;
-const between = (row: number) => bottom(row) + ROW_GAP / 2; // halfway down the gap below a row
-
-const FEA_TRUNK = right(1) + COL_GAP / 2; // Learning FEA → FEAI.app / courses runs down here
-const SCIOLY_TRUNK = right(2) + 16; // Science Olympiad → courses runs down the right edge
-
-const VIEW_W = SCIOLY_TRUNK + 8;
-const VIEW_H = bottom(3) + 4;
-
 const nodes: FlowNode[] = [
-  // Column 0
-  { id: 'origami', col: 0, row: 0, title: 'Origami', subtitle: 'Click to see my origami', href: '/origami', color: 'green' },
-  { id: 'strain', col: 0, row: 1, title: 'Origami Strain', subtitle: 'ASI research', href: '#origami-strain', color: 'cyan' },
-  { id: 'pinns', col: 0, row: 2, title: 'Bone Density PINNs', subtitle: 'ASI research', href: '#bone-density-pinn', color: 'salmon' },
-
-  // Column 1 (FEAI.app sits at the very bottom on purpose)
-  { id: 'tech', col: 1, row: 0, title: 'Tech Challenge', subtitle: 'Built foldable wind blocker', color: 'purple' },
-  { id: 'fea', col: 1, row: 1, title: 'Learning FEA', subtitle: 'Finite element analysis', color: 'yellow' },
   {
-    id: 'meta',
-    col: 1,
-    row: 2,
-    title: 'Metamaterial Generator',
-    subtitle: 'CIMS Lab internship',
-    href: '#metamaterial-generator',
-    color: 'navy',
+    id: 'origami', title: 'Origami', size: 'large', x: 0, y: 150, w: 640, h: 75, color: 'yellow', href: '/origami',
+    description:
+      'Click here to see where my engineering started.',
   },
-  { id: 'feai', col: 1, row: 3, title: 'FEAI.app', subtitle: 'ML-powered FEA', href: '#feai', color: 'orange' },
-
-  // Column 2
-  { id: 'scioly', col: 2, row: 0, title: 'Science Olympiad', subtitle: 'Founded LAHS team', color: 'lime' },
-  { id: 'boomilever', col: 2, row: 1, title: 'Boomilever', subtitle: 'SciOly structural\nbuild event', color: 'pink' },
-  { id: 'courses', col: 2, row: 2, title: 'CAD & FEA Courses', subtitle: 'Designed lessons for\nSciOly students', color: 'sky' },
+  {
+    id: 'bell', title: 'Bell.plus', size: 'small', x: 560, y: 0, w: 230, h: 109, color: 'taupe', href: 'https://bell.plus',
+    description:
+      'Proposed reminder and schedule-sharing features to the original creator, then formed and led a developer team',
+  },
+  {
+    id: 'sciolydev', title: 'Scio.ly', size: 'small', x: 1110, y: 0, w: 230, h: 109, color: 'taupe', href: 'https://scio.ly',
+    description:
+      'Initiated ideas for improvement, then contributed as a developer: a Discord Bot for practice problems to help others study',
+  },
+  {
+    id: 'teamy', title: 'Teamy.site', size: 'small', x: 1110, y: 135, w: 230, h: 93, color: 'taupe', href: 'https://www.teamy.site/',
+    description:
+      'Identified SciOly team management inefficiencies as president, so I led a 4-person developer team to fix them',
+  },
+  {
+    id: 'scioly', title: 'Science Olympiad', size: 'large', x: 400, y: 280, w: 500, h: 120, color: 'lavender',
+    description:
+      'Founded Science Olympiad team because I had fun building Tech Challenge with friends during middle school and wanted to bring it to LAHS.',
+  },
+  {
+    id: 'invitational', title: 'Invitational', size: 'small', x: 1000, y: 262, w: 230, h: 109, color: 'lavender',
+    description:
+      'Founded and directed Science Olympiad Invitational Tournaments, which pushed me to develop scalable systems',
+  },
+  {
+    id: 'summer', title: 'Summer Training', size: 'small', x: 1000, y: 395, w: 230, h: 93, color: 'lavender',
+    description:
+      'Directed a 16-week summer training program to pass on what I\'d learned to 100+ middle school students',
+  },
+  {
+    id: 'tech', title: 'Tech Challenge', size: 'medium', x: 90, y: 470, w: 250, h: 98, color: 'blue',
+    description:
+      'Built a foldable wind blocker, taking folding from paper to practical design',
+  },
+  {
+    id: 'boomi', title: 'Boomilever', size: 'small', x: 380, y: 520, w: 225, h: 109, color: 'blue',
+    description:
+      'My favorite Science Olympiad event! Built and shared structural designs, jigs, and testing setups with online communities.',
+  },
+  {
+    id: 'thermo', title: 'Thermodynamics', size: 'small', x: 620, y: 520, w: 225, h: 125, color: 'blue',
+    description:
+      'Through this Science Olympiad event, I developed more interest in the Materials Science field by combining my passion for physics with chemistry.',
+  },
+  {
+    id: 'courses', title: 'CAD & FEA Courses', size: 'medium', x: 870, y: 540, w: 250, h: 98, color: 'mint',
+    description:
+      'Designed a 20-session FEA/CAD course connecting my research to SciOly engineering concepts',
+  },
+  {
+    id: 'fea', title: 'Learning FEA', size: 'large', x: 530, y: 700, w: 300, h: 165, color: 'peach', href: '/fea-course-notes.pdf',
+    description:
+      'Completed online engineering and mathematics courses to help with my research projects',
+  },
+  {
+    id: 'feai', title: 'FEAI.app', size: 'large', x: 1180, y: 560, w: 300, h: 200, color: 'rose', href: '#feai',
+    description:
+      'Wanted simulation to be easy to use, so I built a browser-based FEA and CAD platform to model mechanical problems',
+  },
+  {
+    id: 'pinn', title: 'Learning PINN', size: 'medium', x: 905, y: 790, w: 250, h: 115, color: 'peach',
+    description:
+      'Completed a Physics-Informed Neural Networks course to combine physics with machine learning',
+  },
+  {
+    id: 'strain', title: 'Origami Strain', size: 'medium', x: 290, y: 960, w: 250, h: 115, color: 'mint', href: '#origami-strain',
+    description:
+      'Investigated programmable stiffness in Miura-ori metamaterials and developed a custom origami strain solver to validate designs',
+  },
+  {
+    id: 'meta', title: 'Metamaterial', size: 'medium', x: 630, y: 970, w: 260, h: 115, color: 'mint', href: '#metamaterial-generator',
+    description:
+      'My first lab internship: developed a machine learning model to design metamaterials with targeted mechanical properties',
+  },
+  {
+    id: 'bone', title: 'Bone Density', size: 'medium', x: 975, y: 970, w: 270, h: 115, color: 'mint', href: '#bone-density-pinn',
+    description:
+      'Applying physics-informed machine learning methods to medicine by estimating bone density from mechanical deformation',
+  },
 ];
 
-// "Led to" edges (arrow at the end)
-const edges = [
-  `M${right(0)} ${midY(0)} H${left(1)}`, // origami → tech challenge
-  `M${right(1)} ${midY(0)} H${left(2)}`, // tech challenge → science olympiad
-  `M${midX(0)} ${bottom(0)} V${top(1)}`, // origami → origami strain
-  `M${midX(0)} ${bottom(1)} V${top(2)}`, // origami strain → bone density PINNs
-  `M${right(0)} ${midY(1)} H${left(1)}`, // origami strain → FEA
-  `M${midX(0) + 50} ${bottom(1)} V${between(1)} H${midX(1)} V${top(2)}`, // origami strain → metamaterial generator
-  `M${left(1)} ${midY(2)} H${right(0)}`, // metamaterial generator → bone density PINNs
-  `M${midX(2)} ${bottom(0)} V${top(1)}`, // science olympiad → boomilever
-  `M${left(2)} ${midY(1) - 12} H${right(1)}`, // boomilever → FEA
-  `M${right(1)} ${midY(1) + 12} H${FEA_TRUNK} V${midY(3)} H${right(1)}`, // FEA → FEAI.app (down the gap)
-  `M${FEA_TRUNK} ${midY(2)} H${left(2)}`, // FEA → CAD & FEA courses (branches off the line above)
-  `M${right(2)} ${midY(0)} H${SCIOLY_TRUNK} V${midY(2)} H${right(2)}`, // science olympiad → CAD & FEA courses
+const byId = Object.fromEntries(nodes.map((n) => [n.id, n])) as Record<string, FlowNode>;
+
+type Side = 'l' | 'r' | 't' | 'b';
+/** [from, side, position along that side (0–1), to, side, position] */
+const connectors: [string, Side, number, string, Side, number][] = [
+  ['bell', 'r', 0.5, 'sciolydev', 'l', 0.5], // bell.plus → scio.ly
+  ['sciolydev', 'b', 0.5, 'teamy', 't', 0.5], // scio.ly → teamy.site
+  ['scioly', 't', 0.78, 'sciolydev', 'l', 0.7], // science olympiad → scio.ly
+  ['scioly', 't', 0.9, 'teamy', 'l', 0.5], // science olympiad → teamy.site
+  ['scioly', 'r', 0.3, 'invitational', 'l', 0.5], // science olympiad → invitational
+  ['scioly', 'r', 0.8, 'summer', 'l', 0.5], // science olympiad → summer training
+  ['tech', 't', 0.6, 'scioly', 'l', 0.6], // tech challenge → science olympiad
+  ['scioly', 'b', 0.15, 'boomi', 't', 0.5], // science olympiad → boomi
+  ['scioly', 'b', 0.5, 'thermo', 't', 0.5], // science olympiad → thermo
+  ['scioly', 'b', 0.88, 'courses', 't', 0.4], // science olympiad → CAD & FEA courses
+  ['boomi', 'b', 0.5, 'fea', 't', 0.25], // boomi → learning FEA
+  ['fea', 'r', 0.08, 'courses', 'b', 0.25], // learning FEA → CAD & FEA courses
+  ['fea', 'r', 0.22, 'feai', 'l', 0.55], // learning FEA → FEAI.app
+  ['pinn', 'r', 0.5, 'feai', 'b', 0.4], // learning PINN → FEAI.app
+  ['strain', 't', 0.6, 'fea', 'l', 0.7], // origami strain → learning FEA
+  ['fea', 'b', 0.6, 'meta', 't', 0.5], // learning FEA → metamaterial
+  ['pinn', 'b', 0.3, 'meta', 'r', 0.5], // learning PINN → metamaterial
+  ['pinn', 'b', 0.7, 'bone', 't', 0.4], // learning PINN → bone density
+  ['origami', 'b', 0.06, 'strain', 'l', 0.5], // origami → origami strain
 ];
 
-// Edges with an arrow at both ends: projects that fed into each other
-const twoWayEdges = [
-  `M${midX(1)} ${bottom(2)} V${top(3)}`, // metamaterial generator ↔ FEAI.app
-];
+const VIEW = { x: -10, y: -10, w: 1500, h: 1105 };
+
+const normals: Record<Side, [number, number]> = { l: [-1, 0], r: [1, 0], t: [0, -1], b: [0, 1] };
+
+function sidePoint(n: FlowNode, side: Side, f: number): [number, number] {
+  if (side === 'l') return [n.x, n.y + n.h * f];
+  if (side === 'r') return [n.x + n.w, n.y + n.h * f];
+  if (side === 't') return [n.x + n.w * f, n.y];
+  return [n.x + n.w * f, n.y + n.h];
+}
+
+/** Cubic curve leaving and entering perpendicular to the box sides */
+function connectorPath(from: string, fs: Side, ff: number, to: string, ts: Side, tf: number) {
+  const [x1, y1] = sidePoint(byId[from], fs, ff);
+  const [x2, y2] = sidePoint(byId[to], ts, tf);
+  const k = Math.max(25, Math.min(Math.hypot(x2 - x1, y2 - y1) * 0.45, 260));
+  const [ax, ay] = normals[fs];
+  const [bx, by] = normals[ts];
+  const r = (v: number) => Math.round(v);
+  return `M${r(x1)} ${r(y1)} C ${r(x1 + ax * k)} ${r(y1 + ay * k)}, ${r(x2 + bx * k)} ${r(y2 + by * k)}, ${r(x2)} ${r(y2)}`;
+}
 
 function Node({ node }: { node: FlowNode }) {
-  const x = colX(node.col);
-  const y = rowY(node.row);
-  const cx = x + W / 2;
   const swatch = swatches[node.color];
-  // Everything except in-page jumps (#…) opens in a new tab
   const external = node.href !== undefined && !node.href.startsWith('#');
-  const glyph = external && <tspan className="flow-arrow-glyph"> ↗</tspan>;
-  const lines = node.subtitle ? node.subtitle.split('\n') : [];
-  // Baseline of the title, chosen so the whole text block is centred in the box
-  const titleY = [40, 30, 23][lines.length];
 
   const body = (
-    <g className={`flow-node${node.href ? ' flow-node--link' : ''}${swatch.dark ? ' flow-node--dark' : ''}`}>
-      <rect x={x} y={y} width={W} height={H} rx={8} fill={swatch.fill} stroke={swatch.stroke} />
-      <text className="flow-title" x={cx} y={y + titleY}>
-        {node.title}
-        {glyph}
-      </text>
-      {lines.map((line, i) => (
-        <text key={line} className="flow-subtitle" x={cx} y={y + titleY + 21 + i * 16}>
-          {line}
-        </text>
-      ))}
+    <g className={`flow-node flow-node--${node.size}${node.href ? ' flow-node--link' : ''}`}>
+      <rect x={node.x} y={node.y} width={node.w} height={node.h} rx={10} fill={swatch.fill} stroke={swatch.stroke} />
+      {/* Text is HTML so it wraps; clicks pass through to the link around the box */}
+      <foreignObject x={node.x} y={node.y} width={node.w} height={node.h} className="flow-text">
+        <div className="flow-box">
+          <span className="flow-title">
+            {node.title}
+            {external && <span className="flow-arrow-glyph"> ↗</span>}
+          </span>
+          <span className="flow-desc">{node.description}</span>
+        </div>
+      </foreignObject>
     </g>
   );
 
@@ -143,32 +201,24 @@ export default function Progression() {
       <h2 id="progression-heading" className="projects-heading">
         How I Got Here:
       </h2>
-      <svg
-        className="flow"
-        viewBox={`-4 0 ${VIEW_W + 4} ${VIEW_H}`}
-        role="img"
-        aria-label="Origami led to Tech Challenge and to Origami Strain research in ASI. Origami Strain led to Bone Density PINNs, learning FEA, and the Metamaterial Generator internship at the CIMS Lab; the internship also led to Bone Density PINNs. Tech Challenge led to Science Olympiad, which led to the Boomilever event; Boomilever led to learning FEA. Learning FEA led to FEAI.app, and FEAI.app and the Metamaterial Generator each fed into the other. Learning FEA and Science Olympiad together led to CAD and FEA courses for Science Olympiad students."
-      >
+      <svg className="flow" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} aria-labelledby="progression-heading">
         <defs>
           <marker
             id="flow-arrow"
             viewBox="0 0 10 10"
             refX="9"
             refY="5"
-            markerWidth="11"
-            markerHeight="11"
+            markerWidth="12"
+            markerHeight="12"
             markerUnits="userSpaceOnUse"
-            orient="auto-start-reverse"
+            orient="auto"
           >
             <path className="flow-arrowhead" d="M0 0 L10 5 L0 10 z" />
           </marker>
         </defs>
 
-        {edges.map((d) => (
-          <path key={d} className="flow-edge" d={d} markerEnd="url(#flow-arrow)" />
-        ))}
-        {twoWayEdges.map((d) => (
-          <path key={d} className="flow-edge" d={d} markerStart="url(#flow-arrow)" markerEnd="url(#flow-arrow)" />
+        {connectors.map((c) => (
+          <path key={c.join()} className="flow-edge" d={connectorPath(...c)} markerEnd="url(#flow-arrow)" />
         ))}
 
         {nodes.map((node) => (
