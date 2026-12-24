@@ -46,7 +46,7 @@ const nodes: FlowNode[] = [
       'Built a foldable wind blocker, taking folding from paper to practical design',
   },
   {
-    id: 'scioly', title: 'LAHS Science Olympiad', size: 'large', x: 489, y: 202, w: 715, h: 150, color: 'lavender', href: 'https://invitational.lahscioly.org',
+    id: 'scioly', title: 'LAHS Science Olympiad', size: 'large', x: 489, y: 202, w: 715, h: 150, color: 'lavender', href: 'https://www.lahscioly.org',
     description:
       'Founded Science Olympiad team because I had fun building Tech Challenge with friends during middle school and wanted to bring it to LAHS.',
   },
