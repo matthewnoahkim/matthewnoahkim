@@ -387,39 +387,6 @@ ol {
   margin-bottom: 4rem;
 }
 
-.flow-wrap {
-  container-type: inline-size;
-}
-
-/* Side by side; each half's flex-grow is set inline in proportion to its drawing width */
-.flow-halves {
-  display: flex;
-  gap: 1.25rem;
-}
-
-.flow-half {
-  flex-basis: 0;
-  min-width: 0;
-}
-
-.flow-half + .flow-half {
-  padding-left: 1.25rem;
-  border-left: 1.5px solid var(--card-ring);
-}
-
-/* Narrow column: stack the halves instead */
-@container (max-width: 620px) {
-  .flow-halves {
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-
-  .flow-half + .flow-half {
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-
 .flow {
   display: block;
   width: 100%;
@@ -484,25 +451,6 @@ ol {
 
 .flow-arrowhead {
   fill: #3b8fe3;
-}
-
-.flow-header {
-  margin-bottom: 0.75rem;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.flow-edge-note {
-  text-anchor: middle;
-  dominant-baseline: middle;
-  font-size: 12.5px;
-  font-style: italic;
-  fill: var(--text-soft);
-  paint-order: stroke;
-  stroke: var(--bg);
-  stroke-width: 5px;
-  stroke-linejoin: round;
 }
 
 
