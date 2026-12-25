@@ -73,8 +73,7 @@ const nodes: FlowNode[] = [
   {
     id: 'summer', title: 'Science Olympiad Summer Training', size: 'small', x: 895, y: 142, w: 285, h: 80, color: 'lavender', href: 'https://summer.lahscioly.org',
     description:
-      'Founded a summer training program to help local middle school students prepare for Science Olympiad.
-',
+      'Founded a summer training program to help local middle school students prepare for Science Olympiad.',
   },
   {
     id: 'invitational', title: 'Los Altos Science Olympiad Invitational', size: 'small', x: 900, y: 0, w: 280, h: 109, color: 'lavender', href: 'https://invitational.lahscioly.org',
