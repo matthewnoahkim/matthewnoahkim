@@ -17,19 +17,6 @@ export default function HomePage() {
       <section id="projects" className="section" aria-label="Projects">
         <h2 className="projects-heading">Selected Projects:</h2>
         <ol className="card-list">
-          <li id="bone-density-pinn" className="card">
-            <div className="card-body">
-              <h3 className="card-title">
-                Bone Density PINNs
-                <span className="card-badge">In progress</span>
-              </h3>
-              <p className="card-description">
-                Designing a physics-informed neural network (PINN) that maps how bone density and
-                stiffness vary along a loaded bone-like bar. (Partner project)
-              </p>
-            </div>
-          </li>
-
           <li id="feai" className="card">
             <div className="card-body">
               <h3 className="card-title">

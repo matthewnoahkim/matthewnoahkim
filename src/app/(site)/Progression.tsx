@@ -38,7 +38,7 @@ const nodes: FlowNode[] = [
   {
     id: 'origami', title: 'Origami', size: 'large', inline: true, x: 0, y: 89, w: 430, h: 40, color: 'yellow', href: '/origami',
     description:
-      'Click here to see my hobby since 5th grade.',
+      'Click here to see my origami models.',
   },
   {
     id: 'tech', title: 'Tech Challenge', size: 'medium', x: 30, y: 150, w: 240, h: 70, color: 'blue',
@@ -48,7 +48,7 @@ const nodes: FlowNode[] = [
   {
     id: 'scioly', title: 'LAHS Science Olympiad', size: 'large', x: 310, y: 140, w: 530, h: 83, color: 'lavender', href: 'https://www.lahscioly.org',
     description:
-      'I had so much fun building things with friends in middle school’s Tech Challenge that we decided to bring Science Olympiad back to Los Altos High School.',
+      'I had so much fun building things with friends in Tech Challenge that I decided to bring Science Olympiad back to Los Altos High School.',
   },
   {
     id: 'bell', title: 'Bell.plus', size: 'small', x: 135, y: 0, w: 220, h: 80, color: 'taupe', href: 'https://bell.plus',
@@ -63,17 +63,17 @@ const nodes: FlowNode[] = [
   {
     id: 'boomi', title: 'Boomilever', size: 'small', x: 290, y: 247, w: 220, h: 80, color: 'blue',
     description:
-      'My favorite Science Olympiad event! Built and shared structural designs, jigs, and testing setups with online communities.',
+      'My favorite SciOly event! Built and shared structural designs, jigs, and testing setups with SciOly communities. Used FEA to improve designs.',
   },
   {
     id: 'thermo', title: 'Thermodynamics', size: 'small', x: 540, y: 247, w: 215, h: 95, color: 'blue',
     description:
-      'Through this Science Olympiad event, I developed more interest in the Materials Science field by combining my passion for physics with chemistry.',
+      'In this SciOly event, I developed more interest in the Materials Science field by combining my passion for physics with chemistry.',
   },
   {
     id: 'summer', title: 'Science Olympiad Summer Training', size: 'small', x: 895, y: 142, w: 285, h: 80, color: 'lavender', href: 'https://summer.lahscioly.org',
     description:
-      'Founded a summer training program for local middle schoolers to help prepare the next generations of students in LAHS Science Olympiad.',
+      'Founded a summer training program for local middle schoolers to help prepare upcoming students to LAHS Science Olympiad.',
   },
   {
     id: 'invitational', title: 'Los Altos Science Olympiad Invitational', size: 'small', x: 900, y: 0, w: 280, h: 109, color: 'lavender', href: 'https://invitational.lahscioly.org',
@@ -86,34 +86,34 @@ const nodes: FlowNode[] = [
       'Initiated ideas for improvement, then contributed as a developer: a Discord Bot for practice problems to help others study.',
   },
   {
-    id: 'fea', title: 'Learning FEA', size: 'large', x: 200, y: 380, w: 425, h: 122, color: 'peach', href: '/fea-course-notes.pdf',
+    id: 'fea', title: 'Learning Finite Element Analysis (FEA)', size: 'large', x: 130, y: 380, w: 425, h: 122, color: 'peach', href: '/fea-course-notes.pdf',
     description:
       'When I couldn’t get Ansys to mesh a thin origami sheet, I wanted to understand how FEA worked. A few courses in engineering math and the finite element method later, I ended up building my own solver.',
   },
   {
     id: 'courses', title: 'CAD & FEA Courses', size: 'medium', x: 785, y: 247, w: 200, h: 103, color: 'mint',
     description:
-      'Designed 20 lessons of CAD/FEA connecting my research to familiar concepts for Science Olympiad community.',
+      'Designed 20 lessons of CAD/FEA connecting my research to the Science Olympiad community.',
   },
   {
-    id: 'pinn', title: 'Learning PINN', size: 'medium', x: 655, y: 412, w: 330, h: 151, color: 'peach',
+    id: 'pinn', title: 'Learning Physics-Informed Neural Networks (PINNs)', size: 'medium', x: 585, y: 412, w: 400, h: 119, color: 'peach',
     description:
-      'Since FEA can be very computationally expensive, I wanted to learn how to use AI to make analyses more efficient. I started by using VAE (variational autoencoders) but learned that it wasn\'t very good for handling problems that need physics intuition. So I ended up learning PINNs (physics-informed neural networks) through Nvidia PhysicsNeMo Sym and several online videos.',
+      'Since FEA can be very computationally expensive, I wanted to learn how to use AI to make analyses more efficient. I started by using VAE (variational autoencoders) but learned that it wasn\'t very good for handling problems that need physics intuition. So I ended up learning PINNs through Nvidia PhysicsNeMo Sym and online lectures.',
   },
   {
     id: 'teamy', title: 'Teamy.site', size: 'small', x: 645, y: 0, w: 220, h: 80, color: 'taupe', href: 'https://www.teamy.site/',
     description:
-      'Identified SciOly team management inefficiencies as president, so I led a 4-person developer team to fix them.',
+      'As SciOly president, I wanted a better way to manage our team. I helped build a logistics tool and shared it with the SciOly community.',
   },
   {
     id: 'meta', title: 'Metamaterial Generator', size: 'large', x: 460, y: 583, w: 360, h: 103, color: 'mint', href: '#metamaterial-generator',
     description:
-      'At Dr. He’s CIMS Lab at the University of Minnesota, I developed a machine learning model to design metamaterials with targeted mechanical properties.',
+      'I developed an inverse diffusion model to design metamaterials with targeted mechanical properties.',
   },
   {
-    id: 'bone', title: 'Bone Density PINNs (WIP)', size: 'medium', x: 860, y: 585, w: 300, h: 103, color: 'mint', href: '#bone-density-pinn',
+    id: 'bone', title: 'Bone Density PINNs', size: 'medium', x: 860, y: 585, w: 300, h: 103, color: 'mint',
     description:
-      'This is an ongoing partner project where we are applying physics-informed machine learning methods to medicine by estimating bone density from mechanical deformation.',
+      'Applying PINNs to medicine by estimating bone density from mechanical deformation. (In progress)',
   },
   {
     id: 'feai', title: 'FEAI.app', size: 'large', x: 1000, y: 269, w: 180, h: 180, color: 'taupe', href: '#feai',
@@ -150,15 +150,15 @@ const connectors: [string, Side, number, string, Side, number, Point[]?][] = [
   ['scioly', 'b', 0.1698, 'boomi', 't', 0.5], // science olympiad → boomilever
   ['scioly', 'b', 0.6368, 'thermo', 't', 0.5], // science olympiad → thermodynamics
   ['scioly', 'b', 0.95, 'courses', 't', 0.1425], // science olympiad → CAD & FEA courses
-  ['fea', 't', 0.4706, 'boomi', 'b', 0.5], // learning FEA → boomilever
-  ['strain', 't', 0.2, 'fea', 'l', 0.7], // origami strain → learning FEA
+  ['fea', 't', 0.6353, 'boomi', 'b', 0.5], // learning FEA → boomilever
+  ['strain', 't', 0.5, 'fea', 'b', 0.2588], // origami strain → learning FEA
   ['fea', 't', 0.92, 'courses', 'b', 0.3], // learning FEA → CAD & FEA courses
   ['fea', 'r', 0.12, 'feai', 'l', 0.698], // learning FEA → FEAI.app
-  ['fea', 'r', 0.55, 'pinn', 'l', 0.2325], // learning FEA → learning PINN
-  ['fea', 'b', 0.75, 'meta', 't', 0.1632], // learning FEA → metamaterial generator
+  ['fea', 'r', 0.55, 'pinn', 'l', 0.2941], // learning FEA → learning PINN
+  ['fea', 'b', 0.85, 'meta', 't', 0.0861], // learning FEA → metamaterial generator
   ['pinn', 'r', 0.5, 'feai', 'b', 0.25], // learning PINN → FEAI.app
-  ['pinn', 'b', 0.15, 'meta', 't', 0.6792], // learning PINN → metamaterial generator
-  ['pinn', 'b', 0.8, 'bone', 't', 0.1967], // learning PINN → bone density
+  ['pinn', 'b', 0.15, 'meta', 't', 0.5139], // learning PINN → metamaterial generator
+  ['pinn', 'b', 0.8, 'bone', 't', 0.15], // learning PINN → bone density
 ];
 
 const VIEW = { x: -5, y: -5, w: 1190, h: 698 };
