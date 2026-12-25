@@ -349,8 +349,9 @@ ol {
   display: block;
   width: 100%;
   height: auto;
-  /* Never taller than the window, so the whole map fits on one screen (it scales down to fit) */
-  max-height: calc(100vh - 5rem);
+  /* Never taller than the window, so the whole map fits on one screen (it scales down to fit);
+     the key below it may sit past the fold */
+  max-height: calc(100vh - 1.5rem);
   font-family: inherit;
 }
 
@@ -380,7 +381,7 @@ ol {
 }
 
 .flow-node rect {
-  stroke-width: 1.5;
+  stroke-width: 0.9;
   transition: filter 0.15s ease;
 }
 
@@ -394,7 +395,7 @@ ol {
 
 .flow a:focus-visible rect {
   stroke: var(--heading);
-  stroke-width: 3;
+  stroke-width: 2;
 }
 
 .flow-text {
@@ -407,14 +408,14 @@ ol {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 3px;
   height: 100%;
-  padding: 8px 14px;
+  padding: 4px 8px;
   text-align: center;
 }
 
 .flow-title {
-  font-size: 16.5px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
   color: #111827;
@@ -425,42 +426,42 @@ ol {
 }
 
 .flow-desc {
-  font-size: 13.5px;
-  line-height: 17px;
+  font-size: 12px;
+  line-height: 15px;
   color: #374151;
 }
 
 /* Box sizes follow how big each part of the story is; type scales with them */
 .flow-node--small .flow-box {
-  padding: 8px 12px;
+  padding: 4px 7px;
 }
 
 .flow-node--small .flow-title {
-  font-size: 15px;
+  font-size: 13px;
 }
 
 .flow-node--small .flow-desc {
-  font-size: 12.5px;
-  line-height: 16px;
+  font-size: 11px;
+  line-height: 14px;
 }
 
 .flow-node--large .flow-box {
-  padding: 10px 18px;
+  padding: 5px 9px;
 }
 
 .flow-node--large .flow-title {
-  font-size: 23px;
+  font-size: 18px;
 }
 
 .flow-node--large .flow-desc {
-  font-size: 15px;
-  line-height: 19px;
+  font-size: 14px;
+  line-height: 18px;
 }
 
 .flow-node--inline .flow-box {
   flex-direction: row;
   align-items: baseline;
-  gap: 14px;
+  gap: 8px;
   padding-top: 0;
   padding-bottom: 0;
 }
@@ -478,7 +479,7 @@ ol {
 .flow-edge {
   fill: none;
   stroke: #4b5563;
-  stroke-width: 2.5;
+  stroke-width: 1.7;
 }
 
 .flow-arrowhead {
@@ -503,6 +504,18 @@ ol {
   text-decoration: underline;
 }
 
+.back-link {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--heading);
+}
+
 .origami-header {
   margin: 1rem 0 3.5rem;
 }
@@ -515,8 +528,13 @@ ol {
   line-height: 1;
 }
 
-.fold + .fold {
-  margin-top: 4.5rem;
+.fold-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5rem 4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .fold-title {
@@ -605,6 +623,10 @@ ol {
     padding-top: 2.5rem;
     padding-bottom: 5rem;
   }
+
+  .fold-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 800px) {
@@ -626,6 +648,10 @@ ol {
 
 .page-cta {
   font-weight: 500;
+}
+
+.origami-more {
+  margin-top: 4.5rem;
 }
 
 .page-cta:hover .arrow {

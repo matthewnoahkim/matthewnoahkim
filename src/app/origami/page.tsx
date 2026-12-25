@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import DiagramPager from './DiagramPager';
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ type Fold = {
 const folds: Fold[] = [
   {
     title: 'Ancient Dragon',
-    year: 2025,
+    year: 2026,
     caption: 'Designed by Satoshi Kamiya.',
     photo: {
       src: '/images/origami/ancient-dragon-folded.png',
@@ -83,20 +84,13 @@ const folds: Fold[] = [
 export default function OrigamiPage() {
   return (
     <div className="origami-page">
+      <Link className="back-link" href="/">
+        <span aria-hidden="true">←</span> Home
+      </Link>
       <header className="origami-header">
         <h1 className="origami-title">Origami</h1>
         <p>
-          Folding origami is where a lot of my engineering started. See some of my origami projects from 9th and 10th grade:
-        </p>
-        <p>
-          <a
-            className="page-cta"
-            href="https://www.flickr.com/photos/199674925@N06/albums/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            See more of my folds on Flickr<span className="arrow" aria-hidden="true">↗</span>
-          </a>
+          Folding origami is where a lot of my engineering started. See some of my origami projects below:
         </p>
       </header>
 
@@ -130,7 +124,7 @@ export default function OrigamiPage() {
                   width={fold.photo.width}
                   height={fold.photo.height}
                   quality={90}
-                  sizes={fold.creasePattern || fold.diagrams ? '(max-width: 800px) 100vw, 50vw' : '100vw'}
+                  sizes={fold.creasePattern || fold.diagrams ? '(max-width: 800px) 100vw, (max-width: 1024px) 50vw, 25vw' : '(max-width: 1024px) 100vw, 50vw'}
                 />
                 <figcaption>Folded model</figcaption>
               </figure>
@@ -138,6 +132,17 @@ export default function OrigamiPage() {
           </li>
         ))}
       </ul>
+
+      <p className="origami-more">
+        <a
+          className="page-cta"
+          href="https://www.flickr.com/photos/199674925@N06/albums/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          See more of my folds on Flickr<span className="arrow" aria-hidden="true">↗</span>
+        </a>
+      </p>
     </div>
   );
 }

@@ -25,8 +25,7 @@ export default function HomePage() {
               </h3>
               <p className="card-description">
                 Designing a physics-informed neural network (PINN) that maps how bone density and
-                stiffness vary along a loaded bone-like bar, as a cheaper, explainable alternative to
-                CT scans. (Partner project)
+                stiffness vary along a loaded bone-like bar. (Partner project)
               </p>
             </div>
           </li>
