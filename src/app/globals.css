@@ -293,6 +293,34 @@ ol {
   margin-bottom: 0.75rem;
 }
 
+.card-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.card-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.card-stats dd {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-stats dt {
+  margin-top: 0.15rem;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-soft);
+}
+
 .card-links {
   position: relative;
   z-index: 2;

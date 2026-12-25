@@ -68,17 +68,18 @@ const nodes: FlowNode[] = [
   {
     id: 'thermo', title: 'Thermodynamics', size: 'small', x: 540, y: 247, w: 215, h: 95, color: 'blue',
     description:
-      'In this SciOly event, I developed more interest in the Materials Science field by combining my passion for physics with chemistry.',
+      'Exploring heat transfer in this SciOly event brought together my interests in physics and chemistry and deepened my interest in materials science.',
   },
   {
     id: 'summer', title: 'Science Olympiad Summer Training', size: 'small', x: 895, y: 142, w: 285, h: 80, color: 'lavender', href: 'https://summer.lahscioly.org',
     description:
-      'Founded a summer training program for local middle schoolers to help prepare upcoming students to LAHS Science Olympiad.',
+      'Founded a summer training program to help local middle school students prepare for Science Olympiad.
+',
   },
   {
     id: 'invitational', title: 'Los Altos Science Olympiad Invitational', size: 'small', x: 900, y: 0, w: 280, h: 109, color: 'lavender', href: 'https://invitational.lahscioly.org',
     description:
-      'Founded an invitational tournament to help raise funds for LAHS Science Olympiad operations and have our team get experience preparing tests early in the season.',
+      'We started our own invitational to fund our team and give members experience writing and organizing events.',
   },
   {
     id: 'sciolydev', title: 'Scio.ly', size: 'small', x: 390, y: 0, w: 220, h: 80, color: 'taupe', href: 'https://scio.ly',

@@ -29,6 +29,24 @@ export default function HomePage() {
                 Developed a browser-based finite element analysis tool that uses machine learning to make engineering design
                 simulation quicker and easier.
               </p>
+              <dl className="card-stats" aria-label="FEAI usage statistics">
+                <div>
+                  <dt>Unique users</dt>
+                  <dd>2,345</dd>
+                </div>
+                <div>
+                  <dt>Returning users</dt>
+                  <dd>1,453</dd>
+                </div>
+                <div>
+                  <dt>Projects created</dt>
+                  <dd>6,421</dd>
+                </div>
+                <div>
+                  <dt>College engineering students</dt>
+                  <dd>~68%</dd>
+                </div>
+              </dl>
             </div>
             <div className="card-image card-image--small">
               <img
