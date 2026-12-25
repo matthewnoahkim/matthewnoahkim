@@ -10,6 +10,14 @@ function LinkIcon() {
   );
 }
 
+const feaiStats = [
+  { value: '2,345', label: 'unique users' },
+  { value: '1,453', label: 'returning users' },
+  { value: '200–600', label: 'daily users' },
+  { value: '6,421', label: 'projects created' },
+  { value: '32%', label: 'verified college .edu users' },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -17,7 +25,7 @@ export default function HomePage() {
       <section id="projects" className="section" aria-label="Projects">
         <h2 className="projects-heading">Selected Projects:</h2>
         <ol className="card-list">
-          <li id="feai" className="card">
+          <li id="feai" className="card card--stats">
             <div className="card-body">
               <h3 className="card-title">
                 <a href="https://www.feai.app" target="_blank" rel="noopener noreferrer">
@@ -29,12 +37,16 @@ export default function HomePage() {
                 Developed a browser-based finite element analysis tool that uses machine learning to make engineering design
                 simulation quicker and easier.
               </p>
-              <p className="card-description">
-                As of 12/24/26: 2,345 unique users, 1,453 returning users, ~400 daily users, 6,421 projects
-                created, and 32% of users are verified college .edu users.
-              </p>
+              <dl className="card-stats">
+                {feaiStats.map((stat) => (
+                  <div key={stat.label}>
+                    <dt>{stat.label}</dt>
+                    <dd>{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <div className="card-image card-image--small">
+            <div className="card-image">
               <img
                 src="/images/feai-bracket.png"
                 alt="von Mises stress results on an L-bracket in FEAI"
@@ -42,9 +54,10 @@ export default function HomePage() {
                 height={821}
               />
             </div>
+            <p className="card-stats-date">As of 12/24/26</p>
           </li>
 
-          <li id="metamaterial-generator" className="card">
+          <li id="metamaterial-generator" className="card card--links-row">
             <div className="card-body">
               <h3 className="card-title">
                 <a
@@ -60,36 +73,36 @@ export default function HomePage() {
                 Built a conditional diffusion model that creates a periodic cell given a target volume
                 fraction and stiffness (or Poisson&apos;s ratio). (UMN CIMS Lab)
               </p>
-              <ul className="card-links" aria-label="Related links">
-                <li>
-                  <a
-                    href="https://github.com/matthewnoahkim/metamaterial-generator"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <LinkIcon />
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://matthewnoahkim.github.io/metamaterial-generator/paper.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <LinkIcon />
-                    Paper (Regeneron STS)
-                  </a>
-                </li>
-                <li>
-                  <a href="https://qzhe.umn.edu/" target="_blank" rel="noopener noreferrer">
-                    <LinkIcon />
-                    Dr. He&apos;s Lab
-                  </a>
-                </li>
-              </ul>
             </div>
-            <div className="card-image card-image--narrow">
+            <ul className="card-links" aria-label="Related links">
+              <li>
+                <a
+                  href="https://github.com/matthewnoahkim/metamaterial-generator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <LinkIcon />
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://matthewnoahkim.github.io/metamaterial-generator/paper.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <LinkIcon />
+                  Paper (Regeneron STS)
+                </a>
+              </li>
+              <li>
+                <a href="https://qzhe.umn.edu/" target="_blank" rel="noopener noreferrer">
+                  <LinkIcon />
+                  Dr. He&apos;s Lab
+                </a>
+              </li>
+            </ul>
+            <div className="card-image">
               <img
                 src="/images/metamaterial-cells-2x2.png"
                 alt="Four generated metamaterial unit cells"
@@ -127,7 +140,7 @@ export default function HomePage() {
                 </li>
               </ul>
             </div>
-            <div className="card-image card-image--origami">
+            <div className="card-image">
               <img
                 src="/images/origami-strain-crop.png"
                 alt="Folded origami sheet with a strain color map around a local deformation"
