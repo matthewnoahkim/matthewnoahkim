@@ -65,7 +65,7 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Metamaterial Generator<span className="arrow" aria-hidden="true">↗</span>
+                  Metamaterial Inverse Design<span className="arrow" aria-hidden="true">↗</span>
                 </a>
               </h3>
               <p className="card-description">

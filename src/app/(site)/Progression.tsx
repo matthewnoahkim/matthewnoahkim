@@ -38,12 +38,12 @@ const nodes: FlowNode[] = [
   {
     id: 'origami', title: 'Origami', size: 'large', inline: true, x: 0, y: 89, w: 430, h: 40, color: 'yellow', href: '/origami',
     description:
-      'Click here to see my origami models.',
+      'Longtime hobby.',
   },
   {
     id: 'tech', title: 'Tech Challenge', size: 'medium', x: 30, y: 150, w: 240, h: 70, color: 'blue',
     description:
-      'Built a foldable wind blocker, taking folding from paper to practical design.',
+      'Built a foldable wind blocker.',
   },
   {
     id: 'scioly', title: 'LAHS Science Olympiad', size: 'large', x: 310, y: 140, w: 530, h: 83, color: 'lavender', href: 'https://www.lahscioly.org',
@@ -58,32 +58,32 @@ const nodes: FlowNode[] = [
   {
     id: 'strain', title: 'Origami Strain', size: 'large', x: 60, y: 581, w: 360, h: 103, color: 'mint', href: '#origami-strain',
     description:
-      'Investigated programmable stiffness in Miura-ori metamaterials and developed a custom origami strain solver to validate designs.',
+      'Wanted to understand how folding changes a sheet’s stiffness. I studied Miura-ori structures and built my own solver to calculate strain as they fold.',
   },
   {
-    id: 'boomi', title: 'Boomilever', size: 'small', x: 290, y: 247, w: 220, h: 80, color: 'blue',
+    id: 'boomi', title: 'Boomilever', size: 'small', x: 290, y: 247, w: 220, h: 95, color: 'blue',
     description:
-      'My favorite SciOly event! Built and shared structural designs, jigs, and testing setups with SciOly communities. Used FEA to improve designs.',
+      'My favorite SciOly event! Used FEA to improve my structures, shared my designs, jigs, testing setups with SciOly community.',
   },
   {
     id: 'thermo', title: 'Thermodynamics', size: 'small', x: 540, y: 247, w: 215, h: 95, color: 'blue',
     description:
-      'Exploring heat transfer in this SciOly event brought together my interests in physics and chemistry and deepened my interest in materials science.',
+      'Exploring heat transfer brought my interests in physics and chemistry together and deepened my interest in materials science.',
   },
   {
     id: 'summer', title: 'Science Olympiad Summer Training', size: 'small', x: 895, y: 142, w: 285, h: 80, color: 'lavender', href: 'https://summer.lahscioly.org',
     description:
-      'Founded a summer training program to help local middle school students prepare for Science Olympiad.',
+      'Founded a summer training program to help local middle school students prepare for SciOly.',
   },
   {
     id: 'invitational', title: 'Los Altos Science Olympiad Invitational', size: 'small', x: 900, y: 0, w: 280, h: 109, color: 'lavender', href: 'https://invitational.lahscioly.org',
     description:
-      'We started our own invitational to fund our team and give members experience writing and organizing events.',
+      'Founded our own invitational to raise funds for our team and give members experience writing tests and running events.',
   },
   {
     id: 'sciolydev', title: 'Scio.ly', size: 'small', x: 390, y: 0, w: 220, h: 80, color: 'taupe', href: 'https://scio.ly',
     description:
-      'Initiated ideas for improvement, then contributed as a developer: a Discord Bot for practice problems to help others study.',
+      'Suggested improvements to a Discord bot for SciOly practice problems, then joined the development team.',
   },
   {
     id: 'fea', title: 'Learning Finite Element Analysis (FEA)', size: 'large', x: 130, y: 380, w: 425, h: 122, color: 'peach', href: '/fea-course-notes.pdf',
@@ -93,22 +93,22 @@ const nodes: FlowNode[] = [
   {
     id: 'courses', title: 'CAD & FEA Courses', size: 'medium', x: 785, y: 247, w: 200, h: 103, color: 'mint',
     description:
-      'Designed 20 lessons of CAD/FEA connecting my research to the Science Olympiad community.',
+      'Turned what I learned through research into 20 CAD and FEA lessons for SciOly community.',
   },
   {
     id: 'pinn', title: 'Learning Physics-Informed Neural Networks (PINNs)', size: 'medium', x: 585, y: 412, w: 400, h: 119, color: 'peach',
     description:
-      'Since FEA can be very computationally expensive, I wanted to learn how to use AI to make analyses more efficient. I started by using VAE (variational autoencoders) but learned that it wasn\'t very good for handling problems that need physics intuition. So I ended up learning PINNs through Nvidia PhysicsNeMo Sym and online lectures.',
+      'Since FEA can be computationally expensive, I wanted to explore how AI could make simulations more efficient. I started with variational autoencoders (VAEs) but found it difficult to enforce physical constraints in my models. That led me to study PINNs through NVIDIA PhysicsNeMo Sym and online lectures.',
   },
   {
-    id: 'teamy', title: 'Teamy.site', size: 'small', x: 645, y: 0, w: 220, h: 80, color: 'taupe', href: 'https://www.teamy.site/',
+    id: 'teamy', title: 'Teamy.site', size: 'small', x: 645, y: 0, w: 220, h: 103, color: 'taupe', href: 'https://www.teamy.site/',
     description:
-      'As SciOly president, I wanted a better way to manage our team. I helped build a logistics tool and shared it with the SciOly community.',
+      'As SciOly president, I wanted a better way to manage our team. I contributed to a four-person team in developing a management platform, and shared it with other SciOly teams.',
   },
   {
-    id: 'meta', title: 'Metamaterial Generator', size: 'large', x: 460, y: 583, w: 360, h: 103, color: 'mint', href: '#metamaterial-generator',
+    id: 'meta', title: 'Metamaterial Inverse Design', size: 'large', x: 460, y: 583, w: 360, h: 103, color: 'mint', href: '#metamaterial-generator',
     description:
-      'I developed an inverse diffusion model to design metamaterials with targeted mechanical properties.',
+      'Developed a conditional diffusion model to design metamaterials with targeted mechanical properties.',
   },
   {
     id: 'bone', title: 'Bone Density PINNs', size: 'medium', x: 860, y: 585, w: 300, h: 103, color: 'mint',
@@ -118,7 +118,7 @@ const nodes: FlowNode[] = [
   {
     id: 'feai', title: 'FEAI.app', size: 'large', x: 1000, y: 269, w: 180, h: 180, color: 'taupe', href: '#feai',
     description:
-      'I wanted to make mechanical simulation easier to use, so I built a browser-based platform that combines CAD, finite element analysis, and AI-assisted modeling.',
+      'Wanted to make mechanical simulation easier to use, so I built a browser-based platform that combines CAD, FEA, and AI-assisted modeling.',
   },
 ];
 
@@ -141,8 +141,8 @@ const connectors: [string, Side, number, string, Side, number, Point[]?][] = [
   ['origami', 'b', 0.02, 'strain', 'l', 0.5], // origami → origami strain
   ['tech', 'r', 0.5, 'scioly', 'l', 0.5422], // tech challenge → science olympiad
   ['bell', 'r', 0.5, 'sciolydev', 'l', 0.5], // bell.plus → scio.ly
-  ['sciolydev', 'r', 0.5, 'teamy', 'l', 0.5], // scio.ly → teamy.site
-  ['teamy', 'r', 0.5, 'invitational', 'l', 0.367], // teamy.site → invitational
+  ['sciolydev', 'r', 0.5, 'teamy', 'l', 0.3883], // scio.ly → teamy.site
+  ['teamy', 'r', 0.3883, 'invitational', 'l', 0.367], // teamy.site → invitational
   ['scioly', 't', 0.3585, 'sciolydev', 'b', 0.5], // science olympiad → scio.ly
   ['scioly', 't', 0.6736, 'teamy', 'b', 0.1], // science olympiad → teamy.site
   ['scioly', 't', 0.98, 'invitational', 'b', 0.15], // science olympiad → invitational
@@ -155,9 +155,9 @@ const connectors: [string, Side, number, string, Side, number, Point[]?][] = [
   ['fea', 't', 0.92, 'courses', 'b', 0.3], // learning FEA → CAD & FEA courses
   ['fea', 'r', 0.12, 'feai', 'l', 0.698], // learning FEA → FEAI.app
   ['fea', 'r', 0.55, 'pinn', 'l', 0.2941], // learning FEA → learning PINN
-  ['fea', 'b', 0.85, 'meta', 't', 0.0861], // learning FEA → metamaterial generator
+  ['fea', 'b', 0.85, 'meta', 't', 0.0861], // learning FEA → metamaterial inverse design
   ['pinn', 'r', 0.5, 'feai', 'b', 0.25], // learning PINN → FEAI.app
-  ['pinn', 'b', 0.15, 'meta', 't', 0.5139], // learning PINN → metamaterial generator
+  ['pinn', 'b', 0.15, 'meta', 't', 0.5139], // learning PINN → metamaterial inverse design
   ['pinn', 'b', 0.8, 'bone', 't', 0.15], // learning PINN → bone density
 ];
 
