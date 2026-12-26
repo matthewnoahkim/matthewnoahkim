@@ -453,6 +453,23 @@ ol {
   font-family: inherit;
 }
 
+.flow-pdf {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.flow-pdf a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.flow-pdf a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
 .flow-key {
   display: flex;
   flex-wrap: wrap;

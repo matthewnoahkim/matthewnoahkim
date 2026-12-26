@@ -56,7 +56,7 @@ const nodes: FlowNode[] = [
       'Proposed reminder and schedule-sharing features to the original creator, then formed and led a developer team.',
   },
   {
-    id: 'strain', title: 'Origami Strain', size: 'large', x: 60, y: 581, w: 360, h: 103, color: 'mint', href: '#origami-strain',
+    id: 'strain', title: 'Origami Strain', size: 'large', x: 60, y: 581, w: 360, h: 103, color: 'mint', href: 'https://matthewnoahkim.github.io/origami-strain/overview.html',
     description:
       'Wanted to understand how folding changes a sheet’s stiffness. I studied Miura-ori structures and built my own solver to calculate strain as they fold.',
   },
@@ -106,7 +106,7 @@ const nodes: FlowNode[] = [
       'As SciOly president, I wanted a better way to manage our team. I contributed to a four-person team in developing a management platform, and shared it with other SciOly teams.',
   },
   {
-    id: 'meta', title: 'Metamaterial Inverse Design', size: 'large', x: 460, y: 583, w: 360, h: 103, color: 'mint', href: '#metamaterial-generator',
+    id: 'meta', title: 'Metamaterial Inverse Design', size: 'large', x: 460, y: 583, w: 360, h: 103, color: 'mint', href: 'https://matthewnoahkim.github.io/metamaterial-generator/overview.html',
     description:
       'Developed a conditional diffusion model to design metamaterials with targeted mechanical properties.',
   },
@@ -116,7 +116,7 @@ const nodes: FlowNode[] = [
       'Applying PINNs to medicine by estimating bone density from mechanical deformation. (In progress)',
   },
   {
-    id: 'feai', title: 'FEAI.app', size: 'large', x: 1000, y: 269, w: 180, h: 180, color: 'taupe', href: '#feai',
+    id: 'feai', title: 'FEAI.app', size: 'large', x: 1000, y: 269, w: 180, h: 180, color: 'taupe', href: 'https://www.feai.app',
     description:
       'Wanted to make mechanical simulation easier to use, so I built a browser-based platform that combines CAD, FEA, and AI-assisted modeling.',
   },
@@ -285,6 +285,12 @@ export default function Progression() {
           </li>
         ))}
       </ul>
+
+      <p className="flow-pdf">
+        <a href="/engineering-map.pdf" target="_blank" rel="noopener noreferrer">
+          Click here for larger view<span className="arrow" aria-hidden="true">↗</span>
+        </a>
+      </p>
     </section>
   );
 }
