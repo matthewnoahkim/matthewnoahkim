@@ -61,7 +61,7 @@ export default function HomePage() {
             <div className="card-body">
               <h3 className="card-title">
                 <a
-                  href="https://matthewnoahkim.github.io/metamaterial-generator/overview.html"
+                  href="https://mg.mnk.me"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -87,7 +87,7 @@ export default function HomePage() {
               </li>
               <li>
                 <a
-                  href="https://matthewnoahkim.github.io/metamaterial-generator/paper.pdf"
+                  href="https://mg.mnk.me/paper.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -116,7 +116,7 @@ export default function HomePage() {
             <div className="card-body">
               <h3 className="card-title">
                 <a
-                  href="https://matthewnoahkim.github.io/origami-strain/overview.html"
+                  href="https://os.mnk.me"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
