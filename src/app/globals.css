@@ -547,6 +547,14 @@ ol {
 }
 
 /* Box sizes follow how big each part of the story is; type scales with them */
+.flow-node--mini .flow-box {
+  padding: 2px 6px;
+}
+
+.flow-node--mini .flow-title {
+  font-size: 12px;
+}
+
 .flow-node--small .flow-box {
   padding: 4px 7px;
 }
