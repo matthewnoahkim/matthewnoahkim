@@ -61,7 +61,7 @@ const nodes: FlowNode[] = [
       'Proposed reminder and schedule-sharing features to the original creator, then formed and led a developer team.',
   },
   {
-    id: 'strain', title: 'Origami Strain', size: 'large', x: 60, y: 581, w: 360, h: 103, color: 'mint', href: 'https://os.mnk.me',
+    id: 'strain', title: 'Origami Strain', size: 'large', x: 60, y: 581, w: 360, h: 103, color: 'mint', href: 'https://os.mnk.me/overview.html',
     description:
       'Wanted to understand how folding changes a sheet’s stiffness. I studied Miura-ori structures and built my own solver to calculate strain as they fold.',
   },
@@ -119,7 +119,7 @@ const nodes: FlowNode[] = [
       'As SciOly president, I wanted a better way to manage our team. I contributed to a four-person team in developing a management platform, and shared it with other SciOly teams.',
   },
   {
-    id: 'meta', title: 'Metamaterial Inverse Design', size: 'large', x: 460, y: 583, w: 360, h: 103, color: 'mint', href: 'https://mg.mnk.me',
+    id: 'meta', title: 'Metamaterial Inverse Design', size: 'large', x: 460, y: 583, w: 360, h: 103, color: 'mint', href: 'https://mg.mnk.me/overview.html',
     description:
       'Developed a conditional diffusion model to design metamaterials with targeted mechanical properties.',
   },

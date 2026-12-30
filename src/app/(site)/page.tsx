@@ -61,7 +61,7 @@ export default function HomePage() {
             <div className="card-body">
               <h3 className="card-title">
                 <a
-                  href="https://mg.mnk.me"
+                  href="https://mg.mnk.me/overview.html"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -116,7 +116,7 @@ export default function HomePage() {
             <div className="card-body">
               <h3 className="card-title">
                 <a
-                  href="https://os.mnk.me"
+                  href="https://os.mnk.me/overview.html"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
