@@ -138,6 +138,12 @@ export default function HomePage() {
                     GitHub
                   </a>
                 </li>
+                <li>
+                  <a href="/origami-strain-poster.pdf" target="_blank" rel="noopener noreferrer">
+                    <LinkIcon />
+                    Poster (Synopsys)
+                  </a>
+                </li>
               </ul>
             </div>
             <div className="card-image">

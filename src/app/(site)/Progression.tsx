@@ -2,11 +2,13 @@
  * Mind map of how my engineering work connects: Origami on the left, the coding projects across
  * the top, Science Olympiad in the middle, research along the bottom, FEAI.app on the right.
  * Pastel boxes (title + description) placed by hand in SVG units; box sizes loosely follow
- * how big each part of my story is (mini / small / medium / large set the type size too).
+ * how big each part of my story is (small / medium / large set the type size too).
  * Connectors are soft curves with arrowheads: each leaves one side of a box and enters a side of
  * another, optionally through waypoints, so moving a box keeps its connectors attached. Box text
  * is HTML in a <foreignObject> so it wraps itself; heights were sized to fit each description.
  */
+
+import { Fragment } from 'react';
 
 type Swatch = 'yellow' | 'taupe' | 'lavender' | 'blue' | 'peach' | 'rose' | 'mint';
 const swatches: Record<Swatch, { fill: string; stroke: string }> = {
@@ -22,9 +24,11 @@ const swatches: Record<Swatch, { fill: string; stroke: string }> = {
 type FlowNode = {
   id: string;
   title: string;
-  /** Left out for mini boxes, which are just a title */
+  /** Left out when the box lists links instead */
   description?: string;
-  size: 'mini' | 'small' | 'medium' | 'large';
+  /** Shown in place of a description, each opening its own page */
+  links?: { label: string; href: string }[];
+  size: 'small' | 'medium' | 'large';
   x: number;
   y: number;
   w: number;
@@ -91,15 +95,13 @@ const nodes: FlowNode[] = [
     description:
       'When I couldn’t get Ansys to mesh a thin origami sheet, I wanted to understand how FEA worked. A few courses in engineering math and the finite element method later, I ended up building my own solver.',
   },
-  // Course notes that led into learning FEA, stacked above its left end
   {
-    id: 'matrix', title: 'Matrix Algebra', size: 'mini', x: 30, y: 234, w: 165, h: 28, color: 'peach', href: '/matrix-algebra-notes.pdf',
-  },
-  {
-    id: 'mechanics', title: 'Introduction to Engineering Mechanics', size: 'mini', x: 30, y: 270, w: 165, h: 42, color: 'peach', href: '/engineering-mechanics-notes.pdf',
-  },
-  {
-    id: 'pde', title: 'PDE Course', size: 'mini', x: 30, y: 320, w: 165, h: 28, color: 'peach', href: '/pde-course-notes.pdf',
+    id: 'online', title: 'Online Courses', size: 'small', x: 30, y: 262, w: 215, h: 72, color: 'peach',
+    links: [
+      { label: 'Matrix Algebra', href: '/matrix-algebra-notes.pdf' },
+      { label: 'Engineering Mechanics', href: '/engineering-mechanics-notes.pdf' },
+      { label: 'PDEs', href: '/pde-course-notes.pdf' },
+    ],
   },
   {
     id: 'courses', title: 'CAD & FEA Courses', size: 'medium', x: 785, y: 247, w: 200, h: 103, color: 'mint',
@@ -161,9 +163,7 @@ const connectors: [string, Side, number, string, Side, number, Point[]?][] = [
   ['scioly', 'b', 0.1698, 'boomi', 't', 0.5], // science olympiad → boomilever
   ['scioly', 'b', 0.6368, 'thermo', 't', 0.5], // science olympiad → thermodynamics
   ['scioly', 'b', 0.95, 'courses', 't', 0.1425], // science olympiad → CAD & FEA courses
-  ['matrix', 'r', 0.5, 'fea', 't', 0.34], // matrix algebra → learning FEA
-  ['mechanics', 'r', 0.5, 'fea', 't', 0.275], // engineering mechanics → learning FEA
-  ['pde', 'r', 0.5, 'fea', 't', 0.21], // PDE course → learning FEA
+  ['online', 'b', 0.7907, 'fea', 't', 0.1647], // online courses → learning FEA
   ['fea', 't', 0.6353, 'boomi', 'b', 0.5], // learning FEA → boomilever
   ['strain', 't', 0.5, 'fea', 'b', 0.2588], // origami strain → learning FEA
   ['fea', 't', 0.92, 'courses', 'b', 0.3], // learning FEA → CAD & FEA courses
@@ -246,6 +246,19 @@ function Node({ node }: { node: FlowNode }) {
             {external && <span className="flow-arrow-glyph"> ↗</span>}
           </span>
           {node.description && <span className="flow-desc">{node.description}</span>}
+          {node.links && (
+            <span className="flow-desc">
+              {node.links.map((link, i) => (
+                <Fragment key={link.href}>
+                  {i > 0 && ', '}
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                    <span className="flow-arrow-glyph"> ↗</span>
+                  </a>
+                </Fragment>
+              ))}
+            </span>
+          )}
         </div>
       </foreignObject>
     </g>
