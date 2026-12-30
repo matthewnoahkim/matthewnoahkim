@@ -107,7 +107,7 @@ const nodes: FlowNode[] = [
       'Turned what I learned through research into 20 CAD and FEA lessons for SciOly community.',
   },
   {
-    id: 'pinn', title: 'Learning Physics-Informed Neural Networks (PINNs)', size: 'medium', x: 585, y: 412, w: 400, h: 119, color: 'peach',
+    id: 'pinn', title: 'Learning Physics-Informed Neural Networks (PINNs)', size: 'medium', x: 580, y: 412, w: 410, h: 119, color: 'peach', href: '/pinns',
     description:
       'Since FEA can be computationally expensive, I wanted to explore how AI could make simulations more efficient. I started with variational autoencoders (VAEs) but found it difficult to enforce physical constraints in my models. That led me to study PINNs through NVIDIA PhysicsNeMo Sym and online lectures.',
   },
@@ -171,8 +171,8 @@ const connectors: [string, Side, number, string, Side, number, Point[]?][] = [
   ['fea', 'r', 0.55, 'pinn', 'l', 0.2941], // learning FEA → learning PINN
   ['fea', 'b', 0.85, 'meta', 't', 0.0861], // learning FEA → metamaterial inverse design
   ['pinn', 'r', 0.5, 'feai', 'b', 0.25], // learning PINN → FEAI.app
-  ['pinn', 'b', 0.15, 'meta', 't', 0.5139], // learning PINN → metamaterial inverse design
-  ['pinn', 'b', 0.8, 'bone', 't', 0.15], // learning PINN → bone density
+  ['pinn', 'b', 0.1585, 'meta', 't', 0.5139], // learning PINN → metamaterial inverse design
+  ['pinn', 'b', 0.7927, 'bone', 't', 0.15], // learning PINN → bone density
 ];
 
 const VIEW = { x: -5, y: -5, w: 1190, h: 698 };

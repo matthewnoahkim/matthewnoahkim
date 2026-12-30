@@ -609,6 +609,27 @@ ol {
   fill: #4b5563;
 }
 
+/* PINN notebooks page (shares the origami page's layout) */
+
+.notebook-group {
+  margin-bottom: 3rem;
+}
+
+.notebook-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notebook-list li {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--card-ring);
+}
+
+.notebook-list a {
+  font-weight: 500;
+}
+
 /* Origami page (full width, no sidebar) */
 
 .origami-page {
